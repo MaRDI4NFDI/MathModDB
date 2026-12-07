@@ -24,7 +24,7 @@
         <dcterms:description xml:lang="en">MathModDB is a database of mathematical models developed by the Mathematical Research Data Initiative (MaRDI). It defines a data model with classes (Mathematical Model, Mathematical Formulation, Academic Discipline, Research Problem, Quantity [Kind], Computational Task, Publication), object properties/relations, data properties and annotation properties as an ontology. This ontology is populated with individuals/data from various fields of applied mathematics, making it a knowledge graph. </dcterms:description>
         <dcterms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-07-23T00:00:00</dcterms:issued>
         <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
-        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-29T14:14:58.762037</dcterms:modified>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-06T14:24:45.024916</dcterms:modified>
         <dcterms:publisher xml:lang="en">Mathematical Research Data Initiative (MaRDI, https://www.mardi4nfdi.de)</dcterms:publisher>
         <dcterms:title xml:lang="en">MathModDB Knowledge Graph of Mathematical Models</dcterms:title>
         <rdfs:label xml:lang="en">MathModDB Knowledge Graph of Mathematical Models</rdfs:label>
@@ -15702,17 +15702,18 @@
 
     <owl:NamedIndividual rdf:about="https://portal.mardi4nfdi.de/entity/Q6674104">
         <rdf:type rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534237"/>
-        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
-        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;e&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
-        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
-        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;λ&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
-        <mathmoddb:P989 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mo&gt;;&lt;/mo&gt;&lt;mi&gt;λ&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo stretchy=&quot;false&quot;&gt;≡&lt;/mo&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mfrac&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;msup&gt;&lt;mi&gt;λ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;/mrow&gt;&lt;/msup&gt;&lt;msup&gt;&lt;mi&gt;e&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mo stretchy=&quot;false&quot;&gt;−&lt;/mo&gt;&lt;mi&gt;λ&lt;/mi&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/msup&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;!&lt;/mo&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P989>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;e&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;λ&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P989 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mo&gt;;&lt;/mo&gt;&lt;mi&gt;λ&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo stretchy=&quot;false&quot;&gt;≡&lt;/mo&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mfrac&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;msup&gt;&lt;mi&gt;λ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;/mrow&gt;&lt;/msup&gt;&lt;msup&gt;&lt;mi&gt;e&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mo stretchy=&quot;false&quot;&gt;−&lt;/mo&gt;&lt;mi&gt;λ&lt;/mi&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/msup&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;!&lt;/mo&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P989>
         <rdfs:label xml:lang="en">Poisson distribution</rdfs:label>
         <mathmoddb:P104 rdf:resource="https://en.wikipedia.org/wiki/Poisson_distribution"/>
         <mathmoddb:P12 xml:lang="en">Q205692</mathmoddb:P12>
         <mathmoddb:P1459 xml:lang="en">Assuming that these events occur with a known constant mean rate and independently of the time since the last event.</mathmoddb:P1459>
         <mathmoddb:P1460 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534271"/>
         <mathmoddb:P1495 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534265"/>
+        <mathmoddb:P1994 xml:lang="en">poisson distribution</mathmoddb:P1994>
         <mathmoddb:P356 rdf:resource="http://commons.wikimedia.org/wiki/Special:FilePath/Poisson%20pmf.svg"/>
         <mathmoddb:P558 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6775559"/>
         <schema:description xml:lang="en">discrete probability distribution that models the number of events occurring in a fixed interval of time or space, given a constant mean rate of occurrence</schema:description>
@@ -15720,25 +15721,25 @@
     <owl:Axiom>
         <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674104"/>
         <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
-        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
         <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674104"/>
     </owl:Axiom>
     <owl:Axiom>
         <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674104"/>
         <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
-        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;e&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;e&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
         <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673963"/>
     </owl:Axiom>
     <owl:Axiom>
         <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674104"/>
         <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
-        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
         <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674086"/>
     </owl:Axiom>
     <owl:Axiom>
         <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674104"/>
         <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
-        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;λ&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;λ&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
         <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673718"/>
     </owl:Axiom>
     <owl:Axiom>
@@ -42031,7 +42032,7 @@
 
     <owl:NamedIndividual rdf:about="https://portal.mardi4nfdi.de/entity/Q6675396">
         <rdf:type rdf:resource="https://portal.mardi4nfdi.de/entity/Q68663"/>
-        <rdfs:label xml:lang="en">drift-diffusion model</rdfs:label>
+        <rdfs:label xml:lang="en">drift-diffusion model (Boltzmann approximation)</rdfs:label>
         <mathmoddb:P1459 xml:lang="en">Semiconductor drift-diffusion models are closely related to reaction–diffusion systems and Poisson–Nernst–Planck models. The latter are used in biological applications to model electro-diffusive ion transport through ion channels across cell membranes.</mathmoddb:P1459>
         <mathmoddb:P1459 xml:lang="en">The drift-diffusion system describes the semi-classical transport of free electrons and holes in a self-consistent electric field using a drift-diffusion approximation. It became the standard model to describe the current flow in semiconductor devices such as diodes, transistors, LEDs, solar cells and lasers, as well as  quantum nanostructures and organic semiconductors.</mathmoddb:P1459>
         <mathmoddb:P1460 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534270"/>
@@ -42057,7 +42058,7 @@
         <mathmoddb:P286 rdf:resource="https://portal.mardi4nfdi.de/entity/Q5367111"/>
         <mathmoddb:P286 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6672206"/>
         <mathmoddb:P286 rdf:resource="https://portal.mardi4nfdi.de/entity/Q7284042"/>
-        <schema:description xml:lang="en">mathematical model for semiclassical transport of free electrons and holes in a self-consistent electric field</schema:description>
+        <schema:description xml:lang="en">mathematical model for semiclassical transport of free electrons and holes in a self-consistent electric field, with Boltzmann statistics</schema:description>
     </owl:NamedIndividual>
     <owl:Axiom>
         <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q6675396"/>
@@ -50650,7 +50651,7 @@
         <rdf:type rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534292"/>
         <rdfs:label xml:lang="en">plate with a hole</rdfs:label>
         <mathmoddb:P104 rdf:resource="https://en.wikiversity.org/wiki/Elasticity/Plate_with_hole_in_tension"/>
-        <mathmoddb:P1459 xml:lang="en">A plate with a hole can refer to various things, including a structural element with a pre-formed opening, a component used for anchoring or connecting, or a surface imperfection like a void or pop-out. The specific context determines the implications of the hole and its impact on the concrete&apos;s behavior or function. (AI within a Google search)</mathmoddb:P1459>
+        <mathmoddb:P1459 xml:lang="en">Stress concentration around a circular hole in a linearly elastic plate under uniaxial tension, used as a benchmark to verify simulation results against the analytical Kirsch solution.</mathmoddb:P1459>
         <mathmoddb:P1460 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534269"/>
         <mathmoddb:P1463 rdf:resource="https://portal.mardi4nfdi.de/entity/Q16493"/>
         <mathmoddb:P1495 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534265"/>
@@ -78017,6 +78018,124 @@
     
 
 
+    <!-- https://portal.mardi4nfdi.de/entity/Q7279491 -->
+
+
+    <owl:NamedIndividual rdf:about="https://portal.mardi4nfdi.de/entity/Q7279491">
+        <rdf:type rdf:resource="https://portal.mardi4nfdi.de/entity/Q96183"/>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;E&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;μ&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P989 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;∝&lt;/mo&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mfrac&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/mrow&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;exp&lt;/mi&gt;&lt;mo&gt;&amp;#x2061;&lt;/mo&gt;&lt;mrow data-mjx-texclass=&quot;INNER&quot;&gt;&lt;mo data-mjx-texclass=&quot;OPEN&quot;&gt;(&lt;/mo&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mfrac&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;E&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;−&lt;/mo&gt;&lt;mi&gt;μ&lt;/mi&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;msub&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;mo data-mjx-texclass=&quot;CLOSE&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;mo stretchy=&quot;false&quot;&gt;+&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P989>
+        <rdfs:label xml:lang="en">Fermi–Dirac statistics</rdfs:label>
+        <mathmoddb:P104 rdf:resource="https://en.wikipedia.org/wiki/Fermi%E2%80%93Dirac_statistics"/>
+        <mathmoddb:P12 xml:lang="en">Q274072</mathmoddb:P12>
+        <mathmoddb:P1460 rdf:resource="https://portal.mardi4nfdi.de/entity/Q5981696"/>
+        <mathmoddb:P1495 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534265"/>
+        <mathmoddb:P1684 rdf:resource="https://portal.mardi4nfdi.de/entity/Q7279492"/>
+        <mathmoddb:P356 rdf:resource="http://commons.wikimedia.org/wiki/Special:FilePath/FD%20e%20mu.svg"/>
+        <schema:description xml:lang="en">behaviour of many identical fermions, particles with half-integer spin</schema:description>
+    </owl:NamedIndividual>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7279491"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;E&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673696"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7279491"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673697"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7279491"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673745"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7279491"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;μ&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673859"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7279491"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673825"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7279491"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1684"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q7279492"/>
+        <mathmoddb:P1674 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674256"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7279491"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P356"/>
+        <owl:annotatedTarget rdf:resource="http://commons.wikimedia.org/wiki/Special:FilePath/FD%20e%20mu.svg"/>
+        <mathmoddb:P401 xml:lang="en">Fermi-Dirac distribution for different temperatures</mathmoddb:P401>
+    </owl:Axiom>
+    
+
+
+    <!-- https://portal.mardi4nfdi.de/entity/Q7279492 -->
+
+
+    <owl:NamedIndividual rdf:about="https://portal.mardi4nfdi.de/entity/Q7279492">
+        <rdf:type rdf:resource="https://portal.mardi4nfdi.de/entity/Q96183"/>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;E&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;μ&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P989 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;∝&lt;/mo&gt;&lt;mi&gt;exp&lt;/mi&gt;&lt;mo&gt;&amp;#x2061;&lt;/mo&gt;&lt;mrow data-mjx-texclass=&quot;INNER&quot;&gt;&lt;mo data-mjx-texclass=&quot;OPEN&quot;&gt;(&lt;/mo&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mfrac&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mo stretchy=&quot;false&quot;&gt;−&lt;/mo&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;E&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;−&lt;/mo&gt;&lt;mi&gt;μ&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;msub&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;mo data-mjx-texclass=&quot;CLOSE&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P989>
+        <rdfs:label xml:lang="en">Maxwell–Boltzmann statistics</rdfs:label>
+        <mathmoddb:P104 rdf:resource="https://en.wikipedia.org/wiki/Maxwell%E2%80%93Boltzmann_statistics"/>
+        <mathmoddb:P12 xml:lang="en">Q1206235</mathmoddb:P12>
+        <mathmoddb:P1460 rdf:resource="https://portal.mardi4nfdi.de/entity/Q5981696"/>
+        <mathmoddb:P1495 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534265"/>
+        <mathmoddb:P1684 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674241"/>
+        <mathmoddb:P1684 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674242"/>
+        <schema:description xml:lang="en">statistical distribution used in many-particle mechanics</schema:description>
+    </owl:NamedIndividual>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7279492"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;E&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673696"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7279492"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673697"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7279492"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673745"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7279492"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;μ&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673859"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7279492"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673825"/>
+    </owl:Axiom>
+    
+
+
     <!-- https://portal.mardi4nfdi.de/entity/Q7284004 -->
 
 
@@ -80281,11 +80400,12 @@
         <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;N&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;c&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
         <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
         <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;φ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
-        <mathmoddb:P989 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;ψ&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;ϕ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo stretchy=&quot;false&quot;&gt;=&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;N&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;c&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;msub&gt;&lt;mi data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;ℱ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mn data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;1&lt;/mn&gt;&lt;mo lspace=&quot;0&quot; rspace=&quot;0&quot;&gt;/&lt;/mo&gt;&lt;mn data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;2&lt;/mn&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mrow data-mjx-texclass=&quot;INNER&quot;&gt;&lt;mo data-mjx-texclass=&quot;OPEN&quot;&gt;(&lt;/mo&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mfrac&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;𝓆&lt;/mi&gt;&lt;mo data-mjx-variant=&quot;-tex-calligraphic&quot; mathvariant=&quot;script&quot; stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;ψ&lt;/mi&gt;&lt;mo data-mjx-variant=&quot;-tex-calligraphic&quot; mathvariant=&quot;script&quot; stretchy=&quot;false&quot;&gt;−&lt;/mo&gt;&lt;msub&gt;&lt;mi data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;ϕ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;𝓃&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo data-mjx-variant=&quot;-tex-calligraphic&quot; mathvariant=&quot;script&quot; stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo data-mjx-variant=&quot;-tex-calligraphic&quot; mathvariant=&quot;script&quot; stretchy=&quot;false&quot;&gt;−&lt;/mo&gt;&lt;msub&gt;&lt;mi data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;ℰ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;𝒸&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;msub&gt;&lt;mi data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;𝓀&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;ℬ&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;𝒯&lt;/mi&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;mo data-mjx-texclass=&quot;CLOSE&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P989>
+        <mathmoddb:P989 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;ψ&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;ϕ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo stretchy=&quot;false&quot;&gt;=&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;N&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;c&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mfrac&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/mrow&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;exp&lt;/mi&gt;&lt;mo&gt;&amp;#x2061;&lt;/mo&gt;&lt;mrow data-mjx-texclass=&quot;INNER&quot;&gt;&lt;mo data-mjx-texclass=&quot;OPEN&quot;&gt;(&lt;/mo&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mfrac&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;q&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;ψ&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;−&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;ϕ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo stretchy=&quot;false&quot;&gt;−&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;E&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;c&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;msub&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;mo data-mjx-texclass=&quot;CLOSE&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;mo stretchy=&quot;false&quot;&gt;+&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P989>
         <rdfs:label xml:lang="en">Fermi-Dirac statistics for electrons</rdfs:label>
         <mathmoddb:P1460 rdf:resource="https://portal.mardi4nfdi.de/entity/Q5981696"/>
         <mathmoddb:P1495 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534265"/>
-        <schema:description xml:lang="en">Fermi-Dirac statistical distribution function for a 3D electron gas</schema:description>
+        <mathmoddb:P1684 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674241"/>
+        <schema:description xml:lang="en">statistical distribution function for a 3D electron gas</schema:description>
     </owl:NamedIndividual>
     <owl:Axiom>
         <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7463388"/>
@@ -80335,6 +80455,12 @@
         <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;φ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
         <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673829"/>
     </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7463388"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1684"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674241"/>
+        <mathmoddb:P1674 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674256"/>
+    </owl:Axiom>
     
 
 
@@ -80343,68 +80469,477 @@
 
     <owl:NamedIndividual rdf:about="https://portal.mardi4nfdi.de/entity/Q7463412">
         <rdf:type rdf:resource="https://portal.mardi4nfdi.de/entity/Q96183"/>
-        <mathmoddb:P989 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P989>
-        <mathmoddb:P989 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P989>
-        <mathmoddb:P989 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;ψ&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;ϕ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo stretchy=&quot;false&quot;&gt;=&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;N&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;v&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;msub&gt;&lt;mi data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;ℱ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mn data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;1&lt;/mn&gt;&lt;mo lspace=&quot;0&quot; rspace=&quot;0&quot;&gt;/&lt;/mo&gt;&lt;mn data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;2&lt;/mn&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mrow data-mjx-texclass=&quot;INNER&quot;&gt;&lt;mo data-mjx-texclass=&quot;OPEN&quot;&gt;(&lt;/mo&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mfrac&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;𝓆&lt;/mi&gt;&lt;mo data-mjx-variant=&quot;-tex-calligraphic&quot; mathvariant=&quot;script&quot; stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;msub&gt;&lt;mi data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;ϕ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;𝓅&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo data-mjx-variant=&quot;-tex-calligraphic&quot; mathvariant=&quot;script&quot; stretchy=&quot;false&quot;&gt;−&lt;/mo&gt;&lt;mi data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;ψ&lt;/mi&gt;&lt;mo data-mjx-variant=&quot;-tex-calligraphic&quot; mathvariant=&quot;script&quot; stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo data-mjx-variant=&quot;-tex-calligraphic&quot; mathvariant=&quot;script&quot; stretchy=&quot;false&quot;&gt;+&lt;/mo&gt;&lt;msub&gt;&lt;mi data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;ℰ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;𝓋&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;msub&gt;&lt;mi data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;𝓀&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;ℬ&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi data-mjx-variant=&quot;-tex-calligraphic&quot;&gt;𝒯&lt;/mi&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;mo data-mjx-texclass=&quot;CLOSE&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P989>
-        <mathmoddb:P989 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;q&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P989>
-        <mathmoddb:P989 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;ψ&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P989>
-        <mathmoddb:P989 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;E&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;v&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P989>
-        <mathmoddb:P989 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;N&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;v&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P989>
-        <mathmoddb:P989 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P989>
-        <mathmoddb:P989 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;φ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P989>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;q&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;ψ&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;E&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;v&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;N&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;v&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;φ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P989 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;ψ&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;ϕ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo stretchy=&quot;false&quot;&gt;=&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;N&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;v&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mfrac&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/mrow&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;exp&lt;/mi&gt;&lt;mo&gt;&amp;#x2061;&lt;/mo&gt;&lt;mrow data-mjx-texclass=&quot;INNER&quot;&gt;&lt;mo data-mjx-texclass=&quot;OPEN&quot;&gt;(&lt;/mo&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mfrac&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;q&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;ϕ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo stretchy=&quot;false&quot;&gt;−&lt;/mo&gt;&lt;mi&gt;ψ&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo stretchy=&quot;false&quot;&gt;+&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;E&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;v&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;msub&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;mo data-mjx-texclass=&quot;CLOSE&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;mo stretchy=&quot;false&quot;&gt;+&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P989>
         <rdfs:label xml:lang="en">Fermi-Dirac statistics for holes</rdfs:label>
         <mathmoddb:P1460 rdf:resource="https://portal.mardi4nfdi.de/entity/Q5981696"/>
         <mathmoddb:P1495 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534265"/>
-        <schema:description xml:lang="en">Fermi-Dirac statistical distribution for a 3D hole gas</schema:description>
+        <mathmoddb:P1684 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674242"/>
+        <schema:description xml:lang="en">statistical distribution function for a 3D hole gas</schema:description>
     </owl:NamedIndividual>
     <owl:Axiom>
         <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7463412"/>
-        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P989"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
         <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
         <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673697"/>
     </owl:Axiom>
     <owl:Axiom>
         <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7463412"/>
-        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P989"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
         <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
         <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673830"/>
     </owl:Axiom>
     <owl:Axiom>
         <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7463412"/>
-        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P989"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
         <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;q&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
         <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673828"/>
     </owl:Axiom>
     <owl:Axiom>
         <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7463412"/>
-        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P989"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
         <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;ψ&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
         <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534319"/>
     </owl:Axiom>
     <owl:Axiom>
         <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7463412"/>
-        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P989"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
         <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;E&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;v&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
         <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673784"/>
     </owl:Axiom>
     <owl:Axiom>
         <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7463412"/>
-        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P989"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
         <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;N&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;v&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
         <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673831"/>
     </owl:Axiom>
     <owl:Axiom>
         <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7463412"/>
-        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P989"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
         <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
         <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673825"/>
     </owl:Axiom>
     <owl:Axiom>
         <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7463412"/>
-        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P989"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
         <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline mathjax_ignore&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;φ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
         <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673832"/>
     </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7463412"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1684"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674242"/>
+        <mathmoddb:P1674 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674256"/>
+    </owl:Axiom>
+    
+
+
+    <!-- https://portal.mardi4nfdi.de/entity/Q7470447 -->
+
+
+    <owl:NamedIndividual rdf:about="https://portal.mardi4nfdi.de/entity/Q7470447">
+        <rdf:type rdf:resource="https://portal.mardi4nfdi.de/entity/Q68663"/>
+        <rdfs:label xml:lang="en">drift-diffusion model (Fermi-Dirac statistics)</rdfs:label>
+        <mathmoddb:P1459 xml:lang="en">Semiconductor drift-diffusion models are closely related to reaction–diffusion systems and Poisson–Nernst–Planck models. The latter are used in biological applications to model electro-diffusive ion transport through ion channels across cell membranes.</mathmoddb:P1459>
+        <mathmoddb:P1459 xml:lang="en">The drift-diffusion system describes the semi-classical transport of free electrons and holes in a self-consistent electric field using a drift-diffusion approximation. It became the standard model to describe the current flow in semiconductor devices such as diodes, transistors, LEDs, solar cells and lasers, as well as  quantum nanostructures and organic semiconductors.</mathmoddb:P1459>
+        <mathmoddb:P1460 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534270"/>
+        <mathmoddb:P147 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534341"/>
+        <mathmoddb:P147 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6684617"/>
+        <mathmoddb:P147 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6684618"/>
+        <mathmoddb:P1495 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534265"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534329"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534333"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674284"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674285"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674308"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674312"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674313"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674322"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674323"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6775756"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6775757"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q7463388"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q7463412"/>
+        <mathmoddb:P1656 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6675388"/>
+        <mathmoddb:P1684 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6675396"/>
+        <mathmoddb:P1690 rdf:resource="https://archive.org/details/bstj29-4-560"/>
+        <mathmoddb:P286 rdf:resource="https://portal.mardi4nfdi.de/entity/Q5367111"/>
+        <mathmoddb:P286 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6672206"/>
+        <mathmoddb:P286 rdf:resource="https://portal.mardi4nfdi.de/entity/Q7284042"/>
+        <schema:description xml:lang="en">mathematical model for semiclassical transport of free electrons and holes in a self-consistent electric field, with Fermi-Dirac statistics</schema:description>
+    </owl:NamedIndividual>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470447"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534329"/>
+        <mathmoddb:P146 xml:lang="en">8</mathmoddb:P146>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534259"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470447"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534333"/>
+        <mathmoddb:P146 xml:lang="en">11</mathmoddb:P146>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534259"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470447"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674284"/>
+        <mathmoddb:P146 xml:lang="en">2</mathmoddb:P146>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q7270342"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470447"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674285"/>
+        <mathmoddb:P146 xml:lang="en">3</mathmoddb:P146>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q7270342"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470447"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674308"/>
+        <mathmoddb:P146 xml:lang="en">1</mathmoddb:P146>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q7270342"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470447"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674312"/>
+        <mathmoddb:P146 xml:lang="en">9</mathmoddb:P146>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534259"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470447"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674313"/>
+        <mathmoddb:P146 xml:lang="en">10</mathmoddb:P146>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534259"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470447"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674322"/>
+        <mathmoddb:P146 xml:lang="en">12</mathmoddb:P146>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534259"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470447"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674323"/>
+        <mathmoddb:P146 xml:lang="en">13</mathmoddb:P146>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534259"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470447"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6775756"/>
+        <mathmoddb:P146 xml:lang="en">4</mathmoddb:P146>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470447"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6775757"/>
+        <mathmoddb:P146 xml:lang="en">5</mathmoddb:P146>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470447"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q7463388"/>
+        <mathmoddb:P146 xml:lang="en">6</mathmoddb:P146>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470447"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q7463412"/>
+        <mathmoddb:P146 xml:lang="en">7</mathmoddb:P146>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470447"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1684"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6675396"/>
+        <mathmoddb:P1674 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674256"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470447"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P286"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q5367111"/>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6672344"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470447"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P286"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6672206"/>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6672366"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470447"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P286"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q7284042"/>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6672366"/>
+    </owl:Axiom>
+    
+
+
+    <!-- https://portal.mardi4nfdi.de/entity/Q7470546 -->
+
+
+    <owl:NamedIndividual rdf:about="https://portal.mardi4nfdi.de/entity/Q7470546">
+        <rdf:type rdf:resource="https://portal.mardi4nfdi.de/entity/Q68663"/>
+        <rdfs:label xml:lang="en">Langmuir-Hinshelwood model (bimolecular, competitive molecular adsorption)</rdfs:label>
+        <mathmoddb:P1459 xml:lang="en">Kinetic model for a heterogeneously catalysed bimolecular reaction in which two reactants adsorb molecularly (non-dissociatively) and competitively on a common set of identical surface sites and react in the adsorbed state. The model assumes that adsorption and desorption of both reactants are in quasi-equilibrium, that the bimolecular surface reaction is rate-determining and irreversible, that the product desorbs immediately and occupies no sites, that the surface is homogeneous with monolayer coverage and no lateral interactions between adsorbates, and that the probability of a reactive pair is proportional to the product of the surface coverages of both reactants (mean-field assumption). Under these assumptions the reaction rate follows the Langmuir–Hinshelwood rate equation. The model is a standard starting point for fitting reaction rate data in heterogeneous catalysis.</mathmoddb:P1459>
+        <mathmoddb:P1460 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534270"/>
+        <mathmoddb:P1495 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534265"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470748"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470749"/>
+        <mathmoddb:P558 rdf:resource="https://portal.mardi4nfdi.de/entity/Q1453939"/>
+        <mathmoddb:P558 rdf:resource="https://portal.mardi4nfdi.de/entity/Q74562"/>
+        <schema:description xml:lang="en">rate model for a bimolecular surface reaction between two species adsorbed competitively and molecularly on identical catalyst sites</schema:description>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://portal.mardi4nfdi.de/entity/Q7470547 -->
+
+
+    <owl:NamedIndividual rdf:about="https://portal.mardi4nfdi.de/entity/Q7470547">
+        <rdf:type rdf:resource="https://portal.mardi4nfdi.de/entity/Q68663"/>
+        <rdfs:label xml:lang="en">drift-diffusion model</rdfs:label>
+        <mathmoddb:P1459 xml:lang="en">Semiconductor drift-diffusion models are closely related to reaction–diffusion systems and Poisson–Nernst–Planck models. The latter are used in biological applications to model electro-diffusive ion transport through ion channels across cell membranes.</mathmoddb:P1459>
+        <mathmoddb:P1459 xml:lang="en">The drift-diffusion system describes the semi-classical transport of free electrons and holes in a self-consistent electric field using a drift-diffusion approximation. It became the standard model to describe the current flow in semiconductor devices such as diodes, transistors, LEDs, solar cells and lasers, as well as  quantum nanostructures and organic semiconductors.</mathmoddb:P1459>
+        <mathmoddb:P1460 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534270"/>
+        <mathmoddb:P147 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534341"/>
+        <mathmoddb:P147 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6684617"/>
+        <mathmoddb:P147 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6684618"/>
+        <mathmoddb:P1495 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534265"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534329"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534333"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674284"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674285"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674308"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674312"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674313"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674322"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674323"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6775756"/>
+        <mathmoddb:P1560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6775757"/>
+        <mathmoddb:P1656 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6675388"/>
+        <mathmoddb:P1684 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6675396"/>
+        <mathmoddb:P1684 rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470447"/>
+        <mathmoddb:P1690 rdf:resource="https://archive.org/details/bstj29-4-560"/>
+        <mathmoddb:P1690 rdf:resource="https://en.wikipedia.org/wiki/Convection%E2%80%93diffusion_equation"/>
+        <mathmoddb:P1690 rdf:resource="https://www.wikidata.org/wiki/Q343279"/>
+        <mathmoddb:P286 rdf:resource="https://portal.mardi4nfdi.de/entity/Q5367111"/>
+        <mathmoddb:P286 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6672206"/>
+        <mathmoddb:P286 rdf:resource="https://portal.mardi4nfdi.de/entity/Q7284042"/>
+        <schema:description xml:lang="en">mathematical model for semiclassical transport of free electrons and holes in a self-consistent electric field</schema:description>
+    </owl:NamedIndividual>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470547"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534329"/>
+        <mathmoddb:P146 xml:lang="en">6</mathmoddb:P146>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534259"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470547"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534333"/>
+        <mathmoddb:P146 xml:lang="en">9</mathmoddb:P146>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534259"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470547"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674284"/>
+        <mathmoddb:P146 xml:lang="en">2</mathmoddb:P146>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q7270342"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470547"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674285"/>
+        <mathmoddb:P146 xml:lang="en">3</mathmoddb:P146>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q7270342"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470547"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674308"/>
+        <mathmoddb:P146 xml:lang="en">1</mathmoddb:P146>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q7270342"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470547"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674312"/>
+        <mathmoddb:P146 xml:lang="en">7</mathmoddb:P146>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534259"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470547"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674313"/>
+        <mathmoddb:P146 xml:lang="en">8</mathmoddb:P146>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534259"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470547"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674322"/>
+        <mathmoddb:P146 xml:lang="en">10</mathmoddb:P146>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534259"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470547"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6674323"/>
+        <mathmoddb:P146 xml:lang="en">11</mathmoddb:P146>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534259"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470547"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6775756"/>
+        <mathmoddb:P146 xml:lang="en">4</mathmoddb:P146>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470547"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P1560"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6775757"/>
+        <mathmoddb:P146 xml:lang="en">5</mathmoddb:P146>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470547"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P286"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q5367111"/>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6672344"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470547"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P286"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q6672206"/>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6672366"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470547"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P286"/>
+        <owl:annotatedTarget rdf:resource="https://portal.mardi4nfdi.de/entity/Q7284042"/>
+        <mathmoddb:P560 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6672366"/>
+    </owl:Axiom>
+    
+
+
+    <!-- https://portal.mardi4nfdi.de/entity/Q7470748 -->
+
+
+    <owl:NamedIndividual rdf:about="https://portal.mardi4nfdi.de/entity/Q7470748">
+        <rdf:type rdf:resource="https://portal.mardi4nfdi.de/entity/Q96183"/>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;K&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;K&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;θ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P989 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;θ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo stretchy=&quot;false&quot;&gt;=&lt;/mo&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mfrac&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;msub&gt;&lt;mi&gt;K&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo stretchy=&quot;false&quot;&gt;+&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;K&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo stretchy=&quot;false&quot;&gt;+&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;K&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mspace width=&quot;1em&quot;&gt;&lt;/mspace&gt;&lt;msub&gt;&lt;mi&gt;θ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo stretchy=&quot;false&quot;&gt;=&lt;/mo&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mfrac&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;msub&gt;&lt;mi&gt;K&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo stretchy=&quot;false&quot;&gt;+&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;K&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo stretchy=&quot;false&quot;&gt;+&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;K&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P989>
+        <rdfs:label xml:lang="en">extended Langmuir equation (two adsorbates, partial pressures)</rdfs:label>
+        <mathmoddb:P1460 rdf:resource="https://portal.mardi4nfdi.de/entity/Q5981696"/>
+        <mathmoddb:P1495 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534265"/>
+        <schema:description xml:lang="en">equilibrium coverages of two species competing for identical adsorption sites</schema:description>
+    </owl:NamedIndividual>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470748"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;K&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6775769"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470748"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;K&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6775769"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470748"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6822192"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470748"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6822192"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470748"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;θ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6775824"/>
+    </owl:Axiom>
+    
+
+
+    <!-- https://portal.mardi4nfdi.de/entity/Q7470749 -->
+
+
+    <owl:NamedIndividual rdf:about="https://portal.mardi4nfdi.de/entity/Q7470749">
+        <rdf:type rdf:resource="https://portal.mardi4nfdi.de/entity/Q96183"/>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;r&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;θ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P983 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;θ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P983>
+        <mathmoddb:P989 xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;r&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;=&lt;/mo&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;msub&gt;&lt;mi&gt;θ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;msub&gt;&lt;mi&gt;θ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</mathmoddb:P989>
+        <rdfs:label xml:lang="en">Langmuir-Hinshelwood surface reaction rate</rdfs:label>
+        <mathmoddb:P1460 rdf:resource="https://portal.mardi4nfdi.de/entity/Q5981696"/>
+        <mathmoddb:P1495 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534265"/>
+        <schema:description xml:lang="en">surface reaction rate proportional to the product of both coverages</schema:description>
+    </owl:NamedIndividual>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470749"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673803"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470749"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;mi&gt;r&lt;/mi&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6673957"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470749"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;θ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6775824"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470749"/>
+        <owl:annotatedProperty rdf:resource="https://portal.mardi4nfdi.de/entity/P983"/>
+        <owl:annotatedTarget xml:lang="en">&lt;math class=&quot;mwe-math-element mwe-math-element-inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mstyle displaystyle=&quot;true&quot; scriptlevel=&quot;0&quot;&gt;&lt;msub&gt;&lt;mi&gt;θ&lt;/mi&gt;&lt;mrow data-mjx-texclass=&quot;ORD&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/math&gt;</owl:annotatedTarget>
+        <mathmoddb:P984 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6775824"/>
+    </owl:Axiom>
+    
+
+
+    <!-- https://portal.mardi4nfdi.de/entity/Q7470750 -->
+
+
+    <owl:NamedIndividual rdf:about="https://portal.mardi4nfdi.de/entity/Q7470750">
+        <rdf:type rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534292"/>
+        <rdfs:label xml:lang="en">kinetics of heterogeneously catalysed surface reactions</rdfs:label>
+        <mathmoddb:P1460 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534269"/>
+        <mathmoddb:P1495 rdf:resource="https://portal.mardi4nfdi.de/entity/Q6534265"/>
+        <mathmoddb:P1513 rdf:resource="https://portal.mardi4nfdi.de/entity/Q7470546"/>
+        <schema:description xml:lang="en">reaction rates of gas-phase reactants adsorbed on solid catalyst surfaces</schema:description>
+    </owl:NamedIndividual>
     
 
 
