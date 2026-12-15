@@ -67,7 +67,8 @@ The ontology MathModDB is licensed under **[CC-BY 4.0](https://creativecommons.o
 
 
 ## Funding Acknowledgements
-The work has been funded by the DFG (German Research Foundation), project number 460135501, NFDI 29/1 “MaRDI – Mathematische Forschungsdateninitiative”. 
+The work has been funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation), under the National Research Data Infrastructure - NFDI 29/1 and NFDI 29/2 - project number 460135501, “MaRDI – Mathematische Forschungsdateninitiative”. 
+
 <p align="center">
 <img width="35%" height="35%" alt="MaRDI_Logo_L_3_rgba" src="https://github.com/user-attachments/assets/9852f4fe-0ee9-4085-927e-cc48b6b4625b" />
 </p>
