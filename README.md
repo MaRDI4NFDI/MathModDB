@@ -50,7 +50,7 @@ In case you are refering to or using MathModDB, please use the following citatio
 
 ## References
 
-Shehu, A., Schembera, B., Baum, R., Bailly, K. (2026). TS4MathModDB: When the OWL meets the Wikibase – Keeping two Worlds in Sync. Presentation at UC4B 2026 (TS4NFDI). Zenodo. <https://doi.org/10.5281/zenodo.24923232>
+Shehu, A., Schembera, B., Baum, R., Bailly, K. (2026). TS4MathModDB: When the OWL meets the Wikibase – Keeping two Worlds in Sync. Presentation at UC4B 2026 (TS4NFDI). Zenodo. <https://doi.org/10.5281/zenodo.24923231>
 
 Schembera, B., Wübbeling, F., Kleikamp, H., Schmidt, B., Shehu, A., Reidelbach, M., Biedinger, C., Fiedler, J., Koprucki, T., Iglezakis, D. and Göddeke, D., 2025. Towards a Knowledge Graph for Models and Algorithms in Applied Mathematics. In Research Conference on Metadata and Semantics Research (pp. 95–109). Springer Nature. https://doi.org/10.1007/978-3-031-81974-2_8
 
