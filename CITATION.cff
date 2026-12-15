@@ -55,6 +55,101 @@ identifiers:
     type: doi
     value: "10.5281/zenodo.14887874"
 references:
+  - type: conference-paper
+    title: "Towards a Knowledge Graph for Models and Algorithms in Applied Mathematics"
+    authors:
+      - family-names: Schembera
+        given-names: Björn
+      - family-names: Wübbeling
+        given-names: Frank
+      - family-names: Kleikamp
+        given-names: Hendrik
+      - family-names: Schmidt
+        given-names: Burkhard
+      - family-names: Shehu
+        given-names: Aurela
+      - family-names: Reidelbach
+        given-names: Marco
+      - family-names: Biedinger
+        given-names: Christine
+      - family-names: Fiedler
+        given-names: Jochen
+      - family-names: Koprucki
+        given-names: Thomas
+      - family-names: Iglezakis
+        given-names: Dorothea
+      - family-names: Göddeke
+        given-names: Dominik
+    year: 2025
+    collection-title: "Research Conference on Metadata and Semantics Research"
+    collection-type: proceedings
+    start: 95
+    end: 109
+    publisher:
+      name: Springer Nature
+    doi: 10.1007/978-3-031-81974-2_8
+
+  - type: conference-paper
+    title: "Ontologies for Models and Algorithms in Applied Mathematics and Related Disciplines"
+    authors:
+      - family-names: Schembera
+        given-names: Björn
+      - family-names: Wübbeling
+        given-names: Frank
+      - family-names: Kleikamp
+        given-names: Hendrik
+      - family-names: Biedinger
+        given-names: Christine
+      - family-names: Fiedler
+        given-names: Jochen
+      - family-names: Reidelbach
+        given-names: Marco
+      - family-names: Shehu
+        given-names: Aurela
+      - family-names: Schmidt
+        given-names: Burkhard
+      - family-names: Koprucki
+        given-names: Thomas
+      - family-names: Iglezakis
+        given-names: Dorothea
+      - family-names: Göddeke
+        given-names: Dominik
+    year: 2024
+    collection-title: "Research Conference on Metadata and Semantics Research"
+    collection-type: proceedings
+    start: 161
+    end: 168
+    publisher:
+      name: Springer Nature Switzerland
+    location:
+      name: Cham
+    doi: 10.1007/978-3-031-65990-4_14
+
+  - type: conference-paper
+    title: "Building Ontologies and Knowledge Graphs for Mathematics and its Applications"
+    authors:
+      - family-names: Schembera
+        given-names: Björn
+      - family-names: Wübbeling
+        given-names: Frank
+      - family-names: Koprucki
+        given-names: Thomas
+      - family-names: Biedinger
+        given-names: Christine
+      - family-names: Reidelbach
+        given-names: Marco
+      - family-names: Schmidt
+        given-names: Burkhard
+      - family-names: Göddeke
+        given-names: Dominik
+      - family-names: Fiedler
+        given-names: Jochen
+    year: 2023
+    month: 9
+    collection-title: "Proceedings of the Conference on Research Data Infrastructure"
+    collection-type: proceedings
+    volume: 1
+    doi: 10.52825/cordi.v1i.255
   - type: slides
     title: "TS4MathModDB: When the OWL meets the Wikibase – Keeping two Worlds in Sync"
     authors:
