@@ -3,7 +3,7 @@ message: "If you use this software, please cite it as below."
 title:           "MathModDB - An Ontology and Knowledge Graph for Mathematical Models"
 type:            dataset
 version:         2.0.0
-date-released:   2025-07-28
+date-released:   2026-07-28
 repository-code: https://github.com/MaRDI4NFDI/MathModDB
 license:         CC-BY-4.0
 abstract:        "MathModDB is a database of mathematical models developed by the Mathematical Research Data Initiative (MaRDI). MathModDB defines a data model with classes (Mathematical Model, Mathematical Formulation, Academic Discipline, Research Problem, Quantity [Kind], Computational Task, Publication), object properties/relations, data properties and annotation properties as an ontology. This ontology is populated with individuals/data from various fields of applied mathematics, making it a knowledge graph. This OWL version is snapshot of the master copy from the MaRDI Portal"
