@@ -54,3 +54,22 @@ identifiers:
   - description: Initial stable release of MathModDB
     type: doi
     value: "10.5281/zenodo.14887874"
+references:
+  - type: slides
+    title: "TS4MathModDB: When the OWL meets the Wikibase – Keeping two Worlds in Sync"
+    authors:
+      - family-names: Shehu
+        given-names: Aurela
+      - family-names: Schembera
+        given-names: Björn
+      - family-names: Baum
+        given-names: Roman
+      - family-names: Bailly
+        given-names: Kolja
+    year: 2026
+    date-published: 2026-12-07
+    conference:
+      name: UC4B 2026
+    publisher:
+      name: Zenodo
+    doi: 10.5281/zenodo.24923231
