@@ -16,13 +16,12 @@ This folder holds the tool and the current rules. It is versioned with git, so t
 | `MathModDB_validate.py` | the original hand-written checks, input to `init` |
 | `queries/*.rq`, `MathModDB_validate_generated.py` | generated from `rules.json` by `build`/`apply`; do not edit by hand |
 | `MAINTENANCE.md` | the regular curation cycle |
-| `docs/tgdk-2026/PROTOCOL.md` | how the results of the TGDK paper were produced (historical record) |
 
 **License.** The code in this folder (`*.py`, `queries/*.rq`) is licensed under the MIT License, see `LICENSE`. The rule data (`rules.json`, `rules.initial.json`, `candidates.json`) falls under the CC BY 4.0 license of the MathModDB repository.
 
 The Excel files, logs, `log.json`, the label cache `labels.json`, the class folders and `runs/` are written by the tool on your machine and are not committed (see `.gitignore`).
 
-`rules.json` changes with every review round. When rules are used in an experiment or a benchmark, cite the commit or tag of `rules.json`, not just the file. The version used for the TGDK paper (run `final`, 2026-11-23) has 105 enabled rules (57 initial, 48 mined) and the SHA-256 fingerprint `e6dabadad0e913fb…`.
+`rules.json` changes with every review round. When rules are used in an experiment or a benchmark, cite the commit or tag of `rules.json`, not just the file.
 
 ```
 MathModDB_validate.py ──init──▶ rules.json ──build──▶ queries/*.rq, MathModDB_validate_generated.py
@@ -102,7 +101,7 @@ Rows you leave unchanged are skipped ("unchanged").
 - *rules*: per class, kind and origin;
 - *data errors*: not used any more (it listed proposals rejected with a reason code); wrong data shows up as violations in `validate`.
 
-## Evaluation helpers (see docs/tgdk-2026/PROTOCOL.md)
+## Evaluation helpers (see MAINTENANCE.md, section 7)
 
 ```powershell
 py mmdb_rules.py sample --n 20                 # <class>\precision.xlsx: random violations to judge (real-error / false-alarm / unsure)

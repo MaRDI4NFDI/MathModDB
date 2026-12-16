@@ -1,11 +1,71 @@
 # Maintenance protocol: keeping MathModDB's rules and data in good shape
 
-This protocol is for ongoing work after the paper experiment. It has two goals:
+This protocol describes the regular maintenance of MathModDB's validation rules. It has two goals:
 
 - **keep the rules up to date** as MathModDB grows and its modelling changes;
 - **find and fix errors in the data** on the MaRDI portal.
 
-`docs/tgdk-2026/PROTOCOL.md` remains the record of how the paper results were produced. Don't change that one; use this one from now on.
+## Quick start: one maintenance round
+
+The short version of the cycle in section 4, for a round in this repository. Run the commands in PowerShell. `<date>` stands for the date of the round, e.g. `2026-12`.
+
+**0. Setup (once per round)**
+
+```powershell
+cd <path to your clone>\MathModDB
+git switch main
+git pull
+git switch -c cycle-<date>
+cd code\mmdb_rules
+New-Item -ItemType Directory -Force -Path academic_discipline, research_problem, mathematical_model, formula, computational_task, quantity, quantity_kind
+```
+
+The branch keeps `main` unchanged until the round is finished. The class folders are not in git and must exist before the first logged command.
+
+**1. Data quality: find and fix errors**
+
+```powershell
+py -X utf8 -u mmdb_rules.py validate --xlsx "violations_$(Get-Date -Format yyyy-MM-dd).xlsx" 2>&1 | Tee-Object -FilePath "validate_$(Get-Date -Format yyyy-MM-dd_HHmm).log"
+```
+
+Go through the violation file. Fix wrong items on the portal. Where an item is correct and the rule is too strict, note it for step 2. After a few minutes (the query service lags behind the portal), run `validate` again: fixed rows disappear.
+
+**2. Mine new rules and decide**
+
+```powershell
+py -X utf8 -u mmdb_rules.py prepare 2>&1 | Tee-Object -FilePath "prepare_$(Get-Date -Format yyyy-MM-dd_HHmm).log"
+```
+
+Open each `<class>\review.xlsx`. New proposals come first, earlier decisions are filled in. Decide approve / reject / defer (section 5), save, close Excel.
+
+```powershell
+py -X utf8 -u mmdb_rules.py apply --reviewer "<your name>" 2>&1 | Tee-Object -FilePath "apply_$(Get-Date -Format yyyy-MM-dd_HHmm).log"
+```
+
+**3. Check the data with the new rules**
+
+`apply` writes the violations under the new rules to `<class>\after.xlsx`. Fix them on the portal, then run `validate` from step 1 once more.
+
+**4. Save**
+
+```powershell
+py mmdb_rules.py archive "cycle-<date>" --note "what was fixed and decided"
+git add .
+git status
+git commit -m "Rules cycle <date>"
+git push -u origin cycle-<date>
+```
+
+`git status` should list only `rules.json`, `candidates.json`, `queries/` and `MathModDB_validate_generated.py`; Excel files, logs and `runs/` are ignored. Open a pull request on GitHub. After it is merged, tag the new rules version on `main`:
+
+```powershell
+git switch main
+git pull
+git tag -a rules-<yyyy-mm-dd> -m "rules.json after cycle <date>"
+git push origin rules-<yyyy-mm-dd>
+```
+
+Tag only after the merge, otherwise the tag points to a version without the new rules.
 
 ## 1. Ground rules
 
