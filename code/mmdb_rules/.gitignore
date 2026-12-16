@@ -2,6 +2,8 @@
 __pycache__/
 *.pyc
 *.xlsx
+# Excel lock files
+~$*
 *.log
 log.json
 labels.json

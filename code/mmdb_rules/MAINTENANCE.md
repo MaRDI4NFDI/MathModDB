@@ -25,10 +25,10 @@ The branch keeps `main` unchanged until the round is finished. The class folders
 **1. Data quality: find and fix errors**
 
 ```powershell
-py -X utf8 -u mmdb_rules.py validate --xlsx "violations_$(Get-Date -Format yyyy-MM-dd).xlsx" 2>&1 | Tee-Object -FilePath "validate_$(Get-Date -Format yyyy-MM-dd_HHmm).log"
+py -X utf8 -u mmdb_rules.py validate --xlsx "violations\violations_$(Get-Date -Format yyyy-MM-dd_HHmm).csv" 2>&1 | Tee-Object -FilePath "validate_$(Get-Date -Format yyyy-MM-dd_HHmm).log"
 ```
 
-Go through the violation file. Fix wrong items on the portal. Where an item is correct and the rule is too strict, note it for step 2. After a few minutes (the query service lags behind the portal), run `validate` again: fixed rows disappear.
+Go through the violation file in `violations\`. The CSV files are committed unchanged as the record of each round, so don't edit or save them in Excel (German Excel saves CSV with semicolons and another encoding). For triage, open the CSV and save a copy as `.xlsx` (not committed), or write what you did (fixed on the portal, rule too strict, unclear) in `violations\notes.md` or the pull request. Fix wrong items on the portal. Where an item is correct and the rule is too strict, note it for step 2. After a few minutes (the query service lags behind the portal), run `validate` again: fixed rows disappear.
 
 **2. Mine new rules and decide**
 
@@ -56,7 +56,7 @@ git commit -m "Rules cycle <date>"
 git push -u origin cycle-<date>
 ```
 
-`git status` should list only `rules.json`, `candidates.json`, `queries/` and `MathModDB_validate_generated.py`; Excel files, logs and `runs/` are ignored. Open a pull request on GitHub. After it is merged, tag the new rules version on `main`:
+`git status` should list only `rules.json`, `candidates.json`, `queries/`, `MathModDB_validate_generated.py` and the new CSV files in `violations/`; other Excel files, logs and `runs/` are ignored. Open a pull request on GitHub. After it is merged, tag the new rules version on `main`:
 
 ```powershell
 git switch main
@@ -99,7 +99,7 @@ One curator is enough. A second person is only needed if you want to check how c
 ### A. Validate: where are the errors?
 
 ```powershell
-py -X utf8 -u mmdb_rules.py validate --xlsx "violations_$(Get-Date -Format yyyy-MM-dd).xlsx" 2>&1 | Tee-Object -FilePath "validate_$(Get-Date -Format yyyy-MM-dd_HHmm).log"
+py -X utf8 -u mmdb_rules.py validate --xlsx "violations\violations_$(Get-Date -Format yyyy-MM-dd_HHmm).csv" 2>&1 | Tee-Object -FilePath "validate_$(Get-Date -Format yyyy-MM-dd_HHmm).log"
 ```
 
 This runs all active rules against the live portal and writes one row per violation: item, value, rule, explanation. For one class, add `--class formula`.
@@ -203,7 +203,7 @@ To switch a rule off without deleting it, set `"enabled": false` for it in `rule
 
 | Goal | Command |
 |---|---|
-| find errors | `validate --xlsx violations_<date>.xlsx` |
+| find errors | `validate --xlsx violations\violations_<date>_<time>.csv` |
 | look for new rules | `prepare`, decide in `review.xlsx`, `apply` |
 | add a known rule | `add-rule required/max/requires …`, then `apply` |
 | change a decision | edit `review.xlsx`, `apply` |

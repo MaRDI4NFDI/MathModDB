@@ -19,7 +19,9 @@ This folder holds the tool and the current rules. It is versioned with git, so t
 
 **License.** The code in this folder (`*.py`, `queries/*.rq`) is licensed under the MIT License, see `LICENSE`. The rule data (`rules.json`, `rules.initial.json`, `candidates.json`) falls under the CC BY 4.0 license of the MathModDB repository.
 
-The Excel files, logs, `log.json`, the label cache `labels.json`, the class folders and `runs/` are written by the tool on your machine and are not committed (see `.gitignore`).
+`violations/` holds the violation file (CSV) of each maintenance round (`validate --xlsx violations\violations_<date>_<time>.csv`), committed as a record of what was found and fixed.
+
+The other Excel files, logs, `log.json`, the label cache `labels.json`, the class folders and `runs/` are written by the tool on your machine and are not committed (see `.gitignore`).
 
 `rules.json` changes with every review round. When rules are used in an experiment or a benchmark, cite the commit or tag of `rules.json`, not just the file.
 

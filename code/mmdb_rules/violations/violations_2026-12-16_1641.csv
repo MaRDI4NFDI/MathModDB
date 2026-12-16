@@ -1,0 +1,6 @@
+﻿query,violationType,item,relatedValue,detail
+Research Problem,describesAProjectThatUses-wrongType,https://portal.mardi4nfdi.de/entity/Q6775635,https://portal.mardi4nfdi.de/entity/Q13313,describes a project that uses value is not an instance of software
+Research Problem,describesAProjectThatUses-wrongType,https://portal.mardi4nfdi.de/entity/Q6775635,https://portal.mardi4nfdi.de/entity/Q16278,describes a project that uses value is not an instance of software
+Research Problem,describesAProjectThatUses-wrongType,https://portal.mardi4nfdi.de/entity/Q6830614,https://portal.mardi4nfdi.de/entity/Q16496,describes a project that uses value is not an instance of software
+Formula,specializedBy-wrongType,https://portal.mardi4nfdi.de/entity/Q6534305,https://portal.mardi4nfdi.de/entity/Q7253901,specialized-by value is not an instance of formula (or subtype)
+Formula,specializedBy-wrongType,https://portal.mardi4nfdi.de/entity/Q6534310,https://portal.mardi4nfdi.de/entity/Q7253780,specialized-by value is not an instance of formula (or subtype)
