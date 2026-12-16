@@ -1,0 +1,192 @@
+SELECT DISTINCT ?violationType ?item ?relatedValue ?detail
+WHERE {
+  {
+    # `contains` (P1560) value is neither a quantity nor a quantity kind
+    ?item wdt:P31 wd:Q6534245 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P1560 ?stmt .
+    ?stmt ps:P1560 ?relatedValue .
+    FILTER NOT EXISTS {
+      ?relatedValue wdt:P31 ?allowedType .
+      VALUES ?allowedType { wd:Q6534237 wd:Q6534245 }
+    }
+    BIND("contains-wrongType" AS ?violationType)
+    BIND("contains value is neither an instance of quantity nor quantity kind" AS ?detail)
+  }
+  UNION
+  {
+    # `contains` role qualifier not in the allowed set
+    ?item wdt:P31 wd:Q6534245 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P1560 ?stmt .
+    ?stmt ps:P1560 ?relatedValue ;
+          pq:P560 ?qualifierValue .
+    FILTER (?qualifierValue NOT IN (wd:Q6775641, wd:Q6480317, wd:Q6480299, wd:Q6534255, wd:Q6480295, wd:Q6480341))
+    BIND("contains-invalidRole" AS ?violationType)
+    BIND(CONCAT("contains role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
+  }
+  UNION
+  {
+    # `described by source` (P286) value is not an allowed publication type
+    ?item wdt:P31 wd:Q6534245 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P286 ?stmt .
+    ?stmt ps:P286 ?relatedValue .
+    FILTER NOT EXISTS {
+      ?relatedValue wdt:P31 ?allowedType .
+      VALUES ?allowedType { wd:Q56887 wd:Q56888 wd:Q56552 wd:Q56763 wd:Q57010 wd:Q56927 wd:Q56401 wd:Q57006 wd:Q56973 wd:Q56536 wd:Q7268923 wd:Q7270076 wd:Q56538 wd:Q56449 wd:Q7274954 wd:Q7284804 wd:Q7284810 wd:Q7284813 wd:Q56811 wd:Q7284835 wd:Q7284945 }
+    }
+    BIND("describedBySource-wrongType" AS ?violationType)
+    BIND("described-by-source value is not an instance of an allowed publication type" AS ?detail)
+  }
+  UNION
+  {
+    # `described by source` role qualifier not in the allowed set
+    ?item wdt:P31 wd:Q6534245 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P286 ?stmt .
+    ?stmt ps:P286 ?relatedValue ;
+          pq:P560 ?qualifierValue .
+    FILTER (?qualifierValue NOT IN (wd:Q6672366, wd:Q6480405, wd:Q6672344, wd:Q6672349, wd:Q6775621, wd:Q6825292, wd:Q6825298))
+    BIND("describedBySource-invalidRole" AS ?violationType)
+    BIND(CONCAT("described-by-source role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
+  }
+  UNION
+  {
+    # `nondimensionalized by` (P1658) value is neither a quantity nor quantity kind
+    ?item wdt:P31 wd:Q6534245 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P1658 ?stmt .
+    ?stmt ps:P1658 ?relatedValue .
+    FILTER NOT EXISTS {
+      ?relatedValue wdt:P31 ?allowedType .
+      VALUES ?allowedType { wd:Q6534237 wd:Q6534245 }
+    }
+    BIND("nondimensionalizedBy-wrongType" AS ?violationType)
+    BIND("nondimensionalized-by value is neither an instance of quantity nor quantity kind" AS ?detail)
+  }
+  UNION
+  {
+    # `specialized by` (P1684) value must not itself be a quantity kind -- a quantity kind cannot be specialized by another quantity kind
+    ?item wdt:P31 wd:Q6534245 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P1684 ?stmt .
+    ?stmt ps:P1684 ?relatedValue .
+    ?relatedValue wdt:P31 wd:Q6534245 .
+    BIND("specializedBy-quantityKindByQuantityKind" AS ?violationType)
+    BIND("specialized-by value is itself an instance of quantity kind -- a quantity kind cannot be specialized by another quantity kind" AS ?detail)
+  }
+  UNION
+  {
+    # at most one `ISQ dimension` (P1212) statement per item (mined)
+    ?item wdt:P31 wd:Q6534245 .
+    ?item wdt:P1495 wd:Q6534265 .
+    {
+      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+        ?item wdt:P31 wd:Q6534245 .
+        ?item p:P1212 ?cntStmt .
+      } GROUP BY ?item
+    }
+    FILTER (?count > 1)
+    BIND("isqDimension-tooMany" AS ?violationType)
+    BIND(CONCAT("more ISQ dimension statements than allowed; found: ", STR(?count)) AS ?detail)
+  }
+  UNION
+  {
+    # every item must have `MaRDI profile type` (P1460) with value MaRDI quantity profile (Q6534271) (mined)
+    ?item wdt:P31 wd:Q6534245 .
+    ?item wdt:P1495 wd:Q6534265 .
+    FILTER NOT EXISTS {
+      ?item p:P1460 ?reqStmt .
+      ?reqStmt ps:P1460 ?reqValue .
+      VALUES ?reqValue { wd:Q6534271 }
+    }
+    BIND("mardiProfileType-missing" AS ?violationType)
+    BIND("item has no MaRDI profile type statement with value MaRDI quantity profile" AS ?detail)
+  }
+  UNION
+  {
+    # at most one `QUDT quantity kind ID` (P1654) statement per item (mined)
+    ?item wdt:P31 wd:Q6534245 .
+    ?item wdt:P1495 wd:Q6534265 .
+    {
+      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+        ?item wdt:P31 wd:Q6534245 .
+        ?item p:P1654 ?cntStmt .
+      } GROUP BY ?item
+    }
+    FILTER (?count > 1)
+    BIND("qudtQuantityKindID-tooMany" AS ?violationType)
+    BIND(CONCAT("more QUDT quantity kind ID statements than allowed; found: ", STR(?count)) AS ?detail)
+  }
+  UNION
+  {
+    # `similar to` (P1691) value is not an instance of an allowed class (mined)
+    ?item wdt:P31 wd:Q6534245 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P1691 ?stmt .
+    ?stmt ps:P1691 ?relatedValue .
+    FILTER NOT EXISTS {
+      ?relatedValue wdt:P31 wd:Q6534245 .
+    }
+    BIND("similarTo-wrongType" AS ?violationType)
+    BIND("similar to value is not an instance of Quantity Kind" AS ?detail)
+  }
+  UNION
+  {
+    # `named by` (P1739) value is not an instance of an allowed class (mined)
+    ?item wdt:P31 wd:Q6534245 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P1739 ?stmt .
+    ?stmt ps:P1739 ?relatedValue .
+    FILTER NOT EXISTS {
+      ?relatedValue wdt:P31 wd:Q57162 .
+    }
+    BIND("namedBy-wrongType" AS ?violationType)
+    BIND("named by value is not an instance of human" AS ?detail)
+  }
+  UNION
+  {
+    # `named after` (P558) value is not an instance of an allowed class (mined)
+    ?item wdt:P31 wd:Q6534245 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P558 ?stmt .
+    ?stmt ps:P558 ?relatedValue .
+    FILTER NOT EXISTS {
+      ?relatedValue wdt:P31 wd:Q57162 .
+    }
+    BIND("namedAfter-wrongType" AS ?violationType)
+    BIND("named after value is not an instance of human" AS ?detail)
+  }
+  UNION
+  {
+    # at most one `Wikidata QID` (P12) statement per item (mined)
+    ?item wdt:P31 wd:Q6534245 .
+    ?item wdt:P1495 wd:Q6534265 .
+    {
+      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+        ?item wdt:P31 wd:Q6534245 .
+        ?item p:P12 ?cntStmt .
+      } GROUP BY ?item
+    }
+    FILTER (?count > 1)
+    BIND("wikidataQID-tooMany" AS ?violationType)
+    BIND(CONCAT("more Wikidata QID statements than allowed; found: ", STR(?count)) AS ?detail)
+  }
+  UNION
+  {
+    # at most one `MaRDI profile type` (P1460) statement per item (mined)
+    ?item wdt:P31 wd:Q6534245 .
+    ?item wdt:P1495 wd:Q6534265 .
+    {
+      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+        ?item wdt:P31 wd:Q6534245 .
+        ?item p:P1460 ?cntStmt .
+      } GROUP BY ?item
+    }
+    FILTER (?count > 1)
+    BIND("mardiProfileType-tooMany" AS ?violationType)
+    BIND(CONCAT("more MaRDI profile type statements than allowed; found: ", STR(?count)) AS ?detail)
+  }
+}
+ORDER BY ?violationType ?item

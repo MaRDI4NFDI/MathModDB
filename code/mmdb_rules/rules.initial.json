@@ -1,0 +1,1332 @@
+{
+  "settings": {
+    "endpoint": "https://query.portal.mardi4nfdi.de/sparql",
+    "community_property": "P1495",
+    "community": "Q6534265",
+    "classes": [
+      {
+        "qid": "Q60231",
+        "name": "Academic Discipline"
+      },
+      {
+        "qid": "Q6534292",
+        "name": "Research Problem"
+      },
+      {
+        "qid": "Q68663",
+        "name": "Mathematical Model"
+      },
+      {
+        "qid": "Q96183",
+        "name": "Formula"
+      },
+      {
+        "qid": "Q6534247",
+        "name": "Computational Task"
+      },
+      {
+        "qid": "Q6534237",
+        "name": "Quantity"
+      },
+      {
+        "qid": "Q6534245",
+        "name": "Quantity Kind"
+      }
+    ],
+    "exclude_properties": [
+      "P31",
+      "P1495",
+      "P1460"
+    ],
+    "structure_exclude_properties": [
+      "P31",
+      "P1495"
+    ],
+    "mining": {
+      "min_support": 1,
+      "min_items": 1,
+      "min_share": 0.0,
+      "rare_below": 3,
+      "max_examples": 5,
+      "max_literal_values": 20,
+      "required_min_share": 0.5,
+      "dominant_value_share": 0.9,
+      "max_one_min_share": 0.9,
+      "requires_min_confidence": 0.9,
+      "requires_min_items": 3,
+      "requires_max_then_share": 0.9
+    }
+  },
+  "rules": [
+    {
+      "id": "AcademicDiscipline.contains-wrong-type",
+      "class": "Q60231",
+      "kind": "value_type",
+      "property": "P1560",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q6534292"
+      ],
+      "value_in_community": false,
+      "violation_type": "contains-wrong-type",
+      "detail": "contains value is not an instance of research problem",
+      "description": "`contains` (P1560) value is not a MathModDB research problem",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "AcademicDiscipline.specializedBy-wrong-type",
+      "class": "Q60231",
+      "kind": "value_type",
+      "property": "P1684",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q60231"
+      ],
+      "value_in_community": false,
+      "violation_type": "specializedBy-wrong-type",
+      "detail": "specialized-by value is not an instance of academic discipline",
+      "description": "`specialized by` (P1684) value is not an academic discipline (community not required)",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "AcademicDiscipline.describedBySource-wrongType",
+      "class": "Q60231",
+      "kind": "value_type",
+      "property": "P286",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q56887",
+        "Q56888",
+        "Q56552",
+        "Q56763",
+        "Q57010",
+        "Q56927",
+        "Q56401",
+        "Q57006",
+        "Q56973",
+        "Q56536",
+        "Q7268923",
+        "Q7270076",
+        "Q56538",
+        "Q56449",
+        "Q7274954",
+        "Q7284804",
+        "Q7284810",
+        "Q7284813",
+        "Q56811",
+        "Q7284835",
+        "Q7284945"
+      ],
+      "value_in_community": false,
+      "violation_type": "describedBySource-wrongType",
+      "detail": "described-by-source value is not an instance of an allowed publication type",
+      "description": "`described by source` (P286) value is not an allowed publication type",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "AcademicDiscipline.describedBySource-invalidRole",
+      "class": "Q60231",
+      "kind": "qualifier_values",
+      "property": "P286",
+      "qualifier": "P560",
+      "value_classes": [],
+      "allowed_values": [
+        "Q6672366",
+        "Q6480405",
+        "Q6672344",
+        "Q6672349",
+        "Q6775621",
+        "Q6825292",
+        "Q6825298"
+      ],
+      "literal_values": false,
+      "violation_type": "describedBySource-invalidRole",
+      "detail": "described-by-source role qualifier is not an allowed value: ",
+      "description": "`described by source` role qualifier (pq:P560) not in the allowed set",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "ResearchProblem.modelledBy-wrongType",
+      "class": "Q6534292",
+      "kind": "value_type",
+      "property": "P1513",
+      "mode": "direct",
+      "allowed_classes": [
+        "Q68663"
+      ],
+      "value_in_community": false,
+      "violation_type": "modelledBy-wrongType",
+      "detail": "modelled-by value is not an instance of mathematical model",
+      "description": "`modelled by` (P1513) value is not a mathematical model (community not required)",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "ResearchProblem.specializedBy-wrongType",
+      "class": "Q6534292",
+      "kind": "value_type",
+      "property": "P1684",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q6534292"
+      ],
+      "value_in_community": false,
+      "violation_type": "specializedBy-wrongType",
+      "detail": "specialized-by value is not an instance of research problem in community MathModDB",
+      "description": "`specialized by` (P1684) value is not a research problem (community not required)",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "ResearchProblem.describedBySource-wrongType",
+      "class": "Q6534292",
+      "kind": "value_type",
+      "property": "P286",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q56887",
+        "Q56888",
+        "Q56552",
+        "Q56763",
+        "Q57010",
+        "Q56927",
+        "Q56401",
+        "Q57006",
+        "Q56973",
+        "Q56536",
+        "Q7268923",
+        "Q7270076",
+        "Q56538",
+        "Q56449",
+        "Q7274954",
+        "Q7284804",
+        "Q7284810",
+        "Q7284813",
+        "Q56811",
+        "Q7284835",
+        "Q7284945"
+      ],
+      "value_in_community": false,
+      "violation_type": "describedBySource-wrongType",
+      "detail": "described-by-source value is not an instance of an allowed publication type",
+      "description": "`described by source` (P286) value is not an allowed publication type",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "ResearchProblem.describedBySource-invalidRole",
+      "class": "Q6534292",
+      "kind": "qualifier_values",
+      "property": "P286",
+      "qualifier": "P560",
+      "value_classes": [],
+      "allowed_values": [
+        "Q6672366",
+        "Q6480405",
+        "Q6672344",
+        "Q6672349",
+        "Q6775621",
+        "Q6825292",
+        "Q6825298"
+      ],
+      "literal_values": false,
+      "violation_type": "describedBySource-invalidRole",
+      "detail": "described-by-source role qualifier is not an allowed value: ",
+      "description": "`described by source` role qualifier (pq:P560) not in the allowed set",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "MathematicalModel.assumes-wrongType",
+      "class": "Q68663",
+      "kind": "value_type",
+      "property": "P1674",
+      "mode": "direct",
+      "allowed_classes": [
+        "Q96183"
+      ],
+      "value_in_community": false,
+      "violation_type": "assumes-wrongType",
+      "detail": "assumes value is not an instance of formula",
+      "description": "`assumes` (P1674) value is not a formula",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "MathematicalModel.contains-wrongType",
+      "class": "Q68663",
+      "kind": "value_type",
+      "property": "P1560",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q68663",
+        "Q96183"
+      ],
+      "value_in_community": false,
+      "violation_type": "contains-wrongType",
+      "detail": "contains value is neither an instance of mathematical model nor formula",
+      "description": "`contains` (P1560) value is neither a mathematical model nor a formula",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "MathematicalModel.contains-invalidRole",
+      "class": "Q68663",
+      "kind": "qualifier_values",
+      "property": "P1560",
+      "qualifier": "P560",
+      "value_classes": [
+        "Q96183"
+      ],
+      "allowed_values": [
+        "Q6775641",
+        "Q6534259",
+        "Q6775579",
+        "Q6775587",
+        "Q6534262",
+        "Q6534266",
+        "Q6534267",
+        "Q6534264",
+        "Q6480299",
+        "Q6480317",
+        "Q6480341",
+        "Q6534255",
+        "Q6480295",
+        "Q7270342",
+        "Q6775640",
+        "Q6775618"
+      ],
+      "literal_values": false,
+      "violation_type": "contains-invalidRole",
+      "detail": "contains (formula-valued) role qualifier is not an allowed value: ",
+      "description": "`contains` (P1560) role qualifier (pq:P560) invalid, when the value is a formula",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "MathematicalModel.approximatedBy-wrongType",
+      "class": "Q68663",
+      "kind": "value_type",
+      "property": "P1655",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q68663"
+      ],
+      "value_in_community": false,
+      "violation_type": "approximatedBy-wrongType",
+      "detail": "approximated-by value is not an instance of mathematical model",
+      "description": "`approximated by` (P1655) value is not a mathematical model",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "MathematicalModel.discretizedBy-wrongType",
+      "class": "Q68663",
+      "kind": "value_type",
+      "property": "P1656",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q68663"
+      ],
+      "value_in_community": false,
+      "violation_type": "discretizedBy-wrongType",
+      "detail": "discretized-by value is not an instance of mathematical model",
+      "description": "`discretized by` (P1656) value is not a mathematical model",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "MathematicalModel.linearizedBy-wrongType",
+      "class": "Q68663",
+      "kind": "value_type",
+      "property": "P1657",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q68663"
+      ],
+      "value_in_community": false,
+      "violation_type": "linearizedBy-wrongType",
+      "detail": "linearized-by value is not an instance of mathematical model",
+      "description": "`linearized by` (P1657) value is not a mathematical model",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "MathematicalModel.specializedBy-wrongType",
+      "class": "Q68663",
+      "kind": "value_type",
+      "property": "P1684",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q68663"
+      ],
+      "value_in_community": true,
+      "violation_type": "specializedBy-wrongType",
+      "detail": "specialized-by value is not an instance of mathematical model in community MathModDB",
+      "description": "`specialized by` (P1684) value is not a MathModDB mathematical model",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "MathematicalModel.describedBySource-wrongType",
+      "class": "Q68663",
+      "kind": "value_type",
+      "property": "P286",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q56887",
+        "Q56888",
+        "Q56552",
+        "Q56763",
+        "Q57010",
+        "Q56927",
+        "Q56401",
+        "Q57006",
+        "Q56973",
+        "Q56536",
+        "Q7268923",
+        "Q7270076",
+        "Q56538",
+        "Q56449",
+        "Q7274954",
+        "Q7284804",
+        "Q7284810",
+        "Q7284813",
+        "Q56811",
+        "Q7284835",
+        "Q7284945"
+      ],
+      "value_in_community": false,
+      "violation_type": "describedBySource-wrongType",
+      "detail": "described-by-source value is not an instance of an allowed publication type",
+      "description": "`described by source` (P286) value is not an allowed publication type",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "MathematicalModel.describedBySource-invalidRole",
+      "class": "Q68663",
+      "kind": "qualifier_values",
+      "property": "P286",
+      "qualifier": "P560",
+      "value_classes": [],
+      "allowed_values": [
+        "Q6672366",
+        "Q6480405",
+        "Q6672344",
+        "Q6672349",
+        "Q6775621",
+        "Q6825292",
+        "Q6825298"
+      ],
+      "literal_values": false,
+      "violation_type": "describedBySource-invalidRole",
+      "detail": "described-by-source role qualifier is not an allowed value: ",
+      "description": "`described by source` role qualifier (pq:P560) not in the allowed set",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "MathematicalModel.usedBy-wrongType",
+      "class": "Q68663",
+      "kind": "value_type",
+      "property": "P147",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q6534247"
+      ],
+      "value_in_community": false,
+      "violation_type": "usedBy-wrongType",
+      "detail": "used-by value is not an instance of computational task in community MathModDB",
+      "description": "`used by` (P147) value is not a computational task",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Formula.assumes-wrongType",
+      "class": "Q96183",
+      "kind": "value_type",
+      "property": "P1674",
+      "mode": "direct",
+      "allowed_classes": [
+        "Q96183"
+      ],
+      "value_in_community": false,
+      "violation_type": "assumes-wrongType",
+      "detail": "assumes value is not an instance of formula",
+      "description": "`assumes` (P1674) value is not a formula (narrow type: Q96183 only)",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Formula.approximatedBy-wrongType",
+      "class": "Q96183",
+      "kind": "value_type",
+      "property": "P1655",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q96183",
+        "Q6672081",
+        "Q6822213",
+        "Q6672083"
+      ],
+      "value_in_community": false,
+      "violation_type": "approximatedBy-wrongType",
+      "detail": "approximated-by value is not an instance of formula (or subtype)",
+      "description": "`approximated by` (P1655) value is not a formula (or formula subtype)",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Formula.contains-wrongType",
+      "class": "Q96183",
+      "kind": "value_type",
+      "property": "P1560",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q96183",
+        "Q6672081",
+        "Q6822213",
+        "Q6672083",
+        "Q6534237"
+      ],
+      "value_in_community": false,
+      "violation_type": "contains-wrongType",
+      "detail": "contains value is neither an instance of formula (or subtype) nor quantity",
+      "description": "`contains` (P1560) value is neither a formula/subtype nor a quantity",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Formula.contains-invalidRole",
+      "class": "Q96183",
+      "kind": "qualifier_values",
+      "property": "P1560",
+      "qualifier": "P560",
+      "value_classes": [
+        "Q96183",
+        "Q6672081",
+        "Q6822213",
+        "Q6672083"
+      ],
+      "allowed_values": [
+        "Q6775641",
+        "Q6534259",
+        "Q6775579",
+        "Q6775587",
+        "Q6534262",
+        "Q6534266",
+        "Q6534267",
+        "Q6534264",
+        "Q6775588",
+        "Q6775640",
+        "Q6775618"
+      ],
+      "literal_values": false,
+      "violation_type": "contains-invalidRole",
+      "detail": "contains (formula-valued) role qualifier is not an allowed value: ",
+      "description": "`contains` (P1560) role qualifier (pq:P560) invalid, when the value is a formula/subtype",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Formula.describedBySource-wrongType",
+      "class": "Q96183",
+      "kind": "value_type",
+      "property": "P286",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q56887",
+        "Q56888",
+        "Q56552",
+        "Q56763",
+        "Q57010",
+        "Q56927",
+        "Q56401",
+        "Q57006",
+        "Q56973",
+        "Q56536",
+        "Q7268923",
+        "Q7270076",
+        "Q56538",
+        "Q56449",
+        "Q7274954",
+        "Q7284804",
+        "Q7284810",
+        "Q7284813",
+        "Q56811",
+        "Q7284835",
+        "Q7284945"
+      ],
+      "value_in_community": false,
+      "violation_type": "describedBySource-wrongType",
+      "detail": "described-by-source value is not an instance of an allowed publication type",
+      "description": "`described by source` (P286) value is not an allowed publication type",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Formula.describedBySource-invalidRole",
+      "class": "Q96183",
+      "kind": "qualifier_values",
+      "property": "P286",
+      "qualifier": "P560",
+      "value_classes": [],
+      "allowed_values": [
+        "Q6672366",
+        "Q6480405",
+        "Q6672344",
+        "Q6672349",
+        "Q6775621",
+        "Q6825292",
+        "Q6825298"
+      ],
+      "literal_values": false,
+      "violation_type": "describedBySource-invalidRole",
+      "detail": "described-by-source role qualifier is not an allowed value: ",
+      "description": "`described by source` role qualifier (pq:P560) not in the allowed set",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Formula.discretizedBy-wrongType",
+      "class": "Q96183",
+      "kind": "value_type",
+      "property": "P1656",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q96183",
+        "Q6672081",
+        "Q6822213",
+        "Q6672083"
+      ],
+      "value_in_community": false,
+      "violation_type": "discretizedBy-wrongType",
+      "detail": "discretized-by value is not an instance of formula (or subtype)",
+      "description": "`discretized by` (P1656) value is not a formula (or subtype)",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Formula.linearizedBy-wrongType",
+      "class": "Q96183",
+      "kind": "value_type",
+      "property": "P1657",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q96183",
+        "Q6672081",
+        "Q6822213",
+        "Q6672083"
+      ],
+      "value_in_community": false,
+      "violation_type": "linearizedBy-wrongType",
+      "detail": "linearized-by value is not an instance of formula (or subtype)",
+      "description": "`linearized by` (P1657) value is not a formula (or subtype)",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Formula.nondimensionalizedBy-wrongType",
+      "class": "Q96183",
+      "kind": "value_type",
+      "property": "P1658",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q96183",
+        "Q6672081",
+        "Q6822213",
+        "Q6672083"
+      ],
+      "value_in_community": false,
+      "violation_type": "nondimensionalizedBy-wrongType",
+      "detail": "nondimensionalized-by value is not an instance of formula (or subtype)",
+      "description": "`nondimensionalized by` (P1658) value is not a formula (or subtype)",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Formula.specializedBy-wrongType",
+      "class": "Q96183",
+      "kind": "value_type",
+      "property": "P1684",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q96183",
+        "Q6672081",
+        "Q6822213",
+        "Q6672083"
+      ],
+      "value_in_community": false,
+      "violation_type": "specializedBy-wrongType",
+      "detail": "specialized-by value is not an instance of formula (or subtype)",
+      "description": "`specialized by` (P1684) value is not a formula (or subtype)",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Formula.hasDefiningFormula-notLiteral",
+      "class": "Q96183",
+      "kind": "literal",
+      "property": "P989",
+      "violation_type": "hasDefiningFormula-notLiteral",
+      "detail": "has-defining-formula value is not a literal",
+      "description": "`has defining formula` (P989) statement value is not a literal",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Formula.isInDefiningFormula-notLiteral",
+      "class": "Q96183",
+      "kind": "literal",
+      "property": "P983",
+      "violation_type": "isInDefiningFormula-notLiteral",
+      "detail": "is-in-defining-formula value is not a literal",
+      "description": "`is in defining formula` (P983) statement value is not a literal",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Formula.definingFormula-coOccurrence",
+      "class": "Q96183",
+      "kind": "co_occurrence",
+      "properties": [
+        "P989",
+        "P983"
+      ],
+      "violation_type": "definingFormula-coOccurrence",
+      "detail": "has-defining-formula and is-in-defining-formula must both be present or both absent",
+      "description": "`has defining formula` (P989) and `is in defining formula` (P983) must be both present or both absent",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "ComputationalTask.assumes-wrongType",
+      "class": "Q6534247",
+      "kind": "value_type",
+      "property": "P1674",
+      "mode": "direct",
+      "allowed_classes": [
+        "Q96183"
+      ],
+      "value_in_community": false,
+      "violation_type": "assumes-wrongType",
+      "detail": "assumes value is not an instance of formula",
+      "description": "`assumes` (P1674) value is not a formula",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "ComputationalTask.approximatedBy-wrongType",
+      "class": "Q6534247",
+      "kind": "value_type",
+      "property": "P1655",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q6534247"
+      ],
+      "value_in_community": false,
+      "violation_type": "approximatedBy-wrongType",
+      "detail": "approximated-by value is not an instance of computational task",
+      "description": "`approximated by` (P1655) value is not a computational task",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "ComputationalTask.contains-wrongType",
+      "class": "Q6534247",
+      "kind": "value_type",
+      "property": "P1560",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q6534247",
+        "Q96183",
+        "Q6672081",
+        "Q6822213",
+        "Q6672083",
+        "Q6534237",
+        "Q6534245"
+      ],
+      "value_in_community": false,
+      "violation_type": "contains-wrongType",
+      "detail": "contains value is not a MathModDB computational task, formula, quantity, or quantity kind",
+      "description": "`contains` (P1560) value is none of: computational task, formula/subtype, quantity, quantity kind",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "ComputationalTask.contains-invalidRole-formula",
+      "class": "Q6534247",
+      "kind": "qualifier_values",
+      "property": "P1560",
+      "qualifier": "P560",
+      "value_classes": [
+        "Q96183",
+        "Q6672081",
+        "Q6822213",
+        "Q6672083"
+      ],
+      "allowed_values": [
+        "Q6775641",
+        "Q6534259",
+        "Q6775579",
+        "Q6775587",
+        "Q6534262",
+        "Q6534266",
+        "Q6534267",
+        "Q6534264",
+        "Q6480299",
+        "Q6480317",
+        "Q6480341",
+        "Q6534255",
+        "Q6480295",
+        "Q7270342",
+        "Q6775640",
+        "Q6775618"
+      ],
+      "literal_values": false,
+      "violation_type": "contains-invalidRole-formula",
+      "detail": "contains (formula-valued) role qualifier is not an allowed value: ",
+      "description": "`contains` role qualifier invalid, when the value is a formula/subtype",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "ComputationalTask.contains-invalidRole-quantity",
+      "class": "Q6534247",
+      "kind": "qualifier_values",
+      "property": "P1560",
+      "qualifier": "P560",
+      "value_classes": [
+        "Q6534237"
+      ],
+      "allowed_values": [
+        "Q6775641",
+        "Q6480317",
+        "Q6480299",
+        "Q6534255",
+        "Q6480295",
+        "Q6480341"
+      ],
+      "literal_values": false,
+      "violation_type": "contains-invalidRole-quantity",
+      "detail": "contains (quantity-valued) role qualifier is not an allowed value: ",
+      "description": "`contains` role qualifier invalid, when the value is a quantity",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "ComputationalTask.contains-invalidRole-quantityKind",
+      "class": "Q6534247",
+      "kind": "qualifier_values",
+      "property": "P1560",
+      "qualifier": "P560",
+      "value_classes": [
+        "Q6534245"
+      ],
+      "allowed_values": [
+        "Q6775641",
+        "Q6480317",
+        "Q6480299",
+        "Q6534255",
+        "Q6480295",
+        "Q6480341"
+      ],
+      "literal_values": false,
+      "violation_type": "contains-invalidRole-quantityKind",
+      "detail": "contains (quantity-kind-valued) role qualifier is not an allowed value: ",
+      "description": "`contains` role qualifier invalid, when the value is a quantity kind",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "ComputationalTask.contains-invalidOrderNumber",
+      "class": "Q6534247",
+      "kind": "qualifier_values",
+      "property": "P1560",
+      "qualifier": "P1569",
+      "value_classes": [
+        "Q6534247"
+      ],
+      "allowed_values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "literal_values": true,
+      "violation_type": "contains-invalidOrderNumber",
+      "detail": "contains (computational-task-valued) order-number qualifier is not an allowed value: ",
+      "description": "`contains` order-number qualifier (pq:P1569) invalid, when the value is a computational task",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "ComputationalTask.describedBySource-wrongType",
+      "class": "Q6534247",
+      "kind": "value_type",
+      "property": "P286",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q56887",
+        "Q56888",
+        "Q56552",
+        "Q56763",
+        "Q57010",
+        "Q56927",
+        "Q56401",
+        "Q57006",
+        "Q56973",
+        "Q56536",
+        "Q7268923",
+        "Q7270076",
+        "Q56538",
+        "Q56449",
+        "Q7274954",
+        "Q7284804",
+        "Q7284810",
+        "Q7284813",
+        "Q56811",
+        "Q7284835",
+        "Q7284945"
+      ],
+      "value_in_community": false,
+      "violation_type": "describedBySource-wrongType",
+      "detail": "described-by-source value is not an instance of an allowed publication type",
+      "description": "`described by source` (P286) value is not an allowed publication type",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "ComputationalTask.describedBySource-invalidRole",
+      "class": "Q6534247",
+      "kind": "qualifier_values",
+      "property": "P286",
+      "qualifier": "P560",
+      "value_classes": [],
+      "allowed_values": [
+        "Q6672366",
+        "Q6480405",
+        "Q6672344",
+        "Q6672349",
+        "Q6775621",
+        "Q6825292",
+        "Q6825298"
+      ],
+      "literal_values": false,
+      "violation_type": "describedBySource-invalidRole",
+      "detail": "described-by-source role qualifier is not an allowed value: ",
+      "description": "`described by source` role qualifier not in the allowed set",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "ComputationalTask.discretizedBy-wrongType",
+      "class": "Q6534247",
+      "kind": "value_type",
+      "property": "P1656",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q6534247"
+      ],
+      "value_in_community": false,
+      "violation_type": "discretizedBy-wrongType",
+      "detail": "discretized-by value is not an instance of computational task",
+      "description": "`discretized by` (P1656) value is not a computational task",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "ComputationalTask.linearizedBy-wrongType",
+      "class": "Q6534247",
+      "kind": "value_type",
+      "property": "P1657",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q6534247"
+      ],
+      "value_in_community": false,
+      "violation_type": "linearizedBy-wrongType",
+      "detail": "linearized-by value is not an instance of computational task",
+      "description": "`linearized by` (P1657) value is not a computational task",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "ComputationalTask.specializedBy-wrongType",
+      "class": "Q6534247",
+      "kind": "value_type",
+      "property": "P1684",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q6534247"
+      ],
+      "value_in_community": false,
+      "violation_type": "specializedBy-wrongType",
+      "detail": "specialized-by value is not an instance of computational task",
+      "description": "`specialized by` (P1684) value is not a computational task",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Quantity.approximatedBy-wrongType",
+      "class": "Q6534237",
+      "kind": "value_type",
+      "property": "P1655",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q6534237"
+      ],
+      "value_in_community": false,
+      "violation_type": "approximatedBy-wrongType",
+      "detail": "approximated-by value is not an instance of quantity",
+      "description": "`approximated by` (P1655) value is not a quantity",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Quantity.contains-wrongType",
+      "class": "Q6534237",
+      "kind": "value_type",
+      "property": "P1560",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q6534237",
+        "Q6534245"
+      ],
+      "value_in_community": false,
+      "violation_type": "contains-wrongType",
+      "detail": "contains value is neither an instance of quantity nor quantity kind",
+      "description": "`contains` (P1560) value is neither a quantity nor quantity kind",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Quantity.contains-invalidRole",
+      "class": "Q6534237",
+      "kind": "qualifier_values",
+      "property": "P1560",
+      "qualifier": "P560",
+      "value_classes": [],
+      "allowed_values": [
+        "Q6775641",
+        "Q6480317",
+        "Q6480299",
+        "Q6534255",
+        "Q6480295",
+        "Q6480341"
+      ],
+      "literal_values": false,
+      "violation_type": "contains-invalidRole",
+      "detail": "contains role qualifier is not an allowed value: ",
+      "description": "`contains` role qualifier not in the allowed set",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Quantity.describedBySource-wrongType",
+      "class": "Q6534237",
+      "kind": "value_type",
+      "property": "P286",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q56887",
+        "Q56888",
+        "Q56552",
+        "Q56763",
+        "Q57010",
+        "Q56927",
+        "Q56401",
+        "Q57006",
+        "Q56973",
+        "Q56536",
+        "Q7268923",
+        "Q7270076",
+        "Q56538",
+        "Q56449",
+        "Q7274954",
+        "Q7284804",
+        "Q7284810",
+        "Q7284813",
+        "Q56811",
+        "Q7284835",
+        "Q7284945"
+      ],
+      "value_in_community": false,
+      "violation_type": "describedBySource-wrongType",
+      "detail": "described-by-source value is not an instance of an allowed publication type",
+      "description": "`described by source` (P286) value is not an allowed publication type",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Quantity.describedBySource-invalidRole",
+      "class": "Q6534237",
+      "kind": "qualifier_values",
+      "property": "P286",
+      "qualifier": "P560",
+      "value_classes": [],
+      "allowed_values": [
+        "Q6672366",
+        "Q6480405",
+        "Q6672344",
+        "Q6672349",
+        "Q6775621",
+        "Q6825292",
+        "Q6825298"
+      ],
+      "literal_values": false,
+      "violation_type": "describedBySource-invalidRole",
+      "detail": "described-by-source role qualifier is not an allowed value: ",
+      "description": "`described by source` role qualifier not in the allowed set",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Quantity.linearizedBy-wrongType",
+      "class": "Q6534237",
+      "kind": "value_type",
+      "property": "P1657",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q6534237"
+      ],
+      "value_in_community": false,
+      "violation_type": "linearizedBy-wrongType",
+      "detail": "linearized-by value is not an instance of quantity",
+      "description": "`linearized by` (P1657) value is not a quantity",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Quantity.nondimensionalizedBy-wrongType",
+      "class": "Q6534237",
+      "kind": "value_type",
+      "property": "P1658",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q6534237",
+        "Q6534245"
+      ],
+      "value_in_community": false,
+      "violation_type": "nondimensionalizedBy-wrongType",
+      "detail": "nondimensionalized-by value is neither an instance of quantity nor quantity kind",
+      "description": "`nondimensionalized by` (P1658) value is neither a quantity nor quantity kind",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "Quantity.specializedBy-wrongType",
+      "class": "Q6534237",
+      "kind": "value_type",
+      "property": "P1684",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q6534237",
+        "Q6534245"
+      ],
+      "value_in_community": false,
+      "violation_type": "specializedBy-wrongType",
+      "detail": "specialized-by value is neither an instance of quantity nor quantity kind in community MathModDB",
+      "description": "`specialized by` (P1684) value is neither a quantity nor quantity kind",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "QuantityKind.contains-wrongType",
+      "class": "Q6534245",
+      "kind": "value_type",
+      "property": "P1560",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q6534237",
+        "Q6534245"
+      ],
+      "value_in_community": false,
+      "violation_type": "contains-wrongType",
+      "detail": "contains value is neither an instance of quantity nor quantity kind",
+      "description": "`contains` (P1560) value is neither a quantity nor a quantity kind",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "QuantityKind.contains-invalidRole",
+      "class": "Q6534245",
+      "kind": "qualifier_values",
+      "property": "P1560",
+      "qualifier": "P560",
+      "value_classes": [],
+      "allowed_values": [
+        "Q6775641",
+        "Q6480317",
+        "Q6480299",
+        "Q6534255",
+        "Q6480295",
+        "Q6480341"
+      ],
+      "literal_values": false,
+      "violation_type": "contains-invalidRole",
+      "detail": "contains role qualifier is not an allowed value: ",
+      "description": "`contains` role qualifier not in the allowed set",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "QuantityKind.describedBySource-wrongType",
+      "class": "Q6534245",
+      "kind": "value_type",
+      "property": "P286",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q56887",
+        "Q56888",
+        "Q56552",
+        "Q56763",
+        "Q57010",
+        "Q56927",
+        "Q56401",
+        "Q57006",
+        "Q56973",
+        "Q56536",
+        "Q7268923",
+        "Q7270076",
+        "Q56538",
+        "Q56449",
+        "Q7274954",
+        "Q7284804",
+        "Q7284810",
+        "Q7284813",
+        "Q56811",
+        "Q7284835",
+        "Q7284945"
+      ],
+      "value_in_community": false,
+      "violation_type": "describedBySource-wrongType",
+      "detail": "described-by-source value is not an instance of an allowed publication type",
+      "description": "`described by source` (P286) value is not an allowed publication type",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "QuantityKind.describedBySource-invalidRole",
+      "class": "Q6534245",
+      "kind": "qualifier_values",
+      "property": "P286",
+      "qualifier": "P560",
+      "value_classes": [],
+      "allowed_values": [
+        "Q6672366",
+        "Q6480405",
+        "Q6672344",
+        "Q6672349",
+        "Q6775621",
+        "Q6825292",
+        "Q6825298"
+      ],
+      "literal_values": false,
+      "violation_type": "describedBySource-invalidRole",
+      "detail": "described-by-source role qualifier is not an allowed value: ",
+      "description": "`described by source` role qualifier not in the allowed set",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "QuantityKind.nondimensionalizedBy-wrongType",
+      "class": "Q6534245",
+      "kind": "value_type",
+      "property": "P1658",
+      "mode": "statement",
+      "allowed_classes": [
+        "Q6534237",
+        "Q6534245"
+      ],
+      "value_in_community": false,
+      "violation_type": "nondimensionalizedBy-wrongType",
+      "detail": "nondimensionalized-by value is neither an instance of quantity nor quantity kind",
+      "description": "`nondimensionalized by` (P1658) value is neither a quantity nor quantity kind",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    },
+    {
+      "id": "QuantityKind.specializedBy-quantityKindByQuantityKind",
+      "class": "Q6534245",
+      "kind": "forbidden_value_class",
+      "property": "P1684",
+      "forbidden_classes": [
+        "Q6534245"
+      ],
+      "violation_type": "specializedBy-quantityKindByQuantityKind",
+      "detail": "specialized-by value is itself an instance of quantity kind -- a quantity kind cannot be specialized by another quantity kind",
+      "description": "`specialized by` (P1684) value must not itself be a quantity kind -- a quantity kind cannot be specialized by another quantity kind",
+      "enabled": true,
+      "origin": "initial",
+      "history": []
+    }
+  ]
+}

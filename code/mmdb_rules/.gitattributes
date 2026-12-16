@@ -1,0 +1,9 @@
+# Normalise line endings: LF in the repository, native on checkout.
+* text=auto
+*.py text
+*.json text
+*.rq text
+*.md text
+*.xlsx binary
+*.docx binary
+*.pptx binary
