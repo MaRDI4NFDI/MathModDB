@@ -1,0 +1,299 @@
+SELECT DISTINCT ?violationType ?item ?relatedValue ?detail
+WHERE {
+  {
+    # `assumes` (P1674) value is not a formula (narrow type: Q96183 only)
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item wdt:P1674 ?relatedValue .
+    FILTER NOT EXISTS {
+      ?relatedValue wdt:P31 wd:Q96183 .
+    }
+    BIND("assumes-wrongType" AS ?violationType)
+    BIND("assumes value is not an instance of formula" AS ?detail)
+  }
+  UNION
+  {
+    # `approximated by` (P1655) value is not a formula (or formula subtype)
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P1655 ?stmt .
+    ?stmt ps:P1655 ?relatedValue .
+    FILTER NOT EXISTS {
+      ?relatedValue wdt:P31 ?allowedType .
+      VALUES ?allowedType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 }
+    }
+    BIND("approximatedBy-wrongType" AS ?violationType)
+    BIND("approximated-by value is not an instance of formula (or subtype)" AS ?detail)
+  }
+  UNION
+  {
+    # `contains` (P1560) value is neither a formula/subtype nor a quantity
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P1560 ?stmt .
+    ?stmt ps:P1560 ?relatedValue .
+    FILTER NOT EXISTS {
+      ?relatedValue wdt:P31 ?allowedType .
+      VALUES ?allowedType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 wd:Q6534237 }
+    }
+    BIND("contains-wrongType" AS ?violationType)
+    BIND("contains value is neither an instance of formula (or subtype) nor quantity" AS ?detail)
+  }
+  UNION
+  {
+    # `contains` (P1560) role qualifier (pq:P560) invalid, when the value is a formula/subtype
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P1560 ?stmt .
+    ?stmt ps:P1560 ?relatedValue ;
+          pq:P560 ?qualifierValue .
+    ?relatedValue wdt:P31 ?valueType .
+    VALUES ?valueType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 }
+    FILTER (?qualifierValue NOT IN (wd:Q6775641, wd:Q6534259, wd:Q6775579, wd:Q6775587, wd:Q6534262, wd:Q6534266, wd:Q6534267, wd:Q6534264, wd:Q6775588, wd:Q6775640, wd:Q6775618))
+    BIND("contains-invalidRole" AS ?violationType)
+    BIND(CONCAT("contains (formula-valued) role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
+  }
+  UNION
+  {
+    # `described by source` (P286) value is not an allowed publication type
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P286 ?stmt .
+    ?stmt ps:P286 ?relatedValue .
+    FILTER NOT EXISTS {
+      ?relatedValue wdt:P31 ?allowedType .
+      VALUES ?allowedType { wd:Q56887 wd:Q56888 wd:Q56552 wd:Q56763 wd:Q57010 wd:Q56927 wd:Q56401 wd:Q57006 wd:Q56973 wd:Q56536 wd:Q7268923 wd:Q7270076 wd:Q56538 wd:Q56449 wd:Q7274954 wd:Q7284804 wd:Q7284810 wd:Q7284813 wd:Q56811 wd:Q7284835 wd:Q7284945 }
+    }
+    BIND("describedBySource-wrongType" AS ?violationType)
+    BIND("described-by-source value is not an instance of an allowed publication type" AS ?detail)
+  }
+  UNION
+  {
+    # `described by source` role qualifier (pq:P560) not in the allowed set
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P286 ?stmt .
+    ?stmt ps:P286 ?relatedValue ;
+          pq:P560 ?qualifierValue .
+    FILTER (?qualifierValue NOT IN (wd:Q6672366, wd:Q6480405, wd:Q6672344, wd:Q6672349, wd:Q6775621, wd:Q6825292, wd:Q6825298))
+    BIND("describedBySource-invalidRole" AS ?violationType)
+    BIND(CONCAT("described-by-source role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
+  }
+  UNION
+  {
+    # `discretized by` (P1656) value is not a formula (or subtype)
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P1656 ?stmt .
+    ?stmt ps:P1656 ?relatedValue .
+    FILTER NOT EXISTS {
+      ?relatedValue wdt:P31 ?allowedType .
+      VALUES ?allowedType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 }
+    }
+    BIND("discretizedBy-wrongType" AS ?violationType)
+    BIND("discretized-by value is not an instance of formula (or subtype)" AS ?detail)
+  }
+  UNION
+  {
+    # `linearized by` (P1657) value is not a formula (or subtype)
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P1657 ?stmt .
+    ?stmt ps:P1657 ?relatedValue .
+    FILTER NOT EXISTS {
+      ?relatedValue wdt:P31 ?allowedType .
+      VALUES ?allowedType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 }
+    }
+    BIND("linearizedBy-wrongType" AS ?violationType)
+    BIND("linearized-by value is not an instance of formula (or subtype)" AS ?detail)
+  }
+  UNION
+  {
+    # `nondimensionalized by` (P1658) value is not a formula (or subtype)
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P1658 ?stmt .
+    ?stmt ps:P1658 ?relatedValue .
+    FILTER NOT EXISTS {
+      ?relatedValue wdt:P31 ?allowedType .
+      VALUES ?allowedType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 }
+    }
+    BIND("nondimensionalizedBy-wrongType" AS ?violationType)
+    BIND("nondimensionalized-by value is not an instance of formula (or subtype)" AS ?detail)
+  }
+  UNION
+  {
+    # `specialized by` (P1684) value is not a formula (or subtype)
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P1684 ?stmt .
+    ?stmt ps:P1684 ?relatedValue .
+    FILTER NOT EXISTS {
+      ?relatedValue wdt:P31 ?allowedType .
+      VALUES ?allowedType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 }
+    }
+    BIND("specializedBy-wrongType" AS ?violationType)
+    BIND("specialized-by value is not an instance of formula (or subtype)" AS ?detail)
+  }
+  UNION
+  {
+    # `has defining formula` (P989) statement value is not a literal
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P989 ?stmt .
+    ?stmt ps:P989 ?relatedValue .
+    FILTER (!isLiteral(?relatedValue))
+    BIND("hasDefiningFormula-notLiteral" AS ?violationType)
+    BIND("has-defining-formula value is not a literal" AS ?detail)
+  }
+  UNION
+  {
+    # `is in defining formula` (P983) statement value is not a literal
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P983 ?stmt .
+    ?stmt ps:P983 ?relatedValue .
+    FILTER (!isLiteral(?relatedValue))
+    BIND("isInDefiningFormula-notLiteral" AS ?violationType)
+    BIND("is-in-defining-formula value is not a literal" AS ?detail)
+  }
+  UNION
+  {
+    # `has defining formula` (P989) and `is in defining formula` (P983) must be both present or both absent
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    {
+      ?item p:P989 ?s1 .
+      FILTER NOT EXISTS { ?item p:P983 ?s2 }
+    }
+    UNION
+    {
+      ?item p:P983 ?s2 .
+      FILTER NOT EXISTS { ?item p:P989 ?s1 }
+    }
+    BIND("definingFormula-coOccurrence" AS ?violationType)
+    BIND("has-defining-formula and is-in-defining-formula must both be present or both absent" AS ?detail)
+  }
+  UNION
+  {
+    # every item must have `MaRDI profile type` (P1460) with value MaRDI formula profile (Q5981696) (mined)
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    FILTER NOT EXISTS {
+      ?item p:P1460 ?reqStmt .
+      ?reqStmt ps:P1460 ?reqValue .
+      VALUES ?reqValue { wd:Q5981696 }
+    }
+    BIND("mardiProfileType-missing" AS ?violationType)
+    BIND("item has no MaRDI profile type statement with value MaRDI formula profile" AS ?detail)
+  }
+  UNION
+  {
+    # at most one `MaRDI profile type` (P1460) statement per item (mined)
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    {
+      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+        ?item wdt:P31 wd:Q96183 .
+        ?item p:P1460 ?cntStmt .
+      } GROUP BY ?item
+    }
+    FILTER (?count > 1)
+    BIND("mardiProfileType-tooMany" AS ?violationType)
+    BIND(CONCAT("more MaRDI profile type statements than allowed; found: ", STR(?count)) AS ?detail)
+  }
+  UNION
+  {
+    # `similar to` (P1691) value is not an instance of an allowed class (mined)
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P1691 ?stmt .
+    ?stmt ps:P1691 ?relatedValue .
+    FILTER NOT EXISTS {
+      ?relatedValue wdt:P31 wd:Q96183 .
+    }
+    BIND("similarTo-wrongType" AS ?violationType)
+    BIND("similar to value is not an instance of Formula" AS ?detail)
+  }
+  UNION
+  {
+    # `solution to` (P1692) value is not an instance of an allowed class (mined)
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P1692 ?stmt .
+    ?stmt ps:P1692 ?relatedValue .
+    FILTER NOT EXISTS {
+      ?relatedValue wdt:P31 wd:Q68663 .
+    }
+    BIND("solutionTo-wrongType" AS ?violationType)
+    BIND("solution to value is not an instance of Mathematical Model" AS ?detail)
+  }
+  UNION
+  {
+    # `has weak formulation` (P1736) value is not an instance of an allowed class (mined)
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P1736 ?stmt .
+    ?stmt ps:P1736 ?relatedValue .
+    FILTER NOT EXISTS {
+      ?relatedValue wdt:P31 wd:Q96183 .
+    }
+    BIND("hasWeakFormulation-wrongType" AS ?violationType)
+    BIND("has weak formulation value is not an instance of Formula" AS ?detail)
+  }
+  UNION
+  {
+    # `criterion used` (P251) value is not an instance of an allowed class (mined)
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P251 ?stmt .
+    ?stmt ps:P251 ?relatedValue .
+    FILTER NOT EXISTS {
+      ?relatedValue wdt:P31 wd:Q6534237 .
+    }
+    BIND("criterionUsed-wrongType" AS ?violationType)
+    BIND("criterion used value is not an instance of Quantity" AS ?detail)
+  }
+  UNION
+  {
+    # `opposite of` (P331) value is not an instance of an allowed class (mined)
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P331 ?stmt .
+    ?stmt ps:P331 ?relatedValue .
+    FILTER NOT EXISTS {
+      ?relatedValue wdt:P31 wd:Q96183 .
+    }
+    BIND("oppositeOf-wrongType" AS ?violationType)
+    BIND("opposite of value is not an instance of Formula" AS ?detail)
+  }
+  UNION
+  {
+    # `named after` (P558) value is not an instance of an allowed class (mined)
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P558 ?stmt .
+    ?stmt ps:P558 ?relatedValue .
+    FILTER NOT EXISTS {
+      ?relatedValue wdt:P31 wd:Q57162 .
+    }
+    BIND("namedAfter-wrongType" AS ?violationType)
+    BIND("named after value is not an instance of human" AS ?detail)
+  }
+  UNION
+  {
+    # at most one `defining formula` (P989) statement per item (mined)
+    ?item wdt:P31 wd:Q96183 .
+    ?item wdt:P1495 wd:Q6534265 .
+    {
+      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+        ?item wdt:P31 wd:Q96183 .
+        ?item p:P989 ?cntStmt .
+      } GROUP BY ?item
+    }
+    FILTER (?count > 1)
+    BIND("definingFormula-tooMany" AS ?violationType)
+    BIND(CONCAT("more defining formula statements than allowed; found: ", STR(?count)) AS ?detail)
+  }
+}
+ORDER BY ?violationType ?item

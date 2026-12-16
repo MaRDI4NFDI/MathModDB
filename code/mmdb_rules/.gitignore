@@ -1,0 +1,15 @@
+# Working files written by mmdb_rules.py; regenerated in every round
+__pycache__/
+*.pyc
+*.xlsx
+*.log
+log.json
+labels.json
+runs/
+academic_discipline/
+computational_task/
+formula/
+mathematical_model/
+quantity/
+quantity_kind/
+research_problem/
