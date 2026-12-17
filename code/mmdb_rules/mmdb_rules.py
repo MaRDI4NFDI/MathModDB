@@ -523,8 +523,14 @@ def build_queries(doc, only=None):
         for r in rules:
             body = "\n".join("    " + l if l.strip() else l for l in rule_block(r, settings).splitlines())
             blocks.append("  {\n" + body + "\n  }")
-        q = ("SELECT DISTINCT ?violationType ?item ?relatedValue ?detail\nWHERE {\n"
-             + "\n  UNION\n".join(blocks) + "\n}\nORDER BY ?violationType ?item\n")
+        q = ("PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n"
+             "SELECT DISTINCT ?violationType ?itemLabel ?item ?relatedValueLabel ?relatedValue ?detail\nWHERE {\n"
+             "  {\n"
+             + "\n".join("  " + l if l.strip() else l for l in "\n  UNION\n".join(blocks).splitlines())
+             + "\n  }\n"
+             "  OPTIONAL { ?item rdfs:label ?itemLabel . FILTER(LANG(?itemLabel) = \"en\") }\n"
+             "  OPTIONAL { ?relatedValue rdfs:label ?relatedValueLabel . FILTER(LANG(?relatedValueLabel) = \"en\") }\n"
+             "}\nORDER BY ?violationType ?item\n")
         out.append((c["name"], q))
     return out
 
@@ -556,7 +562,7 @@ def extract_rows(result_json):
     rows = []
     for b in bindings:
         row = {}
-        for var in ("violationType", "item", "relatedValue", "detail"):
+        for var in ("violationType", "itemLabel", "item", "relatedValueLabel", "relatedValue", "detail"):
             val = b.get(var)
             row[var] = val.get("value", "") if val else ""
         rows.append(row)
@@ -594,9 +600,11 @@ def run_validation(queries, endpoint, timeout, csv_path=None, runner=None):
         print(f"  {len(rows)} violation(s):")
         for row in rows:
             all_rows.append({"query": name, **row})
-            print(f"    [{row['violationType']}] {row['item']}")
+            label = f"  ({row['itemLabel']})" if row.get("itemLabel") else ""
+            print(f"    [{row['violationType']}] {row['item']}{label}")
             if row["relatedValue"]:
-                print(f"        relatedValue: {row['relatedValue']}")
+                vlabel = f"  ({row['relatedValueLabel']})" if row.get("relatedValueLabel") else ""
+                print(f"        relatedValue: {row['relatedValue']}{vlabel}")
             print(f"        detail: {row['detail']}")
     print()
     print("=" * 70)
@@ -607,10 +615,11 @@ def run_validation(queries, endpoint, timeout, csv_path=None, runner=None):
     else:
         print(f"Total violations: {len(all_rows)}")
     if csv_path:
-        fields = ["query", "violationType", "item", "relatedValue", "detail"]
+        fields = ["query", "violationType", "itemLabel", "item", "relatedValueLabel", "relatedValue", "detail"]
         if csv_path.lower().endswith(".xlsx"):
             write_xlsx(csv_path, fields, all_rows,
-                       {"query": 20, "violationType": 30, "item": 45, "relatedValue": 45, "detail": 70})
+                       {"query": 20, "violationType": 30, "itemLabel": 35, "item": 45, "relatedValueLabel": 35, "relatedValue": 45,
+                        "detail": 70})
         else:
             # utf-8-sig: the BOM makes Excel read special characters correctly
             with open(csv_path, "w", newline="", encoding="utf-8-sig") as f:
@@ -1872,7 +1881,9 @@ def collect_violations(queries, endpoint, timeout):
     return rows, errors
 
 
-VIOLATION_WIDTHS = {"query": 20, "violationType": 30, "item": 45, "relatedValue": 45, "detail": 70}
+VIOLATION_COLUMNS = ["query", "violationType", "itemLabel", "item", "relatedValueLabel", "relatedValue", "detail"]
+VIOLATION_WIDTHS = {"query": 20, "violationType": 30, "itemLabel": 35, "item": 45, "relatedValueLabel": 35, "relatedValue": 45,
+                    "detail": 70}
 
 
 def snapshot(ws, doc, cls, phase, endpoint, timeout, sink=None):
@@ -1885,7 +1896,7 @@ def snapshot(ws, doc, cls, phase, endpoint, timeout, sink=None):
     folder = ws.class_dir(cls["name"])
     path = os.path.join(folder, f"{phase}.xlsx")
     _write_or_explain(path, lambda: write_xlsx(
-        path, ["query", "violationType", "item", "relatedValue", "detail"], rows, VIOLATION_WIDTHS))
+        path, VIOLATION_COLUMNS, rows, VIOLATION_WIDTHS))
     log = load_json(ws.log_path, {"runs": []})
     n_rules = sum(1 for r in doc["rules"] if r.get("class") == cls["qid"] and r.get("enabled", True))
     log["runs"].append({"time": dt.datetime.now().isoformat(timespec="seconds"), "class": cls["qid"],
@@ -2002,7 +2013,7 @@ def write_violations_csv(ws, rows):
     folder = os.path.join(ws.dir, "violations")
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, f"violations_{dt.datetime.now():%Y-%m-%d_%H%M}.csv")
-    fields = ["query", "violationType", "item", "relatedValue", "detail"]
+    fields = VIOLATION_COLUMNS
 
     def write():
         # utf-8-sig: the BOM makes Excel read special characters correctly
@@ -2215,9 +2226,6 @@ def cmd_agreement(args, ws):
     print(f"{len(dis)} disagreement(s) -> {path}")
 
 
-VIOLATION_COLUMNS = ["query", "violationType", "item", "relatedValue", "detail"]
-
-
 def cmd_sample(args, ws):
     """Random sample of the violations in <class>/after.xlsx to judge by hand."""
     import random
@@ -2238,8 +2246,7 @@ def cmd_sample(args, ws):
             r["judgement"], r["note"] = "", ""
         cols = ["judgement", "note"] + VIOLATION_COLUMNS
         _write_or_explain(dst, lambda: write_xlsx(
-            dst, cols, sample, {"judgement": 13, "note": 30, "item": 45, "relatedValue": 45, "detail": 70,
-                                "violationType": 30}, {"judgement": ["real-error", "false-alarm", "unsure"]},
+            dst, cols, sample, {"judgement": 13, "note": 30, **VIOLATION_WIDTHS}, {"judgement": ["real-error", "false-alarm", "unsure"]},
             name="sample"))
         print(f"{c['name']}: {len(sample)} of {len(rows)} violation(s) -> {dst}")
     print("Judge each row (real-error / false-alarm / unsure), save, close Excel, then run 'report'.")

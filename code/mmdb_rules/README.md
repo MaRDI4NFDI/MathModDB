@@ -19,7 +19,7 @@ This folder holds the tool and the current rules. It is versioned with git, so t
 
 **License.** The code in this folder (`*.py`, `queries/*.rq`) is licensed under the MIT License, see `LICENSE`. The rule data (`rules.json`, `rules.initial.json`, `candidates.json`) falls under the CC BY 4.0 license of the MathModDB repository.
 
-`violations/` holds the violation file (CSV) of each maintenance round (`validate --xlsx violations\violations_<date>_<time>.csv`), committed as a record of what was found and fixed.
+`violations/` holds the violation files (CSV) of each maintenance round, written by `validate --xlsx violations\violations_<date>_<time>.csv` and by `apply`, and committed as a record of what was found and fixed. Columns: `query` (class), `violationType` (rule), `itemLabel`, `item`, `relatedValueLabel`, `relatedValue`, `detail`. The labels are the English labels on the portal (empty where there is none). Files from before December 2026 have no label columns.
 
 The other Excel files, logs, `log.json`, the label cache `labels.json`, the class folders and `runs/` are written by the tool on your machine and are not committed (see `.gitignore`).
 
@@ -179,7 +179,7 @@ Decisions are stored in `candidates.json`, with reviewer, date and note. A decid
 
 ## Notes
 
-- The generated queries are equivalent to the original ones. They were tested on random synthetic graphs, where they return exactly the same violations. Queries now use `SELECT DISTINCT`, so duplicate rows are gone.
+- The generated queries are equivalent to the original ones. They were tested on random synthetic graphs, where they return exactly the same violations. Queries now use `SELECT DISTINCT`, so duplicate rows are gone. Since December 2026 they also return the English labels of `item` and `relatedValue` (`OPTIONAL`, so the violations found are the same).
 - `settings.exclude_properties` lists properties that are never proposed (default: `P31` instance of, `P1495` community, `P1460` MaRDI profile type). Add more if they show up as noise.
 - Qualifiers with free-text values (names, labels in other languages) are not proposed: a literal qualifier is only proposed if it has few distinct values that repeat.
 - Mining runs many small queries: one per property and batch of 200 items. If a query times out, the batch is halved automatically. Use `--batch 25` to start smaller, or `--timeout` to wait longer per query.

@@ -28,7 +28,7 @@ The branch keeps `main` unchanged until the round is finished. The class folders
 py -X utf8 -u mmdb_rules.py validate --xlsx "violations\violations_$(Get-Date -Format yyyy-MM-dd_HHmm).csv" 2>&1 | Tee-Object -FilePath "validate_$(Get-Date -Format yyyy-MM-dd_HHmm).log"
 ```
 
-Go through the violation file in `violations\`. The CSV files are committed unchanged as the record of each round, so don't edit or save them in Excel (German Excel saves CSV with semicolons and another encoding). For triage, open the CSV and save a copy as `.xlsx` (not committed), or write what you did (fixed on the portal, rule too strict, unclear) in `violations\notes.md` or the pull request. Fix wrong items on the portal. Where an item is correct and the rule is too strict, note it for step 2. After a few minutes (the query service lags behind the portal), run `validate` again: fixed rows disappear.
+Go through the violation file in `violations\`; the `itemLabel` and `relatedValueLabel` columns name the items, so you can see what each row is about without opening the portal. The CSV files are committed unchanged as the record of each round, so don't edit or save them in Excel (German Excel saves CSV with semicolons and another encoding). For triage, open the CSV and save a copy as `.xlsx` (not committed), or write what you did (fixed on the portal, rule too strict, unclear) in `violations\notes.md` or the pull request. Fix wrong items on the portal. Where an item is correct and the rule is too strict, note it for step 2. After a few minutes (the query service lags behind the portal), run `validate` again: fixed rows disappear.
 
 **2. Mine new rules and decide**
 
@@ -102,7 +102,7 @@ One curator is enough. A second person is only needed if you want to check how c
 py -X utf8 -u mmdb_rules.py validate --xlsx "violations\violations_$(Get-Date -Format yyyy-MM-dd_HHmm).csv" 2>&1 | Tee-Object -FilePath "validate_$(Get-Date -Format yyyy-MM-dd_HHmm).log"
 ```
 
-This runs all active rules against the live portal and writes one row per violation: item, value, rule, explanation. For one class, add `--class formula`.
+This runs all active rules against the live portal and writes one row per violation, with the columns `query` (class), `violationType` (rule), `itemLabel`, `item`, `relatedValueLabel`, `relatedValue` and `detail` (explanation). The labels are the English labels on the portal; they are empty where an item has none. For one class, add `--class formula`.
 
 Check the log first. If it shows `ERROR` or "Completed with errors", a class is missing from the file: run it again, if necessary with `--class`.
 

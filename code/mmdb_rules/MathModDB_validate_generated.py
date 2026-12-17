@@ -25,152 +25,157 @@ QUERIES = [
     (
         'Academic Discipline',
         """
-SELECT DISTINCT ?violationType ?item ?relatedValue ?detail
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?violationType ?itemLabel ?item ?relatedValueLabel ?relatedValue ?detail
 WHERE {
   {
-    # `contains` (P1560) value is not a MathModDB research problem
-    ?item wdt:P31 wd:Q60231 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1560 ?stmt .
-    ?stmt ps:P1560 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q6534292 .
-    }
-    BIND("contains-wrong-type" AS ?violationType)
-    BIND("contains value is not an instance of research problem" AS ?detail)
-  }
-  UNION
-  {
-    # `specialized by` (P1684) value is not an academic discipline (community not required)
-    ?item wdt:P31 wd:Q60231 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1684 ?stmt .
-    ?stmt ps:P1684 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q60231 .
-    }
-    BIND("specializedBy-wrong-type" AS ?violationType)
-    BIND("specialized-by value is not an instance of academic discipline" AS ?detail)
-  }
-  UNION
-  {
-    # `described by source` (P286) value is not an allowed publication type
-    ?item wdt:P31 wd:Q60231 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P286 ?stmt .
-    ?stmt ps:P286 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 ?allowedType .
-      VALUES ?allowedType { wd:Q56887 wd:Q56888 wd:Q56552 wd:Q56763 wd:Q57010 wd:Q56927 wd:Q56401 wd:Q57006 wd:Q56973 wd:Q56536 wd:Q7268923 wd:Q7270076 wd:Q56538 wd:Q56449 wd:Q7274954 wd:Q7284804 wd:Q7284810 wd:Q7284813 wd:Q56811 wd:Q7284835 wd:Q7284945 }
-    }
-    BIND("describedBySource-wrongType" AS ?violationType)
-    BIND("described-by-source value is not an instance of an allowed publication type" AS ?detail)
-  }
-  UNION
-  {
-    # `described by source` role qualifier (pq:P560) not in the allowed set
-    ?item wdt:P31 wd:Q60231 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P286 ?stmt .
-    ?stmt ps:P286 ?relatedValue ;
-          pq:P560 ?qualifierValue .
-    FILTER (?qualifierValue NOT IN (wd:Q6672366, wd:Q6480405, wd:Q6672344, wd:Q6672349, wd:Q6775621, wd:Q6825292, wd:Q6825298))
-    BIND("describedBySource-invalidRole" AS ?violationType)
-    BIND(CONCAT("described-by-source role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
-  }
-  UNION
-  {
-    # every item must have `MaRDI profile type` (P1460) with value MaRDI academic discipline profile (Q6534268) (mined)
-    ?item wdt:P31 wd:Q60231 .
-    ?item wdt:P1495 wd:Q6534265 .
-    FILTER NOT EXISTS {
-      ?item p:P1460 ?reqStmt .
-      ?reqStmt ps:P1460 ?reqValue .
-      VALUES ?reqValue { wd:Q6534268 }
-    }
-    BIND("mardiProfileType-missing" AS ?violationType)
-    BIND("item has no MaRDI profile type statement with value MaRDI academic discipline profile" AS ?detail)
-  }
-  UNION
-  {
-    # at most one `MaRDI profile type` (P1460) statement per item (mined)
-    ?item wdt:P31 wd:Q60231 .
-    ?item wdt:P1495 wd:Q6534265 .
     {
-      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
-        ?item wdt:P31 wd:Q60231 .
-        ?item p:P1460 ?cntStmt .
-      } GROUP BY ?item
+      # `contains` (P1560) value is not a MathModDB research problem
+      ?item wdt:P31 wd:Q60231 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1560 ?stmt .
+      ?stmt ps:P1560 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q6534292 .
+      }
+      BIND("contains-wrong-type" AS ?violationType)
+      BIND("contains value is not an instance of research problem" AS ?detail)
     }
-    FILTER (?count > 1)
-    BIND("mardiProfileType-tooMany" AS ?violationType)
-    BIND(CONCAT("more MaRDI profile type statements than allowed; found: ", STR(?count)) AS ?detail)
-  }
-  UNION
-  {
-    # `similar to` (P1691) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q60231 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1691 ?stmt .
-    ?stmt ps:P1691 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q60231 .
-    }
-    BIND("similarTo-wrongType" AS ?violationType)
-    BIND("similar to value is not an instance of Academic Discipline" AS ?detail)
-  }
-  UNION
-  {
-    # `named after` (P558) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q60231 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P558 ?stmt .
-    ?stmt ps:P558 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q57162 .
-    }
-    BIND("namedAfter-wrongType" AS ?violationType)
-    BIND("named after value is not an instance of human" AS ?detail)
-  }
-  UNION
-  {
-    # `significant person` (P624) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q60231 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P624 ?stmt .
-    ?stmt ps:P624 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q57162 .
-    }
-    BIND("significantPerson-wrongType" AS ?violationType)
-    BIND("significant person value is not an instance of human" AS ?detail)
-  }
-  UNION
-  {
-    # at most one `Wikidata QID` (P12) statement per item (mined)
-    ?item wdt:P31 wd:Q60231 .
-    ?item wdt:P1495 wd:Q6534265 .
+    UNION
     {
-      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
-        ?item wdt:P31 wd:Q60231 .
-        ?item p:P12 ?cntStmt .
-      } GROUP BY ?item
+      # `specialized by` (P1684) value is not an academic discipline (community not required)
+      ?item wdt:P31 wd:Q60231 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1684 ?stmt .
+      ?stmt ps:P1684 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q60231 .
+      }
+      BIND("specializedBy-wrong-type" AS ?violationType)
+      BIND("specialized-by value is not an instance of academic discipline" AS ?detail)
     }
-    FILTER (?count > 1)
-    BIND("wikidataQID-tooMany" AS ?violationType)
-    BIND(CONCAT("more Wikidata QID statements than allowed; found: ", STR(?count)) AS ?detail)
+    UNION
+    {
+      # `described by source` (P286) value is not an allowed publication type
+      ?item wdt:P31 wd:Q60231 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P286 ?stmt .
+      ?stmt ps:P286 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 ?allowedType .
+        VALUES ?allowedType { wd:Q56887 wd:Q56888 wd:Q56552 wd:Q56763 wd:Q57010 wd:Q56927 wd:Q56401 wd:Q57006 wd:Q56973 wd:Q56536 wd:Q7268923 wd:Q7270076 wd:Q56538 wd:Q56449 wd:Q7274954 wd:Q7284804 wd:Q7284810 wd:Q7284813 wd:Q56811 wd:Q7284835 wd:Q7284945 }
+      }
+      BIND("describedBySource-wrongType" AS ?violationType)
+      BIND("described-by-source value is not an instance of an allowed publication type" AS ?detail)
+    }
+    UNION
+    {
+      # `described by source` role qualifier (pq:P560) not in the allowed set
+      ?item wdt:P31 wd:Q60231 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P286 ?stmt .
+      ?stmt ps:P286 ?relatedValue ;
+            pq:P560 ?qualifierValue .
+      FILTER (?qualifierValue NOT IN (wd:Q6672366, wd:Q6480405, wd:Q6672344, wd:Q6672349, wd:Q6775621, wd:Q6825292, wd:Q6825298))
+      BIND("describedBySource-invalidRole" AS ?violationType)
+      BIND(CONCAT("described-by-source role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
+    }
+    UNION
+    {
+      # every item must have `MaRDI profile type` (P1460) with value MaRDI academic discipline profile (Q6534268) (mined)
+      ?item wdt:P31 wd:Q60231 .
+      ?item wdt:P1495 wd:Q6534265 .
+      FILTER NOT EXISTS {
+        ?item p:P1460 ?reqStmt .
+        ?reqStmt ps:P1460 ?reqValue .
+        VALUES ?reqValue { wd:Q6534268 }
+      }
+      BIND("mardiProfileType-missing" AS ?violationType)
+      BIND("item has no MaRDI profile type statement with value MaRDI academic discipline profile" AS ?detail)
+    }
+    UNION
+    {
+      # at most one `MaRDI profile type` (P1460) statement per item (mined)
+      ?item wdt:P31 wd:Q60231 .
+      ?item wdt:P1495 wd:Q6534265 .
+      {
+        SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+          ?item wdt:P31 wd:Q60231 .
+          ?item p:P1460 ?cntStmt .
+        } GROUP BY ?item
+      }
+      FILTER (?count > 1)
+      BIND("mardiProfileType-tooMany" AS ?violationType)
+      BIND(CONCAT("more MaRDI profile type statements than allowed; found: ", STR(?count)) AS ?detail)
+    }
+    UNION
+    {
+      # `similar to` (P1691) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q60231 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1691 ?stmt .
+      ?stmt ps:P1691 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q60231 .
+      }
+      BIND("similarTo-wrongType" AS ?violationType)
+      BIND("similar to value is not an instance of Academic Discipline" AS ?detail)
+    }
+    UNION
+    {
+      # `named after` (P558) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q60231 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P558 ?stmt .
+      ?stmt ps:P558 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q57162 .
+      }
+      BIND("namedAfter-wrongType" AS ?violationType)
+      BIND("named after value is not an instance of human" AS ?detail)
+    }
+    UNION
+    {
+      # `significant person` (P624) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q60231 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P624 ?stmt .
+      ?stmt ps:P624 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q57162 .
+      }
+      BIND("significantPerson-wrongType" AS ?violationType)
+      BIND("significant person value is not an instance of human" AS ?detail)
+    }
+    UNION
+    {
+      # at most one `Wikidata QID` (P12) statement per item (mined)
+      ?item wdt:P31 wd:Q60231 .
+      ?item wdt:P1495 wd:Q6534265 .
+      {
+        SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+          ?item wdt:P31 wd:Q60231 .
+          ?item p:P12 ?cntStmt .
+        } GROUP BY ?item
+      }
+      FILTER (?count > 1)
+      BIND("wikidataQID-tooMany" AS ?violationType)
+      BIND(CONCAT("more Wikidata QID statements than allowed; found: ", STR(?count)) AS ?detail)
+    }
+    UNION
+    {
+      # every `approximated by` (P1655) statement must have the qualifier `assumes` (P1674)
+      ?item wdt:P31 wd:Q60231 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1655 ?stmt .
+      ?stmt ps:P1655 ?relatedValue .
+      FILTER NOT EXISTS { ?stmt pq:P1674 ?reqQualifier . }
+      BIND("approximatedBy-without-assumes" AS ?violationType)
+      BIND("approximated by statement has no assumes qualifier" AS ?detail)
+    }
   }
-  UNION
-  {
-    # every `approximated by` (P1655) statement must have the qualifier `assumes` (P1674)
-    ?item wdt:P31 wd:Q60231 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1655 ?stmt .
-    ?stmt ps:P1655 ?relatedValue .
-    FILTER NOT EXISTS { ?stmt pq:P1674 ?reqQualifier . }
-    BIND("approximatedBy-without-assumes" AS ?violationType)
-    BIND("approximated by statement has no assumes qualifier" AS ?detail)
-  }
+  OPTIONAL { ?item rdfs:label ?itemLabel . FILTER(LANG(?itemLabel) = "en") }
+  OPTIONAL { ?relatedValue rdfs:label ?relatedValueLabel . FILTER(LANG(?relatedValueLabel) = "en") }
 }
 ORDER BY ?violationType ?item
 """,
@@ -178,138 +183,143 @@ ORDER BY ?violationType ?item
     (
         'Research Problem',
         """
-SELECT DISTINCT ?violationType ?item ?relatedValue ?detail
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?violationType ?itemLabel ?item ?relatedValueLabel ?relatedValue ?detail
 WHERE {
   {
-    # `modelled by` (P1513) value is not a mathematical model (community not required)
-    ?item wdt:P31 wd:Q6534292 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item wdt:P1513 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q68663 .
-    }
-    BIND("modelledBy-wrongType" AS ?violationType)
-    BIND("modelled-by value is not an instance of mathematical model" AS ?detail)
-  }
-  UNION
-  {
-    # `specialized by` (P1684) value is not a research problem (community not required)
-    ?item wdt:P31 wd:Q6534292 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1684 ?stmt .
-    ?stmt ps:P1684 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q6534292 .
-    }
-    BIND("specializedBy-wrongType" AS ?violationType)
-    BIND("specialized-by value is not an instance of research problem in community MathModDB" AS ?detail)
-  }
-  UNION
-  {
-    # `described by source` (P286) value is not an allowed publication type
-    ?item wdt:P31 wd:Q6534292 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P286 ?stmt .
-    ?stmt ps:P286 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 ?allowedType .
-      VALUES ?allowedType { wd:Q56887 wd:Q56888 wd:Q56552 wd:Q56763 wd:Q57010 wd:Q56927 wd:Q56401 wd:Q57006 wd:Q56973 wd:Q56536 wd:Q7268923 wd:Q7270076 wd:Q56538 wd:Q56449 wd:Q7274954 wd:Q7284804 wd:Q7284810 wd:Q7284813 wd:Q56811 wd:Q7284835 wd:Q7284945 }
-    }
-    BIND("describedBySource-wrongType" AS ?violationType)
-    BIND("described-by-source value is not an instance of an allowed publication type" AS ?detail)
-  }
-  UNION
-  {
-    # `described by source` role qualifier (pq:P560) not in the allowed set
-    ?item wdt:P31 wd:Q6534292 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P286 ?stmt .
-    ?stmt ps:P286 ?relatedValue ;
-          pq:P560 ?qualifierValue .
-    FILTER (?qualifierValue NOT IN (wd:Q6672366, wd:Q6480405, wd:Q6672344, wd:Q6672349, wd:Q6775621, wd:Q6825292, wd:Q6825298))
-    BIND("describedBySource-invalidRole" AS ?violationType)
-    BIND(CONCAT("described-by-source role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
-  }
-  UNION
-  {
-    # every item must have `MaRDI profile type` (P1460) with value MaRDI research problem profile (Q6534269) (mined)
-    ?item wdt:P31 wd:Q6534292 .
-    ?item wdt:P1495 wd:Q6534265 .
-    FILTER NOT EXISTS {
-      ?item p:P1460 ?reqStmt .
-      ?reqStmt ps:P1460 ?reqValue .
-      VALUES ?reqValue { wd:Q6534269 }
-    }
-    BIND("mardiProfileType-missing" AS ?violationType)
-    BIND("item has no MaRDI profile type statement with value MaRDI research problem profile" AS ?detail)
-  }
-  UNION
-  {
-    # at most one `MaRDI profile type` (P1460) statement per item (mined)
-    ?item wdt:P31 wd:Q6534292 .
-    ?item wdt:P1495 wd:Q6534265 .
     {
-      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
-        ?item wdt:P31 wd:Q6534292 .
-        ?item p:P1460 ?cntStmt .
-      } GROUP BY ?item
+      # `modelled by` (P1513) value is not a mathematical model (community not required)
+      ?item wdt:P31 wd:Q6534292 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item wdt:P1513 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q68663 .
+      }
+      BIND("modelledBy-wrongType" AS ?violationType)
+      BIND("modelled-by value is not an instance of mathematical model" AS ?detail)
     }
-    FILTER (?count > 1)
-    BIND("mardiProfileType-tooMany" AS ?violationType)
-    BIND(CONCAT("more MaRDI profile type statements than allowed; found: ", STR(?count)) AS ?detail)
-  }
-  UNION
-  {
-    # `named after` (P558) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q6534292 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P558 ?stmt .
-    ?stmt ps:P558 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q57162 .
-    }
-    BIND("namedAfter-wrongType" AS ?violationType)
-    BIND("named after value is not an instance of human" AS ?detail)
-  }
-  UNION
-  {
-    # at most one `Wikidata QID` (P12) statement per item (mined)
-    ?item wdt:P31 wd:Q6534292 .
-    ?item wdt:P1495 wd:Q6534265 .
+    UNION
     {
-      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
-        ?item wdt:P31 wd:Q6534292 .
-        ?item p:P12 ?cntStmt .
-      } GROUP BY ?item
+      # `specialized by` (P1684) value is not a research problem (community not required)
+      ?item wdt:P31 wd:Q6534292 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1684 ?stmt .
+      ?stmt ps:P1684 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q6534292 .
+      }
+      BIND("specializedBy-wrongType" AS ?violationType)
+      BIND("specialized-by value is not an instance of research problem in community MathModDB" AS ?detail)
     }
-    FILTER (?count > 1)
-    BIND("wikidataQID-tooMany" AS ?violationType)
-    BIND(CONCAT("more Wikidata QID statements than allowed; found: ", STR(?count)) AS ?detail)
-  }
-  UNION
-  {
-    # `describes a project that uses` (P1463) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q6534292 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1463 ?stmt .
-    ?stmt ps:P1463 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q56614 .
+    UNION
+    {
+      # `described by source` (P286) value is not an allowed publication type
+      ?item wdt:P31 wd:Q6534292 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P286 ?stmt .
+      ?stmt ps:P286 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 ?allowedType .
+        VALUES ?allowedType { wd:Q56887 wd:Q56888 wd:Q56552 wd:Q56763 wd:Q57010 wd:Q56927 wd:Q56401 wd:Q57006 wd:Q56973 wd:Q56536 wd:Q7268923 wd:Q7270076 wd:Q56538 wd:Q56449 wd:Q7274954 wd:Q7284804 wd:Q7284810 wd:Q7284813 wd:Q56811 wd:Q7284835 wd:Q7284945 }
+      }
+      BIND("describedBySource-wrongType" AS ?violationType)
+      BIND("described-by-source value is not an instance of an allowed publication type" AS ?detail)
     }
-    BIND("describesAProjectThatUses-wrongType" AS ?violationType)
-    BIND("describes a project that uses value is not an instance of software" AS ?detail)
+    UNION
+    {
+      # `described by source` role qualifier (pq:P560) not in the allowed set
+      ?item wdt:P31 wd:Q6534292 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P286 ?stmt .
+      ?stmt ps:P286 ?relatedValue ;
+            pq:P560 ?qualifierValue .
+      FILTER (?qualifierValue NOT IN (wd:Q6672366, wd:Q6480405, wd:Q6672344, wd:Q6672349, wd:Q6775621, wd:Q6825292, wd:Q6825298))
+      BIND("describedBySource-invalidRole" AS ?violationType)
+      BIND(CONCAT("described-by-source role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
+    }
+    UNION
+    {
+      # every item must have `MaRDI profile type` (P1460) with value MaRDI research problem profile (Q6534269) (mined)
+      ?item wdt:P31 wd:Q6534292 .
+      ?item wdt:P1495 wd:Q6534265 .
+      FILTER NOT EXISTS {
+        ?item p:P1460 ?reqStmt .
+        ?reqStmt ps:P1460 ?reqValue .
+        VALUES ?reqValue { wd:Q6534269 }
+      }
+      BIND("mardiProfileType-missing" AS ?violationType)
+      BIND("item has no MaRDI profile type statement with value MaRDI research problem profile" AS ?detail)
+    }
+    UNION
+    {
+      # at most one `MaRDI profile type` (P1460) statement per item (mined)
+      ?item wdt:P31 wd:Q6534292 .
+      ?item wdt:P1495 wd:Q6534265 .
+      {
+        SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+          ?item wdt:P31 wd:Q6534292 .
+          ?item p:P1460 ?cntStmt .
+        } GROUP BY ?item
+      }
+      FILTER (?count > 1)
+      BIND("mardiProfileType-tooMany" AS ?violationType)
+      BIND(CONCAT("more MaRDI profile type statements than allowed; found: ", STR(?count)) AS ?detail)
+    }
+    UNION
+    {
+      # `named after` (P558) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q6534292 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P558 ?stmt .
+      ?stmt ps:P558 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q57162 .
+      }
+      BIND("namedAfter-wrongType" AS ?violationType)
+      BIND("named after value is not an instance of human" AS ?detail)
+    }
+    UNION
+    {
+      # at most one `Wikidata QID` (P12) statement per item (mined)
+      ?item wdt:P31 wd:Q6534292 .
+      ?item wdt:P1495 wd:Q6534265 .
+      {
+        SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+          ?item wdt:P31 wd:Q6534292 .
+          ?item p:P12 ?cntStmt .
+        } GROUP BY ?item
+      }
+      FILTER (?count > 1)
+      BIND("wikidataQID-tooMany" AS ?violationType)
+      BIND(CONCAT("more Wikidata QID statements than allowed; found: ", STR(?count)) AS ?detail)
+    }
+    UNION
+    {
+      # `describes a project that uses` (P1463) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q6534292 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1463 ?stmt .
+      ?stmt ps:P1463 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q56614 .
+      }
+      BIND("describesAProjectThatUses-wrongType" AS ?violationType)
+      BIND("describes a project that uses value is not an instance of software" AS ?detail)
+    }
+    UNION
+    {
+      # every `approximated by` (P1655) statement must have the qualifier `assumes` (P1674)
+      ?item wdt:P31 wd:Q6534292 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1655 ?stmt .
+      ?stmt ps:P1655 ?relatedValue .
+      FILTER NOT EXISTS { ?stmt pq:P1674 ?reqQualifier . }
+      BIND("approximatedBy-without-assumes" AS ?violationType)
+      BIND("approximated by statement has no assumes qualifier" AS ?detail)
+    }
   }
-  UNION
-  {
-    # every `approximated by` (P1655) statement must have the qualifier `assumes` (P1674)
-    ?item wdt:P31 wd:Q6534292 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1655 ?stmt .
-    ?stmt ps:P1655 ?relatedValue .
-    FILTER NOT EXISTS { ?stmt pq:P1674 ?reqQualifier . }
-    BIND("approximatedBy-without-assumes" AS ?violationType)
-    BIND("approximated by statement has no assumes qualifier" AS ?detail)
-  }
+  OPTIONAL { ?item rdfs:label ?itemLabel . FILTER(LANG(?itemLabel) = "en") }
+  OPTIONAL { ?relatedValue rdfs:label ?relatedValueLabel . FILTER(LANG(?relatedValueLabel) = "en") }
 }
 ORDER BY ?violationType ?item
 """,
@@ -317,255 +327,260 @@ ORDER BY ?violationType ?item
     (
         'Mathematical Model',
         """
-SELECT DISTINCT ?violationType ?item ?relatedValue ?detail
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?violationType ?itemLabel ?item ?relatedValueLabel ?relatedValue ?detail
 WHERE {
   {
-    # `assumes` (P1674) value is not a formula
-    ?item wdt:P31 wd:Q68663 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item wdt:P1674 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q96183 .
-    }
-    BIND("assumes-wrongType" AS ?violationType)
-    BIND("assumes value is not an instance of formula" AS ?detail)
-  }
-  UNION
-  {
-    # `contains` (P1560) value is neither a mathematical model nor a formula
-    ?item wdt:P31 wd:Q68663 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1560 ?stmt .
-    ?stmt ps:P1560 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 ?allowedType .
-      VALUES ?allowedType { wd:Q68663 wd:Q96183 }
-    }
-    BIND("contains-wrongType" AS ?violationType)
-    BIND("contains value is neither an instance of mathematical model nor formula" AS ?detail)
-  }
-  UNION
-  {
-    # `contains` (P1560) role qualifier (pq:P560) invalid, when the value is a formula
-    ?item wdt:P31 wd:Q68663 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1560 ?stmt .
-    ?stmt ps:P1560 ?relatedValue ;
-          pq:P560 ?qualifierValue .
-    ?relatedValue wdt:P31 wd:Q96183 .
-    FILTER (?qualifierValue NOT IN (wd:Q6775641, wd:Q6534259, wd:Q6775579, wd:Q6775587, wd:Q6534262, wd:Q6534266, wd:Q6534267, wd:Q6534264, wd:Q6480299, wd:Q6480317, wd:Q6480341, wd:Q6534255, wd:Q6480295, wd:Q7270342, wd:Q6775640, wd:Q6775618))
-    BIND("contains-invalidRole" AS ?violationType)
-    BIND(CONCAT("contains (formula-valued) role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
-  }
-  UNION
-  {
-    # `approximated by` (P1655) value is not a mathematical model
-    ?item wdt:P31 wd:Q68663 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1655 ?stmt .
-    ?stmt ps:P1655 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q68663 .
-    }
-    BIND("approximatedBy-wrongType" AS ?violationType)
-    BIND("approximated-by value is not an instance of mathematical model" AS ?detail)
-  }
-  UNION
-  {
-    # `discretized by` (P1656) value is not a mathematical model
-    ?item wdt:P31 wd:Q68663 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1656 ?stmt .
-    ?stmt ps:P1656 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q68663 .
-    }
-    BIND("discretizedBy-wrongType" AS ?violationType)
-    BIND("discretized-by value is not an instance of mathematical model" AS ?detail)
-  }
-  UNION
-  {
-    # `linearized by` (P1657) value is not a mathematical model
-    ?item wdt:P31 wd:Q68663 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1657 ?stmt .
-    ?stmt ps:P1657 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q68663 .
-    }
-    BIND("linearizedBy-wrongType" AS ?violationType)
-    BIND("linearized-by value is not an instance of mathematical model" AS ?detail)
-  }
-  UNION
-  {
-    # `specialized by` (P1684) value is not a MathModDB mathematical model
-    ?item wdt:P31 wd:Q68663 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1684 ?stmt .
-    ?stmt ps:P1684 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q68663 .
-      ?relatedValue wdt:P1495 wd:Q6534265 .
-    }
-    BIND("specializedBy-wrongType" AS ?violationType)
-    BIND("specialized-by value is not an instance of mathematical model in community MathModDB" AS ?detail)
-  }
-  UNION
-  {
-    # `described by source` (P286) value is not an allowed publication type
-    ?item wdt:P31 wd:Q68663 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P286 ?stmt .
-    ?stmt ps:P286 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 ?allowedType .
-      VALUES ?allowedType { wd:Q56887 wd:Q56888 wd:Q56552 wd:Q56763 wd:Q57010 wd:Q56927 wd:Q56401 wd:Q57006 wd:Q56973 wd:Q56536 wd:Q7268923 wd:Q7270076 wd:Q56538 wd:Q56449 wd:Q7274954 wd:Q7284804 wd:Q7284810 wd:Q7284813 wd:Q56811 wd:Q7284835 wd:Q7284945 }
-    }
-    BIND("describedBySource-wrongType" AS ?violationType)
-    BIND("described-by-source value is not an instance of an allowed publication type" AS ?detail)
-  }
-  UNION
-  {
-    # `described by source` role qualifier (pq:P560) not in the allowed set
-    ?item wdt:P31 wd:Q68663 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P286 ?stmt .
-    ?stmt ps:P286 ?relatedValue ;
-          pq:P560 ?qualifierValue .
-    FILTER (?qualifierValue NOT IN (wd:Q6672366, wd:Q6480405, wd:Q6672344, wd:Q6672349, wd:Q6775621, wd:Q6825292, wd:Q6825298))
-    BIND("describedBySource-invalidRole" AS ?violationType)
-    BIND(CONCAT("described-by-source role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
-  }
-  UNION
-  {
-    # `used by` (P147) value is not a computational task
-    ?item wdt:P31 wd:Q68663 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P147 ?stmt .
-    ?stmt ps:P147 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q6534247 .
-    }
-    BIND("usedBy-wrongType" AS ?violationType)
-    BIND("used-by value is not an instance of computational task in community MathModDB" AS ?detail)
-  }
-  UNION
-  {
-    # every item must have `MaRDI profile type` (P1460) with value MaRDI model profile (Q6534270) (mined)
-    ?item wdt:P31 wd:Q68663 .
-    ?item wdt:P1495 wd:Q6534265 .
-    FILTER NOT EXISTS {
-      ?item p:P1460 ?reqStmt .
-      ?reqStmt ps:P1460 ?reqValue .
-      VALUES ?reqValue { wd:Q6534270 }
-    }
-    BIND("mardiProfileType-missing" AS ?violationType)
-    BIND("item has no MaRDI profile type statement with value MaRDI model profile" AS ?detail)
-  }
-  UNION
-  {
-    # at most one `MaRDI profile type` (P1460) statement per item (mined)
-    ?item wdt:P31 wd:Q68663 .
-    ?item wdt:P1495 wd:Q6534265 .
     {
-      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
-        ?item wdt:P31 wd:Q68663 .
-        ?item p:P1460 ?cntStmt .
-      } GROUP BY ?item
+      # `assumes` (P1674) value is not a formula
+      ?item wdt:P31 wd:Q68663 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item wdt:P1674 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q96183 .
+      }
+      BIND("assumes-wrongType" AS ?violationType)
+      BIND("assumes value is not an instance of formula" AS ?detail)
     }
-    FILTER (?count > 1)
-    BIND("mardiProfileType-tooMany" AS ?violationType)
-    BIND(CONCAT("more MaRDI profile type statements than allowed; found: ", STR(?count)) AS ?detail)
-  }
-  UNION
-  {
-    # `similar to` (P1691) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q68663 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1691 ?stmt .
-    ?stmt ps:P1691 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q68663 .
+    UNION
+    {
+      # `contains` (P1560) value is neither a mathematical model nor a formula
+      ?item wdt:P31 wd:Q68663 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1560 ?stmt .
+      ?stmt ps:P1560 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 ?allowedType .
+        VALUES ?allowedType { wd:Q68663 wd:Q96183 }
+      }
+      BIND("contains-wrongType" AS ?violationType)
+      BIND("contains value is neither an instance of mathematical model nor formula" AS ?detail)
     }
-    BIND("similarTo-wrongType" AS ?violationType)
-    BIND("similar to value is not an instance of Mathematical Model" AS ?detail)
-  }
-  UNION
-  {
-    # `has weak formulation` (P1736) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q68663 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1736 ?stmt .
-    ?stmt ps:P1736 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q68663 .
+    UNION
+    {
+      # `contains` (P1560) role qualifier (pq:P560) invalid, when the value is a formula
+      ?item wdt:P31 wd:Q68663 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1560 ?stmt .
+      ?stmt ps:P1560 ?relatedValue ;
+            pq:P560 ?qualifierValue .
+      ?relatedValue wdt:P31 wd:Q96183 .
+      FILTER (?qualifierValue NOT IN (wd:Q6775641, wd:Q6534259, wd:Q6775579, wd:Q6775587, wd:Q6534262, wd:Q6534266, wd:Q6534267, wd:Q6534264, wd:Q6480299, wd:Q6480317, wd:Q6480341, wd:Q6534255, wd:Q6480295, wd:Q7270342, wd:Q6775640, wd:Q6775618))
+      BIND("contains-invalidRole" AS ?violationType)
+      BIND(CONCAT("contains (formula-valued) role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
     }
-    BIND("hasWeakFormulation-wrongType" AS ?violationType)
-    BIND("has weak formulation value is not an instance of Mathematical Model" AS ?detail)
-  }
-  UNION
-  {
-    # `based on` (P408) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q68663 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P408 ?stmt .
-    ?stmt ps:P408 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q68663 .
+    UNION
+    {
+      # `approximated by` (P1655) value is not a mathematical model
+      ?item wdt:P31 wd:Q68663 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1655 ?stmt .
+      ?stmt ps:P1655 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q68663 .
+      }
+      BIND("approximatedBy-wrongType" AS ?violationType)
+      BIND("approximated-by value is not an instance of mathematical model" AS ?detail)
     }
-    BIND("basedOn-wrongType" AS ?violationType)
-    BIND("based on value is not an instance of Mathematical Model" AS ?detail)
-  }
-  UNION
-  {
-    # `named after` (P558) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q68663 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P558 ?stmt .
-    ?stmt ps:P558 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q57162 .
+    UNION
+    {
+      # `discretized by` (P1656) value is not a mathematical model
+      ?item wdt:P31 wd:Q68663 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1656 ?stmt .
+      ?stmt ps:P1656 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q68663 .
+      }
+      BIND("discretizedBy-wrongType" AS ?violationType)
+      BIND("discretized-by value is not an instance of mathematical model" AS ?detail)
     }
-    BIND("namedAfter-wrongType" AS ?violationType)
-    BIND("named after value is not an instance of human" AS ?detail)
-  }
-  UNION
-  {
-    # `describes a project that uses` (P1463) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q68663 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1463 ?stmt .
-    ?stmt ps:P1463 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q56614 .
+    UNION
+    {
+      # `linearized by` (P1657) value is not a mathematical model
+      ?item wdt:P31 wd:Q68663 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1657 ?stmt .
+      ?stmt ps:P1657 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q68663 .
+      }
+      BIND("linearizedBy-wrongType" AS ?violationType)
+      BIND("linearized-by value is not an instance of mathematical model" AS ?detail)
     }
-    BIND("describesAProjectThatUses-wrongType" AS ?violationType)
-    BIND("describes a project that uses value is not an instance of software" AS ?detail)
+    UNION
+    {
+      # `specialized by` (P1684) value is not a MathModDB mathematical model
+      ?item wdt:P31 wd:Q68663 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1684 ?stmt .
+      ?stmt ps:P1684 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q68663 .
+        ?relatedValue wdt:P1495 wd:Q6534265 .
+      }
+      BIND("specializedBy-wrongType" AS ?violationType)
+      BIND("specialized-by value is not an instance of mathematical model in community MathModDB" AS ?detail)
+    }
+    UNION
+    {
+      # `described by source` (P286) value is not an allowed publication type
+      ?item wdt:P31 wd:Q68663 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P286 ?stmt .
+      ?stmt ps:P286 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 ?allowedType .
+        VALUES ?allowedType { wd:Q56887 wd:Q56888 wd:Q56552 wd:Q56763 wd:Q57010 wd:Q56927 wd:Q56401 wd:Q57006 wd:Q56973 wd:Q56536 wd:Q7268923 wd:Q7270076 wd:Q56538 wd:Q56449 wd:Q7274954 wd:Q7284804 wd:Q7284810 wd:Q7284813 wd:Q56811 wd:Q7284835 wd:Q7284945 }
+      }
+      BIND("describedBySource-wrongType" AS ?violationType)
+      BIND("described-by-source value is not an instance of an allowed publication type" AS ?detail)
+    }
+    UNION
+    {
+      # `described by source` role qualifier (pq:P560) not in the allowed set
+      ?item wdt:P31 wd:Q68663 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P286 ?stmt .
+      ?stmt ps:P286 ?relatedValue ;
+            pq:P560 ?qualifierValue .
+      FILTER (?qualifierValue NOT IN (wd:Q6672366, wd:Q6480405, wd:Q6672344, wd:Q6672349, wd:Q6775621, wd:Q6825292, wd:Q6825298))
+      BIND("describedBySource-invalidRole" AS ?violationType)
+      BIND(CONCAT("described-by-source role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
+    }
+    UNION
+    {
+      # `used by` (P147) value is not a computational task
+      ?item wdt:P31 wd:Q68663 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P147 ?stmt .
+      ?stmt ps:P147 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q6534247 .
+      }
+      BIND("usedBy-wrongType" AS ?violationType)
+      BIND("used-by value is not an instance of computational task in community MathModDB" AS ?detail)
+    }
+    UNION
+    {
+      # every item must have `MaRDI profile type` (P1460) with value MaRDI model profile (Q6534270) (mined)
+      ?item wdt:P31 wd:Q68663 .
+      ?item wdt:P1495 wd:Q6534265 .
+      FILTER NOT EXISTS {
+        ?item p:P1460 ?reqStmt .
+        ?reqStmt ps:P1460 ?reqValue .
+        VALUES ?reqValue { wd:Q6534270 }
+      }
+      BIND("mardiProfileType-missing" AS ?violationType)
+      BIND("item has no MaRDI profile type statement with value MaRDI model profile" AS ?detail)
+    }
+    UNION
+    {
+      # at most one `MaRDI profile type` (P1460) statement per item (mined)
+      ?item wdt:P31 wd:Q68663 .
+      ?item wdt:P1495 wd:Q6534265 .
+      {
+        SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+          ?item wdt:P31 wd:Q68663 .
+          ?item p:P1460 ?cntStmt .
+        } GROUP BY ?item
+      }
+      FILTER (?count > 1)
+      BIND("mardiProfileType-tooMany" AS ?violationType)
+      BIND(CONCAT("more MaRDI profile type statements than allowed; found: ", STR(?count)) AS ?detail)
+    }
+    UNION
+    {
+      # `similar to` (P1691) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q68663 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1691 ?stmt .
+      ?stmt ps:P1691 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q68663 .
+      }
+      BIND("similarTo-wrongType" AS ?violationType)
+      BIND("similar to value is not an instance of Mathematical Model" AS ?detail)
+    }
+    UNION
+    {
+      # `has weak formulation` (P1736) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q68663 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1736 ?stmt .
+      ?stmt ps:P1736 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q68663 .
+      }
+      BIND("hasWeakFormulation-wrongType" AS ?violationType)
+      BIND("has weak formulation value is not an instance of Mathematical Model" AS ?detail)
+    }
+    UNION
+    {
+      # `based on` (P408) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q68663 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P408 ?stmt .
+      ?stmt ps:P408 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q68663 .
+      }
+      BIND("basedOn-wrongType" AS ?violationType)
+      BIND("based on value is not an instance of Mathematical Model" AS ?detail)
+    }
+    UNION
+    {
+      # `named after` (P558) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q68663 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P558 ?stmt .
+      ?stmt ps:P558 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q57162 .
+      }
+      BIND("namedAfter-wrongType" AS ?violationType)
+      BIND("named after value is not an instance of human" AS ?detail)
+    }
+    UNION
+    {
+      # `describes a project that uses` (P1463) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q68663 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1463 ?stmt .
+      ?stmt ps:P1463 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q56614 .
+      }
+      BIND("describesAProjectThatUses-wrongType" AS ?violationType)
+      BIND("describes a project that uses value is not an instance of software" AS ?detail)
+    }
+    UNION
+    {
+      # `contains` (P1560) qualifier `series ordinal` (P146) not in the allowed set (mined)
+      ?item wdt:P31 wd:Q68663 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1560 ?stmt .
+      ?stmt ps:P1560 ?relatedValue ;
+            pq:P146 ?qualifierValue .
+      ?relatedValue wdt:P31 wd:Q96183 .
+      FILTER (?qualifierValue NOT IN ("4", "1", "3", "2", "5", "6", "7", "8", "11", "9", "10", "12", "13"))
+      BIND("contains-invalidSeriesOrdinal" AS ?violationType)
+      BIND(CONCAT("contains series ordinal qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
+    }
+    UNION
+    {
+      # every `approximated by` (P1655) statement must have the qualifier `assumes` (P1674)
+      ?item wdt:P31 wd:Q68663 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1655 ?stmt .
+      ?stmt ps:P1655 ?relatedValue .
+      FILTER NOT EXISTS { ?stmt pq:P1674 ?reqQualifier . }
+      BIND("approximatedBy-without-assumes" AS ?violationType)
+      BIND("approximated by statement has no assumes qualifier" AS ?detail)
+    }
   }
-  UNION
-  {
-    # `contains` (P1560) qualifier `series ordinal` (P146) not in the allowed set (mined)
-    ?item wdt:P31 wd:Q68663 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1560 ?stmt .
-    ?stmt ps:P1560 ?relatedValue ;
-          pq:P146 ?qualifierValue .
-    ?relatedValue wdt:P31 wd:Q96183 .
-    FILTER (?qualifierValue NOT IN ("4", "1", "3", "2", "5", "6", "7", "8", "11", "9", "10", "12", "13"))
-    BIND("contains-invalidSeriesOrdinal" AS ?violationType)
-    BIND(CONCAT("contains series ordinal qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
-  }
-  UNION
-  {
-    # every `approximated by` (P1655) statement must have the qualifier `assumes` (P1674)
-    ?item wdt:P31 wd:Q68663 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1655 ?stmt .
-    ?stmt ps:P1655 ?relatedValue .
-    FILTER NOT EXISTS { ?stmt pq:P1674 ?reqQualifier . }
-    BIND("approximatedBy-without-assumes" AS ?violationType)
-    BIND("approximated by statement has no assumes qualifier" AS ?detail)
-  }
+  OPTIONAL { ?item rdfs:label ?itemLabel . FILTER(LANG(?itemLabel) = "en") }
+  OPTIONAL { ?relatedValue rdfs:label ?relatedValueLabel . FILTER(LANG(?relatedValueLabel) = "en") }
 }
 ORDER BY ?violationType ?item
 """,
@@ -573,314 +588,319 @@ ORDER BY ?violationType ?item
     (
         'Formula',
         """
-SELECT DISTINCT ?violationType ?item ?relatedValue ?detail
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?violationType ?itemLabel ?item ?relatedValueLabel ?relatedValue ?detail
 WHERE {
   {
-    # `assumes` (P1674) value is not a formula (narrow type: Q96183 only)
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item wdt:P1674 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q96183 .
-    }
-    BIND("assumes-wrongType" AS ?violationType)
-    BIND("assumes value is not an instance of formula" AS ?detail)
-  }
-  UNION
-  {
-    # `approximated by` (P1655) value is not a formula (or formula subtype)
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1655 ?stmt .
-    ?stmt ps:P1655 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 ?allowedType .
-      VALUES ?allowedType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 }
-    }
-    BIND("approximatedBy-wrongType" AS ?violationType)
-    BIND("approximated-by value is not an instance of formula (or subtype)" AS ?detail)
-  }
-  UNION
-  {
-    # `contains` (P1560) value is neither a formula/subtype nor a quantity
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1560 ?stmt .
-    ?stmt ps:P1560 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 ?allowedType .
-      VALUES ?allowedType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 wd:Q6534237 }
-    }
-    BIND("contains-wrongType" AS ?violationType)
-    BIND("contains value is neither an instance of formula (or subtype) nor quantity" AS ?detail)
-  }
-  UNION
-  {
-    # `contains` (P1560) role qualifier (pq:P560) invalid, when the value is a formula/subtype
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1560 ?stmt .
-    ?stmt ps:P1560 ?relatedValue ;
-          pq:P560 ?qualifierValue .
-    ?relatedValue wdt:P31 ?valueType .
-    VALUES ?valueType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 }
-    FILTER (?qualifierValue NOT IN (wd:Q6775641, wd:Q6534259, wd:Q6775579, wd:Q6775587, wd:Q6534262, wd:Q6534266, wd:Q6534267, wd:Q6534264, wd:Q6775588, wd:Q6775640, wd:Q6775618))
-    BIND("contains-invalidRole" AS ?violationType)
-    BIND(CONCAT("contains (formula-valued) role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
-  }
-  UNION
-  {
-    # `described by source` (P286) value is not an allowed publication type
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P286 ?stmt .
-    ?stmt ps:P286 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 ?allowedType .
-      VALUES ?allowedType { wd:Q56887 wd:Q56888 wd:Q56552 wd:Q56763 wd:Q57010 wd:Q56927 wd:Q56401 wd:Q57006 wd:Q56973 wd:Q56536 wd:Q7268923 wd:Q7270076 wd:Q56538 wd:Q56449 wd:Q7274954 wd:Q7284804 wd:Q7284810 wd:Q7284813 wd:Q56811 wd:Q7284835 wd:Q7284945 }
-    }
-    BIND("describedBySource-wrongType" AS ?violationType)
-    BIND("described-by-source value is not an instance of an allowed publication type" AS ?detail)
-  }
-  UNION
-  {
-    # `described by source` role qualifier (pq:P560) not in the allowed set
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P286 ?stmt .
-    ?stmt ps:P286 ?relatedValue ;
-          pq:P560 ?qualifierValue .
-    FILTER (?qualifierValue NOT IN (wd:Q6672366, wd:Q6480405, wd:Q6672344, wd:Q6672349, wd:Q6775621, wd:Q6825292, wd:Q6825298))
-    BIND("describedBySource-invalidRole" AS ?violationType)
-    BIND(CONCAT("described-by-source role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
-  }
-  UNION
-  {
-    # `discretized by` (P1656) value is not a formula (or subtype)
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1656 ?stmt .
-    ?stmt ps:P1656 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 ?allowedType .
-      VALUES ?allowedType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 }
-    }
-    BIND("discretizedBy-wrongType" AS ?violationType)
-    BIND("discretized-by value is not an instance of formula (or subtype)" AS ?detail)
-  }
-  UNION
-  {
-    # `linearized by` (P1657) value is not a formula (or subtype)
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1657 ?stmt .
-    ?stmt ps:P1657 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 ?allowedType .
-      VALUES ?allowedType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 }
-    }
-    BIND("linearizedBy-wrongType" AS ?violationType)
-    BIND("linearized-by value is not an instance of formula (or subtype)" AS ?detail)
-  }
-  UNION
-  {
-    # `nondimensionalized by` (P1658) value is not a formula (or subtype)
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1658 ?stmt .
-    ?stmt ps:P1658 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 ?allowedType .
-      VALUES ?allowedType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 }
-    }
-    BIND("nondimensionalizedBy-wrongType" AS ?violationType)
-    BIND("nondimensionalized-by value is not an instance of formula (or subtype)" AS ?detail)
-  }
-  UNION
-  {
-    # `specialized by` (P1684) value is not a formula (or subtype)
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1684 ?stmt .
-    ?stmt ps:P1684 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 ?allowedType .
-      VALUES ?allowedType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 }
-    }
-    BIND("specializedBy-wrongType" AS ?violationType)
-    BIND("specialized-by value is not an instance of formula (or subtype)" AS ?detail)
-  }
-  UNION
-  {
-    # `has defining formula` (P989) statement value is not a literal
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P989 ?stmt .
-    ?stmt ps:P989 ?relatedValue .
-    FILTER (!isLiteral(?relatedValue))
-    BIND("hasDefiningFormula-notLiteral" AS ?violationType)
-    BIND("has-defining-formula value is not a literal" AS ?detail)
-  }
-  UNION
-  {
-    # `is in defining formula` (P983) statement value is not a literal
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P983 ?stmt .
-    ?stmt ps:P983 ?relatedValue .
-    FILTER (!isLiteral(?relatedValue))
-    BIND("isInDefiningFormula-notLiteral" AS ?violationType)
-    BIND("is-in-defining-formula value is not a literal" AS ?detail)
-  }
-  UNION
-  {
-    # `has defining formula` (P989) and `is in defining formula` (P983) must be both present or both absent
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
     {
-      ?item p:P989 ?s1 .
-      FILTER NOT EXISTS { ?item p:P983 ?s2 }
+      # `assumes` (P1674) value is not a formula (narrow type: Q96183 only)
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item wdt:P1674 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q96183 .
+      }
+      BIND("assumes-wrongType" AS ?violationType)
+      BIND("assumes value is not an instance of formula" AS ?detail)
     }
     UNION
     {
-      ?item p:P983 ?s2 .
-      FILTER NOT EXISTS { ?item p:P989 ?s1 }
+      # `approximated by` (P1655) value is not a formula (or formula subtype)
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1655 ?stmt .
+      ?stmt ps:P1655 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 ?allowedType .
+        VALUES ?allowedType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 }
+      }
+      BIND("approximatedBy-wrongType" AS ?violationType)
+      BIND("approximated-by value is not an instance of formula (or subtype)" AS ?detail)
     }
-    BIND("definingFormula-coOccurrence" AS ?violationType)
-    BIND("has-defining-formula and is-in-defining-formula must both be present or both absent" AS ?detail)
-  }
-  UNION
-  {
-    # every item must have `MaRDI profile type` (P1460) with value MaRDI formula profile (Q5981696) (mined)
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
-    FILTER NOT EXISTS {
-      ?item p:P1460 ?reqStmt .
-      ?reqStmt ps:P1460 ?reqValue .
-      VALUES ?reqValue { wd:Q5981696 }
-    }
-    BIND("mardiProfileType-missing" AS ?violationType)
-    BIND("item has no MaRDI profile type statement with value MaRDI formula profile" AS ?detail)
-  }
-  UNION
-  {
-    # at most one `MaRDI profile type` (P1460) statement per item (mined)
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
+    UNION
     {
-      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
-        ?item wdt:P31 wd:Q96183 .
-        ?item p:P1460 ?cntStmt .
-      } GROUP BY ?item
+      # `contains` (P1560) value is neither a formula/subtype nor a quantity
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1560 ?stmt .
+      ?stmt ps:P1560 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 ?allowedType .
+        VALUES ?allowedType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 wd:Q6534237 }
+      }
+      BIND("contains-wrongType" AS ?violationType)
+      BIND("contains value is neither an instance of formula (or subtype) nor quantity" AS ?detail)
     }
-    FILTER (?count > 1)
-    BIND("mardiProfileType-tooMany" AS ?violationType)
-    BIND(CONCAT("more MaRDI profile type statements than allowed; found: ", STR(?count)) AS ?detail)
-  }
-  UNION
-  {
-    # `similar to` (P1691) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1691 ?stmt .
-    ?stmt ps:P1691 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q96183 .
-    }
-    BIND("similarTo-wrongType" AS ?violationType)
-    BIND("similar to value is not an instance of Formula" AS ?detail)
-  }
-  UNION
-  {
-    # `solution to` (P1692) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1692 ?stmt .
-    ?stmt ps:P1692 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q68663 .
-    }
-    BIND("solutionTo-wrongType" AS ?violationType)
-    BIND("solution to value is not an instance of Mathematical Model" AS ?detail)
-  }
-  UNION
-  {
-    # `has weak formulation` (P1736) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1736 ?stmt .
-    ?stmt ps:P1736 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q96183 .
-    }
-    BIND("hasWeakFormulation-wrongType" AS ?violationType)
-    BIND("has weak formulation value is not an instance of Formula" AS ?detail)
-  }
-  UNION
-  {
-    # `criterion used` (P251) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P251 ?stmt .
-    ?stmt ps:P251 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q6534237 .
-    }
-    BIND("criterionUsed-wrongType" AS ?violationType)
-    BIND("criterion used value is not an instance of Quantity" AS ?detail)
-  }
-  UNION
-  {
-    # `opposite of` (P331) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P331 ?stmt .
-    ?stmt ps:P331 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q96183 .
-    }
-    BIND("oppositeOf-wrongType" AS ?violationType)
-    BIND("opposite of value is not an instance of Formula" AS ?detail)
-  }
-  UNION
-  {
-    # `named after` (P558) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P558 ?stmt .
-    ?stmt ps:P558 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q57162 .
-    }
-    BIND("namedAfter-wrongType" AS ?violationType)
-    BIND("named after value is not an instance of human" AS ?detail)
-  }
-  UNION
-  {
-    # at most one `defining formula` (P989) statement per item (mined)
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
+    UNION
     {
-      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
-        ?item wdt:P31 wd:Q96183 .
-        ?item p:P989 ?cntStmt .
-      } GROUP BY ?item
+      # `contains` (P1560) role qualifier (pq:P560) invalid, when the value is a formula/subtype
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1560 ?stmt .
+      ?stmt ps:P1560 ?relatedValue ;
+            pq:P560 ?qualifierValue .
+      ?relatedValue wdt:P31 ?valueType .
+      VALUES ?valueType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 }
+      FILTER (?qualifierValue NOT IN (wd:Q6775641, wd:Q6534259, wd:Q6775579, wd:Q6775587, wd:Q6534262, wd:Q6534266, wd:Q6534267, wd:Q6534264, wd:Q6775588, wd:Q6775640, wd:Q6775618))
+      BIND("contains-invalidRole" AS ?violationType)
+      BIND(CONCAT("contains (formula-valued) role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
     }
-    FILTER (?count > 1)
-    BIND("definingFormula-tooMany" AS ?violationType)
-    BIND(CONCAT("more defining formula statements than allowed; found: ", STR(?count)) AS ?detail)
+    UNION
+    {
+      # `described by source` (P286) value is not an allowed publication type
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P286 ?stmt .
+      ?stmt ps:P286 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 ?allowedType .
+        VALUES ?allowedType { wd:Q56887 wd:Q56888 wd:Q56552 wd:Q56763 wd:Q57010 wd:Q56927 wd:Q56401 wd:Q57006 wd:Q56973 wd:Q56536 wd:Q7268923 wd:Q7270076 wd:Q56538 wd:Q56449 wd:Q7274954 wd:Q7284804 wd:Q7284810 wd:Q7284813 wd:Q56811 wd:Q7284835 wd:Q7284945 }
+      }
+      BIND("describedBySource-wrongType" AS ?violationType)
+      BIND("described-by-source value is not an instance of an allowed publication type" AS ?detail)
+    }
+    UNION
+    {
+      # `described by source` role qualifier (pq:P560) not in the allowed set
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P286 ?stmt .
+      ?stmt ps:P286 ?relatedValue ;
+            pq:P560 ?qualifierValue .
+      FILTER (?qualifierValue NOT IN (wd:Q6672366, wd:Q6480405, wd:Q6672344, wd:Q6672349, wd:Q6775621, wd:Q6825292, wd:Q6825298))
+      BIND("describedBySource-invalidRole" AS ?violationType)
+      BIND(CONCAT("described-by-source role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
+    }
+    UNION
+    {
+      # `discretized by` (P1656) value is not a formula (or subtype)
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1656 ?stmt .
+      ?stmt ps:P1656 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 ?allowedType .
+        VALUES ?allowedType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 }
+      }
+      BIND("discretizedBy-wrongType" AS ?violationType)
+      BIND("discretized-by value is not an instance of formula (or subtype)" AS ?detail)
+    }
+    UNION
+    {
+      # `linearized by` (P1657) value is not a formula (or subtype)
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1657 ?stmt .
+      ?stmt ps:P1657 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 ?allowedType .
+        VALUES ?allowedType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 }
+      }
+      BIND("linearizedBy-wrongType" AS ?violationType)
+      BIND("linearized-by value is not an instance of formula (or subtype)" AS ?detail)
+    }
+    UNION
+    {
+      # `nondimensionalized by` (P1658) value is not a formula (or subtype)
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1658 ?stmt .
+      ?stmt ps:P1658 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 ?allowedType .
+        VALUES ?allowedType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 }
+      }
+      BIND("nondimensionalizedBy-wrongType" AS ?violationType)
+      BIND("nondimensionalized-by value is not an instance of formula (or subtype)" AS ?detail)
+    }
+    UNION
+    {
+      # `specialized by` (P1684) value is not a formula (or subtype)
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1684 ?stmt .
+      ?stmt ps:P1684 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 ?allowedType .
+        VALUES ?allowedType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 }
+      }
+      BIND("specializedBy-wrongType" AS ?violationType)
+      BIND("specialized-by value is not an instance of formula (or subtype)" AS ?detail)
+    }
+    UNION
+    {
+      # `has defining formula` (P989) statement value is not a literal
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P989 ?stmt .
+      ?stmt ps:P989 ?relatedValue .
+      FILTER (!isLiteral(?relatedValue))
+      BIND("hasDefiningFormula-notLiteral" AS ?violationType)
+      BIND("has-defining-formula value is not a literal" AS ?detail)
+    }
+    UNION
+    {
+      # `is in defining formula` (P983) statement value is not a literal
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P983 ?stmt .
+      ?stmt ps:P983 ?relatedValue .
+      FILTER (!isLiteral(?relatedValue))
+      BIND("isInDefiningFormula-notLiteral" AS ?violationType)
+      BIND("is-in-defining-formula value is not a literal" AS ?detail)
+    }
+    UNION
+    {
+      # `has defining formula` (P989) and `is in defining formula` (P983) must be both present or both absent
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      {
+        ?item p:P989 ?s1 .
+        FILTER NOT EXISTS { ?item p:P983 ?s2 }
+      }
+      UNION
+      {
+        ?item p:P983 ?s2 .
+        FILTER NOT EXISTS { ?item p:P989 ?s1 }
+      }
+      BIND("definingFormula-coOccurrence" AS ?violationType)
+      BIND("has-defining-formula and is-in-defining-formula must both be present or both absent" AS ?detail)
+    }
+    UNION
+    {
+      # every item must have `MaRDI profile type` (P1460) with value MaRDI formula profile (Q5981696) (mined)
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      FILTER NOT EXISTS {
+        ?item p:P1460 ?reqStmt .
+        ?reqStmt ps:P1460 ?reqValue .
+        VALUES ?reqValue { wd:Q5981696 }
+      }
+      BIND("mardiProfileType-missing" AS ?violationType)
+      BIND("item has no MaRDI profile type statement with value MaRDI formula profile" AS ?detail)
+    }
+    UNION
+    {
+      # at most one `MaRDI profile type` (P1460) statement per item (mined)
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      {
+        SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+          ?item wdt:P31 wd:Q96183 .
+          ?item p:P1460 ?cntStmt .
+        } GROUP BY ?item
+      }
+      FILTER (?count > 1)
+      BIND("mardiProfileType-tooMany" AS ?violationType)
+      BIND(CONCAT("more MaRDI profile type statements than allowed; found: ", STR(?count)) AS ?detail)
+    }
+    UNION
+    {
+      # `similar to` (P1691) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1691 ?stmt .
+      ?stmt ps:P1691 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q96183 .
+      }
+      BIND("similarTo-wrongType" AS ?violationType)
+      BIND("similar to value is not an instance of Formula" AS ?detail)
+    }
+    UNION
+    {
+      # `solution to` (P1692) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1692 ?stmt .
+      ?stmt ps:P1692 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q68663 .
+      }
+      BIND("solutionTo-wrongType" AS ?violationType)
+      BIND("solution to value is not an instance of Mathematical Model" AS ?detail)
+    }
+    UNION
+    {
+      # `has weak formulation` (P1736) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1736 ?stmt .
+      ?stmt ps:P1736 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q96183 .
+      }
+      BIND("hasWeakFormulation-wrongType" AS ?violationType)
+      BIND("has weak formulation value is not an instance of Formula" AS ?detail)
+    }
+    UNION
+    {
+      # `criterion used` (P251) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P251 ?stmt .
+      ?stmt ps:P251 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q6534237 .
+      }
+      BIND("criterionUsed-wrongType" AS ?violationType)
+      BIND("criterion used value is not an instance of Quantity" AS ?detail)
+    }
+    UNION
+    {
+      # `opposite of` (P331) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P331 ?stmt .
+      ?stmt ps:P331 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q96183 .
+      }
+      BIND("oppositeOf-wrongType" AS ?violationType)
+      BIND("opposite of value is not an instance of Formula" AS ?detail)
+    }
+    UNION
+    {
+      # `named after` (P558) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P558 ?stmt .
+      ?stmt ps:P558 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q57162 .
+      }
+      BIND("namedAfter-wrongType" AS ?violationType)
+      BIND("named after value is not an instance of human" AS ?detail)
+    }
+    UNION
+    {
+      # at most one `defining formula` (P989) statement per item (mined)
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      {
+        SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+          ?item wdt:P31 wd:Q96183 .
+          ?item p:P989 ?cntStmt .
+        } GROUP BY ?item
+      }
+      FILTER (?count > 1)
+      BIND("definingFormula-tooMany" AS ?violationType)
+      BIND(CONCAT("more defining formula statements than allowed; found: ", STR(?count)) AS ?detail)
+    }
+    UNION
+    {
+      # every `approximated by` (P1655) statement must have the qualifier `assumes` (P1674)
+      ?item wdt:P31 wd:Q96183 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1655 ?stmt .
+      ?stmt ps:P1655 ?relatedValue .
+      FILTER NOT EXISTS { ?stmt pq:P1674 ?reqQualifier . }
+      BIND("approximatedBy-without-assumes" AS ?violationType)
+      BIND("approximated by statement has no assumes qualifier" AS ?detail)
+    }
   }
-  UNION
-  {
-    # every `approximated by` (P1655) statement must have the qualifier `assumes` (P1674)
-    ?item wdt:P31 wd:Q96183 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1655 ?stmt .
-    ?stmt ps:P1655 ?relatedValue .
-    FILTER NOT EXISTS { ?stmt pq:P1674 ?reqQualifier . }
-    BIND("approximatedBy-without-assumes" AS ?violationType)
-    BIND("approximated by statement has no assumes qualifier" AS ?detail)
-  }
+  OPTIONAL { ?item rdfs:label ?itemLabel . FILTER(LANG(?itemLabel) = "en") }
+  OPTIONAL { ?relatedValue rdfs:label ?relatedValueLabel . FILTER(LANG(?relatedValueLabel) = "en") }
 }
 ORDER BY ?violationType ?item
 """,
@@ -888,229 +908,234 @@ ORDER BY ?violationType ?item
     (
         'Computational Task',
         """
-SELECT DISTINCT ?violationType ?item ?relatedValue ?detail
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?violationType ?itemLabel ?item ?relatedValueLabel ?relatedValue ?detail
 WHERE {
   {
-    # `assumes` (P1674) value is not a formula
-    ?item wdt:P31 wd:Q6534247 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item wdt:P1674 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q96183 .
-    }
-    BIND("assumes-wrongType" AS ?violationType)
-    BIND("assumes value is not an instance of formula" AS ?detail)
-  }
-  UNION
-  {
-    # `approximated by` (P1655) value is not a computational task
-    ?item wdt:P31 wd:Q6534247 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1655 ?stmt .
-    ?stmt ps:P1655 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q6534247 .
-    }
-    BIND("approximatedBy-wrongType" AS ?violationType)
-    BIND("approximated-by value is not an instance of computational task" AS ?detail)
-  }
-  UNION
-  {
-    # `contains` (P1560) value is none of: computational task, formula/subtype, quantity, quantity kind
-    ?item wdt:P31 wd:Q6534247 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1560 ?stmt .
-    ?stmt ps:P1560 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 ?allowedType .
-      VALUES ?allowedType { wd:Q6534247 wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 wd:Q6534237 wd:Q6534245 }
-    }
-    BIND("contains-wrongType" AS ?violationType)
-    BIND("contains value is not a MathModDB computational task, formula, quantity, or quantity kind" AS ?detail)
-  }
-  UNION
-  {
-    # `contains` role qualifier invalid, when the value is a formula/subtype
-    ?item wdt:P31 wd:Q6534247 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1560 ?stmt .
-    ?stmt ps:P1560 ?relatedValue ;
-          pq:P560 ?qualifierValue .
-    ?relatedValue wdt:P31 ?valueType .
-    VALUES ?valueType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 }
-    FILTER (?qualifierValue NOT IN (wd:Q6775641, wd:Q6534259, wd:Q6775579, wd:Q6775587, wd:Q6534262, wd:Q6534266, wd:Q6534267, wd:Q6534264, wd:Q6480299, wd:Q6480317, wd:Q6480341, wd:Q6534255, wd:Q6480295, wd:Q7270342, wd:Q6775640, wd:Q6775618, wd:Q6775744))
-    BIND("contains-invalidRole-formula" AS ?violationType)
-    BIND(CONCAT("contains (formula-valued) role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
-  }
-  UNION
-  {
-    # `contains` role qualifier invalid, when the value is a quantity
-    ?item wdt:P31 wd:Q6534247 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1560 ?stmt .
-    ?stmt ps:P1560 ?relatedValue ;
-          pq:P560 ?qualifierValue .
-    ?relatedValue wdt:P31 wd:Q6534237 .
-    FILTER (?qualifierValue NOT IN (wd:Q6775641, wd:Q6480317, wd:Q6480299, wd:Q6534255, wd:Q6480295, wd:Q6480341, wd:Q6775742, wd:Q6775743))
-    BIND("contains-invalidRole-quantity" AS ?violationType)
-    BIND(CONCAT("contains (quantity-valued) role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
-  }
-  UNION
-  {
-    # `contains` role qualifier invalid, when the value is a quantity kind
-    ?item wdt:P31 wd:Q6534247 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1560 ?stmt .
-    ?stmt ps:P1560 ?relatedValue ;
-          pq:P560 ?qualifierValue .
-    ?relatedValue wdt:P31 wd:Q6534245 .
-    FILTER (?qualifierValue NOT IN (wd:Q6775641, wd:Q6480317, wd:Q6480299, wd:Q6534255, wd:Q6480295, wd:Q6480341))
-    BIND("contains-invalidRole-quantityKind" AS ?violationType)
-    BIND(CONCAT("contains (quantity-kind-valued) role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
-  }
-  UNION
-  {
-    # `contains` order-number qualifier (pq:P1569) invalid, when the value is a computational task
-    ?item wdt:P31 wd:Q6534247 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1560 ?stmt .
-    ?stmt ps:P1560 ?relatedValue ;
-          pq:P1569 ?qualifierValue .
-    ?relatedValue wdt:P31 wd:Q6534247 .
-    FILTER (?qualifierValue NOT IN ("1", "2", "3", "4", "5", "6", "7", "8", "9", "10"))
-    BIND("contains-invalidOrderNumber" AS ?violationType)
-    BIND(CONCAT("contains (computational-task-valued) order-number qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
-  }
-  UNION
-  {
-    # `described by source` (P286) value is not an allowed publication type
-    ?item wdt:P31 wd:Q6534247 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P286 ?stmt .
-    ?stmt ps:P286 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 ?allowedType .
-      VALUES ?allowedType { wd:Q56887 wd:Q56888 wd:Q56552 wd:Q56763 wd:Q57010 wd:Q56927 wd:Q56401 wd:Q57006 wd:Q56973 wd:Q56536 wd:Q7268923 wd:Q7270076 wd:Q56538 wd:Q56449 wd:Q7274954 wd:Q7284804 wd:Q7284810 wd:Q7284813 wd:Q56811 wd:Q7284835 wd:Q7284945 }
-    }
-    BIND("describedBySource-wrongType" AS ?violationType)
-    BIND("described-by-source value is not an instance of an allowed publication type" AS ?detail)
-  }
-  UNION
-  {
-    # `described by source` role qualifier not in the allowed set
-    ?item wdt:P31 wd:Q6534247 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P286 ?stmt .
-    ?stmt ps:P286 ?relatedValue ;
-          pq:P560 ?qualifierValue .
-    FILTER (?qualifierValue NOT IN (wd:Q6672366, wd:Q6480405, wd:Q6672344, wd:Q6672349, wd:Q6775621, wd:Q6825292, wd:Q6825298))
-    BIND("describedBySource-invalidRole" AS ?violationType)
-    BIND(CONCAT("described-by-source role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
-  }
-  UNION
-  {
-    # `discretized by` (P1656) value is not a computational task
-    ?item wdt:P31 wd:Q6534247 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1656 ?stmt .
-    ?stmt ps:P1656 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q6534247 .
-    }
-    BIND("discretizedBy-wrongType" AS ?violationType)
-    BIND("discretized-by value is not an instance of computational task" AS ?detail)
-  }
-  UNION
-  {
-    # `linearized by` (P1657) value is not a computational task
-    ?item wdt:P31 wd:Q6534247 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1657 ?stmt .
-    ?stmt ps:P1657 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q6534247 .
-    }
-    BIND("linearizedBy-wrongType" AS ?violationType)
-    BIND("linearized-by value is not an instance of computational task" AS ?detail)
-  }
-  UNION
-  {
-    # `specialized by` (P1684) value is not a computational task
-    ?item wdt:P31 wd:Q6534247 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1684 ?stmt .
-    ?stmt ps:P1684 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q6534247 .
-    }
-    BIND("specializedBy-wrongType" AS ?violationType)
-    BIND("specialized-by value is not an instance of computational task" AS ?detail)
-  }
-  UNION
-  {
-    # every item must have `MaRDI profile type` (P1460) with value MaRDI task profile (Q6534272) (mined)
-    ?item wdt:P31 wd:Q6534247 .
-    ?item wdt:P1495 wd:Q6534265 .
-    FILTER NOT EXISTS {
-      ?item p:P1460 ?reqStmt .
-      ?reqStmt ps:P1460 ?reqValue .
-      VALUES ?reqValue { wd:Q6534272 }
-    }
-    BIND("mardiProfileType-missing" AS ?violationType)
-    BIND("item has no MaRDI profile type statement with value MaRDI task profile" AS ?detail)
-  }
-  UNION
-  {
-    # at most one `MaRDI profile type` (P1460) statement per item (mined)
-    ?item wdt:P31 wd:Q6534247 .
-    ?item wdt:P1495 wd:Q6534265 .
     {
-      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
-        ?item wdt:P31 wd:Q6534247 .
-        ?item p:P1460 ?cntStmt .
-      } GROUP BY ?item
+      # `assumes` (P1674) value is not a formula
+      ?item wdt:P31 wd:Q6534247 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item wdt:P1674 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q96183 .
+      }
+      BIND("assumes-wrongType" AS ?violationType)
+      BIND("assumes value is not an instance of formula" AS ?detail)
     }
-    FILTER (?count > 1)
-    BIND("mardiProfileType-tooMany" AS ?violationType)
-    BIND(CONCAT("more MaRDI profile type statements than allowed; found: ", STR(?count)) AS ?detail)
-  }
-  UNION
-  {
-    # `corresponds to` (P1869) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q6534247 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1869 ?stmt .
-    ?stmt ps:P1869 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q6775701 .
+    UNION
+    {
+      # `approximated by` (P1655) value is not a computational task
+      ?item wdt:P31 wd:Q6534247 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1655 ?stmt .
+      ?stmt ps:P1655 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q6534247 .
+      }
+      BIND("approximatedBy-wrongType" AS ?violationType)
+      BIND("approximated-by value is not an instance of computational task" AS ?detail)
     }
-    BIND("correspondsTo-wrongType" AS ?violationType)
-    BIND("corresponds to value is not an instance of algorithmic task" AS ?detail)
-  }
-  UNION
-  {
-    # `named after` (P558) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q6534247 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P558 ?stmt .
-    ?stmt ps:P558 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q57162 .
+    UNION
+    {
+      # `contains` (P1560) value is none of: computational task, formula/subtype, quantity, quantity kind
+      ?item wdt:P31 wd:Q6534247 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1560 ?stmt .
+      ?stmt ps:P1560 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 ?allowedType .
+        VALUES ?allowedType { wd:Q6534247 wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 wd:Q6534237 wd:Q6534245 }
+      }
+      BIND("contains-wrongType" AS ?violationType)
+      BIND("contains value is not a MathModDB computational task, formula, quantity, or quantity kind" AS ?detail)
     }
-    BIND("namedAfter-wrongType" AS ?violationType)
-    BIND("named after value is not an instance of human" AS ?detail)
+    UNION
+    {
+      # `contains` role qualifier invalid, when the value is a formula/subtype
+      ?item wdt:P31 wd:Q6534247 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1560 ?stmt .
+      ?stmt ps:P1560 ?relatedValue ;
+            pq:P560 ?qualifierValue .
+      ?relatedValue wdt:P31 ?valueType .
+      VALUES ?valueType { wd:Q96183 wd:Q6672081 wd:Q6822213 wd:Q6672083 }
+      FILTER (?qualifierValue NOT IN (wd:Q6775641, wd:Q6534259, wd:Q6775579, wd:Q6775587, wd:Q6534262, wd:Q6534266, wd:Q6534267, wd:Q6534264, wd:Q6480299, wd:Q6480317, wd:Q6480341, wd:Q6534255, wd:Q6480295, wd:Q7270342, wd:Q6775640, wd:Q6775618, wd:Q6775744))
+      BIND("contains-invalidRole-formula" AS ?violationType)
+      BIND(CONCAT("contains (formula-valued) role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
+    }
+    UNION
+    {
+      # `contains` role qualifier invalid, when the value is a quantity
+      ?item wdt:P31 wd:Q6534247 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1560 ?stmt .
+      ?stmt ps:P1560 ?relatedValue ;
+            pq:P560 ?qualifierValue .
+      ?relatedValue wdt:P31 wd:Q6534237 .
+      FILTER (?qualifierValue NOT IN (wd:Q6775641, wd:Q6480317, wd:Q6480299, wd:Q6534255, wd:Q6480295, wd:Q6480341, wd:Q6775742, wd:Q6775743))
+      BIND("contains-invalidRole-quantity" AS ?violationType)
+      BIND(CONCAT("contains (quantity-valued) role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
+    }
+    UNION
+    {
+      # `contains` role qualifier invalid, when the value is a quantity kind
+      ?item wdt:P31 wd:Q6534247 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1560 ?stmt .
+      ?stmt ps:P1560 ?relatedValue ;
+            pq:P560 ?qualifierValue .
+      ?relatedValue wdt:P31 wd:Q6534245 .
+      FILTER (?qualifierValue NOT IN (wd:Q6775641, wd:Q6480317, wd:Q6480299, wd:Q6534255, wd:Q6480295, wd:Q6480341))
+      BIND("contains-invalidRole-quantityKind" AS ?violationType)
+      BIND(CONCAT("contains (quantity-kind-valued) role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
+    }
+    UNION
+    {
+      # `contains` order-number qualifier (pq:P1569) invalid, when the value is a computational task
+      ?item wdt:P31 wd:Q6534247 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1560 ?stmt .
+      ?stmt ps:P1560 ?relatedValue ;
+            pq:P1569 ?qualifierValue .
+      ?relatedValue wdt:P31 wd:Q6534247 .
+      FILTER (?qualifierValue NOT IN ("1", "2", "3", "4", "5", "6", "7", "8", "9", "10"))
+      BIND("contains-invalidOrderNumber" AS ?violationType)
+      BIND(CONCAT("contains (computational-task-valued) order-number qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
+    }
+    UNION
+    {
+      # `described by source` (P286) value is not an allowed publication type
+      ?item wdt:P31 wd:Q6534247 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P286 ?stmt .
+      ?stmt ps:P286 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 ?allowedType .
+        VALUES ?allowedType { wd:Q56887 wd:Q56888 wd:Q56552 wd:Q56763 wd:Q57010 wd:Q56927 wd:Q56401 wd:Q57006 wd:Q56973 wd:Q56536 wd:Q7268923 wd:Q7270076 wd:Q56538 wd:Q56449 wd:Q7274954 wd:Q7284804 wd:Q7284810 wd:Q7284813 wd:Q56811 wd:Q7284835 wd:Q7284945 }
+      }
+      BIND("describedBySource-wrongType" AS ?violationType)
+      BIND("described-by-source value is not an instance of an allowed publication type" AS ?detail)
+    }
+    UNION
+    {
+      # `described by source` role qualifier not in the allowed set
+      ?item wdt:P31 wd:Q6534247 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P286 ?stmt .
+      ?stmt ps:P286 ?relatedValue ;
+            pq:P560 ?qualifierValue .
+      FILTER (?qualifierValue NOT IN (wd:Q6672366, wd:Q6480405, wd:Q6672344, wd:Q6672349, wd:Q6775621, wd:Q6825292, wd:Q6825298))
+      BIND("describedBySource-invalidRole" AS ?violationType)
+      BIND(CONCAT("described-by-source role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
+    }
+    UNION
+    {
+      # `discretized by` (P1656) value is not a computational task
+      ?item wdt:P31 wd:Q6534247 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1656 ?stmt .
+      ?stmt ps:P1656 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q6534247 .
+      }
+      BIND("discretizedBy-wrongType" AS ?violationType)
+      BIND("discretized-by value is not an instance of computational task" AS ?detail)
+    }
+    UNION
+    {
+      # `linearized by` (P1657) value is not a computational task
+      ?item wdt:P31 wd:Q6534247 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1657 ?stmt .
+      ?stmt ps:P1657 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q6534247 .
+      }
+      BIND("linearizedBy-wrongType" AS ?violationType)
+      BIND("linearized-by value is not an instance of computational task" AS ?detail)
+    }
+    UNION
+    {
+      # `specialized by` (P1684) value is not a computational task
+      ?item wdt:P31 wd:Q6534247 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1684 ?stmt .
+      ?stmt ps:P1684 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q6534247 .
+      }
+      BIND("specializedBy-wrongType" AS ?violationType)
+      BIND("specialized-by value is not an instance of computational task" AS ?detail)
+    }
+    UNION
+    {
+      # every item must have `MaRDI profile type` (P1460) with value MaRDI task profile (Q6534272) (mined)
+      ?item wdt:P31 wd:Q6534247 .
+      ?item wdt:P1495 wd:Q6534265 .
+      FILTER NOT EXISTS {
+        ?item p:P1460 ?reqStmt .
+        ?reqStmt ps:P1460 ?reqValue .
+        VALUES ?reqValue { wd:Q6534272 }
+      }
+      BIND("mardiProfileType-missing" AS ?violationType)
+      BIND("item has no MaRDI profile type statement with value MaRDI task profile" AS ?detail)
+    }
+    UNION
+    {
+      # at most one `MaRDI profile type` (P1460) statement per item (mined)
+      ?item wdt:P31 wd:Q6534247 .
+      ?item wdt:P1495 wd:Q6534265 .
+      {
+        SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+          ?item wdt:P31 wd:Q6534247 .
+          ?item p:P1460 ?cntStmt .
+        } GROUP BY ?item
+      }
+      FILTER (?count > 1)
+      BIND("mardiProfileType-tooMany" AS ?violationType)
+      BIND(CONCAT("more MaRDI profile type statements than allowed; found: ", STR(?count)) AS ?detail)
+    }
+    UNION
+    {
+      # `corresponds to` (P1869) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q6534247 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1869 ?stmt .
+      ?stmt ps:P1869 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q6775701 .
+      }
+      BIND("correspondsTo-wrongType" AS ?violationType)
+      BIND("corresponds to value is not an instance of algorithmic task" AS ?detail)
+    }
+    UNION
+    {
+      # `named after` (P558) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q6534247 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P558 ?stmt .
+      ?stmt ps:P558 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q57162 .
+      }
+      BIND("namedAfter-wrongType" AS ?violationType)
+      BIND("named after value is not an instance of human" AS ?detail)
+    }
+    UNION
+    {
+      # every `approximated by` (P1655) statement must have the qualifier `assumes` (P1674)
+      ?item wdt:P31 wd:Q6534247 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1655 ?stmt .
+      ?stmt ps:P1655 ?relatedValue .
+      FILTER NOT EXISTS { ?stmt pq:P1674 ?reqQualifier . }
+      BIND("approximatedBy-without-assumes" AS ?violationType)
+      BIND("approximated by statement has no assumes qualifier" AS ?detail)
+    }
   }
-  UNION
-  {
-    # every `approximated by` (P1655) statement must have the qualifier `assumes` (P1674)
-    ?item wdt:P31 wd:Q6534247 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1655 ?stmt .
-    ?stmt ps:P1655 ?relatedValue .
-    FILTER NOT EXISTS { ?stmt pq:P1674 ?reqQualifier . }
-    BIND("approximatedBy-without-assumes" AS ?violationType)
-    BIND("approximated by statement has no assumes qualifier" AS ?detail)
-  }
+  OPTIONAL { ?item rdfs:label ?itemLabel . FILTER(LANG(?itemLabel) = "en") }
+  OPTIONAL { ?relatedValue rdfs:label ?relatedValueLabel . FILTER(LANG(?relatedValueLabel) = "en") }
 }
 ORDER BY ?violationType ?item
 """,
@@ -1118,241 +1143,246 @@ ORDER BY ?violationType ?item
     (
         'Quantity',
         """
-SELECT DISTINCT ?violationType ?item ?relatedValue ?detail
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?violationType ?itemLabel ?item ?relatedValueLabel ?relatedValue ?detail
 WHERE {
   {
-    # `approximated by` (P1655) value is not a quantity
-    ?item wdt:P31 wd:Q6534237 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1655 ?stmt .
-    ?stmt ps:P1655 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q6534237 .
-    }
-    BIND("approximatedBy-wrongType" AS ?violationType)
-    BIND("approximated-by value is not an instance of quantity" AS ?detail)
-  }
-  UNION
-  {
-    # `contains` (P1560) value is neither a quantity nor quantity kind
-    ?item wdt:P31 wd:Q6534237 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1560 ?stmt .
-    ?stmt ps:P1560 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 ?allowedType .
-      VALUES ?allowedType { wd:Q6534237 wd:Q6534245 }
-    }
-    BIND("contains-wrongType" AS ?violationType)
-    BIND("contains value is neither an instance of quantity nor quantity kind" AS ?detail)
-  }
-  UNION
-  {
-    # `contains` role qualifier not in the allowed set
-    ?item wdt:P31 wd:Q6534237 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1560 ?stmt .
-    ?stmt ps:P1560 ?relatedValue ;
-          pq:P560 ?qualifierValue .
-    FILTER (?qualifierValue NOT IN (wd:Q6775641, wd:Q6480317, wd:Q6480299, wd:Q6534255, wd:Q6480295, wd:Q6480341))
-    BIND("contains-invalidRole" AS ?violationType)
-    BIND(CONCAT("contains role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
-  }
-  UNION
-  {
-    # `described by source` (P286) value is not an allowed publication type
-    ?item wdt:P31 wd:Q6534237 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P286 ?stmt .
-    ?stmt ps:P286 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 ?allowedType .
-      VALUES ?allowedType { wd:Q56887 wd:Q56888 wd:Q56552 wd:Q56763 wd:Q57010 wd:Q56927 wd:Q56401 wd:Q57006 wd:Q56973 wd:Q56536 wd:Q7268923 wd:Q7270076 wd:Q56538 wd:Q56449 wd:Q7274954 wd:Q7284804 wd:Q7284810 wd:Q7284813 wd:Q56811 wd:Q7284835 wd:Q7284945 }
-    }
-    BIND("describedBySource-wrongType" AS ?violationType)
-    BIND("described-by-source value is not an instance of an allowed publication type" AS ?detail)
-  }
-  UNION
-  {
-    # `described by source` role qualifier not in the allowed set
-    ?item wdt:P31 wd:Q6534237 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P286 ?stmt .
-    ?stmt ps:P286 ?relatedValue ;
-          pq:P560 ?qualifierValue .
-    FILTER (?qualifierValue NOT IN (wd:Q6672366, wd:Q6480405, wd:Q6672344, wd:Q6672349, wd:Q6775621, wd:Q6825292, wd:Q6825298))
-    BIND("describedBySource-invalidRole" AS ?violationType)
-    BIND(CONCAT("described-by-source role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
-  }
-  UNION
-  {
-    # `linearized by` (P1657) value is not a quantity
-    ?item wdt:P31 wd:Q6534237 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1657 ?stmt .
-    ?stmt ps:P1657 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q6534237 .
-    }
-    BIND("linearizedBy-wrongType" AS ?violationType)
-    BIND("linearized-by value is not an instance of quantity" AS ?detail)
-  }
-  UNION
-  {
-    # `nondimensionalized by` (P1658) value is neither a quantity nor quantity kind
-    ?item wdt:P31 wd:Q6534237 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1658 ?stmt .
-    ?stmt ps:P1658 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 ?allowedType .
-      VALUES ?allowedType { wd:Q6534237 wd:Q6534245 }
-    }
-    BIND("nondimensionalizedBy-wrongType" AS ?violationType)
-    BIND("nondimensionalized-by value is neither an instance of quantity nor quantity kind" AS ?detail)
-  }
-  UNION
-  {
-    # `specialized by` (P1684) value is neither a quantity nor quantity kind
-    ?item wdt:P31 wd:Q6534237 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1684 ?stmt .
-    ?stmt ps:P1684 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 ?allowedType .
-      VALUES ?allowedType { wd:Q6534237 wd:Q6534245 }
-    }
-    BIND("specializedBy-wrongType" AS ?violationType)
-    BIND("specialized-by value is neither an instance of quantity nor quantity kind in community MathModDB" AS ?detail)
-  }
-  UNION
-  {
-    # every item must have `MaRDI profile type` (P1460) with value MaRDI quantity profile (Q6534271) (mined)
-    ?item wdt:P31 wd:Q6534237 .
-    ?item wdt:P1495 wd:Q6534265 .
-    FILTER NOT EXISTS {
-      ?item p:P1460 ?reqStmt .
-      ?reqStmt ps:P1460 ?reqValue .
-      VALUES ?reqValue { wd:Q6534271 }
-    }
-    BIND("mardiProfileType-missing" AS ?violationType)
-    BIND("item has no MaRDI profile type statement with value MaRDI quantity profile" AS ?detail)
-  }
-  UNION
-  {
-    # at most one `MaRDI profile type` (P1460) statement per item (mined)
-    ?item wdt:P31 wd:Q6534237 .
-    ?item wdt:P1495 wd:Q6534265 .
     {
-      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
-        ?item wdt:P31 wd:Q6534237 .
-        ?item p:P1460 ?cntStmt .
-      } GROUP BY ?item
+      # `approximated by` (P1655) value is not a quantity
+      ?item wdt:P31 wd:Q6534237 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1655 ?stmt .
+      ?stmt ps:P1655 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q6534237 .
+      }
+      BIND("approximatedBy-wrongType" AS ?violationType)
+      BIND("approximated-by value is not an instance of quantity" AS ?detail)
     }
-    FILTER (?count > 1)
-    BIND("mardiProfileType-tooMany" AS ?violationType)
-    BIND(CONCAT("more MaRDI profile type statements than allowed; found: ", STR(?count)) AS ?detail)
-  }
-  UNION
-  {
-    # `discretized by` (P1656) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q6534237 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1656 ?stmt .
-    ?stmt ps:P1656 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q6534237 .
-    }
-    BIND("discretizedBy-wrongType" AS ?violationType)
-    BIND("discretized by value is not an instance of Quantity" AS ?detail)
-  }
-  UNION
-  {
-    # `similar to` (P1691) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q6534237 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1691 ?stmt .
-    ?stmt ps:P1691 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q6534237 .
-    }
-    BIND("similarTo-wrongType" AS ?violationType)
-    BIND("similar to value is not an instance of Quantity" AS ?detail)
-  }
-  UNION
-  {
-    # `named after` (P558) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q6534237 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P558 ?stmt .
-    ?stmt ps:P558 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q57162 .
-    }
-    BIND("namedAfter-wrongType" AS ?violationType)
-    BIND("named after value is not an instance of human" AS ?detail)
-  }
-  UNION
-  {
-    # items with `in defining formula` (P983) must also have `defining formula` (P989) (mined)
-    ?item wdt:P31 wd:Q6534237 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P983 ?ifStmt .
-    FILTER NOT EXISTS { ?item p:P989 ?thenStmt . }
-    BIND("inDefiningFormula-without-definingFormula" AS ?violationType)
-    BIND("item has in defining formula but no defining formula" AS ?detail)
-  }
-  UNION
-  {
-    # items with `defining formula` (P989) must also have `in defining formula` (P983) (mined)
-    ?item wdt:P31 wd:Q6534237 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P989 ?ifStmt .
-    FILTER NOT EXISTS { ?item p:P983 ?thenStmt . }
-    BIND("definingFormula-without-inDefiningFormula" AS ?violationType)
-    BIND("item has defining formula but no in defining formula" AS ?detail)
-  }
-  UNION
-  {
-    # at most one `Wikidata QID` (P12) statement per item (mined)
-    ?item wdt:P31 wd:Q6534237 .
-    ?item wdt:P1495 wd:Q6534265 .
+    UNION
     {
-      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
-        ?item wdt:P31 wd:Q6534237 .
-        ?item p:P12 ?cntStmt .
-      } GROUP BY ?item
+      # `contains` (P1560) value is neither a quantity nor quantity kind
+      ?item wdt:P31 wd:Q6534237 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1560 ?stmt .
+      ?stmt ps:P1560 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 ?allowedType .
+        VALUES ?allowedType { wd:Q6534237 wd:Q6534245 }
+      }
+      BIND("contains-wrongType" AS ?violationType)
+      BIND("contains value is neither an instance of quantity nor quantity kind" AS ?detail)
     }
-    FILTER (?count > 1)
-    BIND("wikidataQID-tooMany" AS ?violationType)
-    BIND(CONCAT("more Wikidata QID statements than allowed; found: ", STR(?count)) AS ?detail)
-  }
-  UNION
-  {
-    # at most one `defining formula` (P989) statement per item (mined)
-    ?item wdt:P31 wd:Q6534237 .
-    ?item wdt:P1495 wd:Q6534265 .
+    UNION
     {
-      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
-        ?item wdt:P31 wd:Q6534237 .
-        ?item p:P989 ?cntStmt .
-      } GROUP BY ?item
+      # `contains` role qualifier not in the allowed set
+      ?item wdt:P31 wd:Q6534237 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1560 ?stmt .
+      ?stmt ps:P1560 ?relatedValue ;
+            pq:P560 ?qualifierValue .
+      FILTER (?qualifierValue NOT IN (wd:Q6775641, wd:Q6480317, wd:Q6480299, wd:Q6534255, wd:Q6480295, wd:Q6480341))
+      BIND("contains-invalidRole" AS ?violationType)
+      BIND(CONCAT("contains role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
     }
-    FILTER (?count > 1)
-    BIND("definingFormula-tooMany" AS ?violationType)
-    BIND(CONCAT("more defining formula statements than allowed; found: ", STR(?count)) AS ?detail)
+    UNION
+    {
+      # `described by source` (P286) value is not an allowed publication type
+      ?item wdt:P31 wd:Q6534237 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P286 ?stmt .
+      ?stmt ps:P286 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 ?allowedType .
+        VALUES ?allowedType { wd:Q56887 wd:Q56888 wd:Q56552 wd:Q56763 wd:Q57010 wd:Q56927 wd:Q56401 wd:Q57006 wd:Q56973 wd:Q56536 wd:Q7268923 wd:Q7270076 wd:Q56538 wd:Q56449 wd:Q7274954 wd:Q7284804 wd:Q7284810 wd:Q7284813 wd:Q56811 wd:Q7284835 wd:Q7284945 }
+      }
+      BIND("describedBySource-wrongType" AS ?violationType)
+      BIND("described-by-source value is not an instance of an allowed publication type" AS ?detail)
+    }
+    UNION
+    {
+      # `described by source` role qualifier not in the allowed set
+      ?item wdt:P31 wd:Q6534237 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P286 ?stmt .
+      ?stmt ps:P286 ?relatedValue ;
+            pq:P560 ?qualifierValue .
+      FILTER (?qualifierValue NOT IN (wd:Q6672366, wd:Q6480405, wd:Q6672344, wd:Q6672349, wd:Q6775621, wd:Q6825292, wd:Q6825298))
+      BIND("describedBySource-invalidRole" AS ?violationType)
+      BIND(CONCAT("described-by-source role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
+    }
+    UNION
+    {
+      # `linearized by` (P1657) value is not a quantity
+      ?item wdt:P31 wd:Q6534237 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1657 ?stmt .
+      ?stmt ps:P1657 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q6534237 .
+      }
+      BIND("linearizedBy-wrongType" AS ?violationType)
+      BIND("linearized-by value is not an instance of quantity" AS ?detail)
+    }
+    UNION
+    {
+      # `nondimensionalized by` (P1658) value is neither a quantity nor quantity kind
+      ?item wdt:P31 wd:Q6534237 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1658 ?stmt .
+      ?stmt ps:P1658 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 ?allowedType .
+        VALUES ?allowedType { wd:Q6534237 wd:Q6534245 }
+      }
+      BIND("nondimensionalizedBy-wrongType" AS ?violationType)
+      BIND("nondimensionalized-by value is neither an instance of quantity nor quantity kind" AS ?detail)
+    }
+    UNION
+    {
+      # `specialized by` (P1684) value is neither a quantity nor quantity kind
+      ?item wdt:P31 wd:Q6534237 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1684 ?stmt .
+      ?stmt ps:P1684 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 ?allowedType .
+        VALUES ?allowedType { wd:Q6534237 wd:Q6534245 }
+      }
+      BIND("specializedBy-wrongType" AS ?violationType)
+      BIND("specialized-by value is neither an instance of quantity nor quantity kind in community MathModDB" AS ?detail)
+    }
+    UNION
+    {
+      # every item must have `MaRDI profile type` (P1460) with value MaRDI quantity profile (Q6534271) (mined)
+      ?item wdt:P31 wd:Q6534237 .
+      ?item wdt:P1495 wd:Q6534265 .
+      FILTER NOT EXISTS {
+        ?item p:P1460 ?reqStmt .
+        ?reqStmt ps:P1460 ?reqValue .
+        VALUES ?reqValue { wd:Q6534271 }
+      }
+      BIND("mardiProfileType-missing" AS ?violationType)
+      BIND("item has no MaRDI profile type statement with value MaRDI quantity profile" AS ?detail)
+    }
+    UNION
+    {
+      # at most one `MaRDI profile type` (P1460) statement per item (mined)
+      ?item wdt:P31 wd:Q6534237 .
+      ?item wdt:P1495 wd:Q6534265 .
+      {
+        SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+          ?item wdt:P31 wd:Q6534237 .
+          ?item p:P1460 ?cntStmt .
+        } GROUP BY ?item
+      }
+      FILTER (?count > 1)
+      BIND("mardiProfileType-tooMany" AS ?violationType)
+      BIND(CONCAT("more MaRDI profile type statements than allowed; found: ", STR(?count)) AS ?detail)
+    }
+    UNION
+    {
+      # `discretized by` (P1656) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q6534237 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1656 ?stmt .
+      ?stmt ps:P1656 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q6534237 .
+      }
+      BIND("discretizedBy-wrongType" AS ?violationType)
+      BIND("discretized by value is not an instance of Quantity" AS ?detail)
+    }
+    UNION
+    {
+      # `similar to` (P1691) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q6534237 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1691 ?stmt .
+      ?stmt ps:P1691 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q6534237 .
+      }
+      BIND("similarTo-wrongType" AS ?violationType)
+      BIND("similar to value is not an instance of Quantity" AS ?detail)
+    }
+    UNION
+    {
+      # `named after` (P558) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q6534237 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P558 ?stmt .
+      ?stmt ps:P558 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q57162 .
+      }
+      BIND("namedAfter-wrongType" AS ?violationType)
+      BIND("named after value is not an instance of human" AS ?detail)
+    }
+    UNION
+    {
+      # items with `in defining formula` (P983) must also have `defining formula` (P989) (mined)
+      ?item wdt:P31 wd:Q6534237 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P983 ?ifStmt .
+      FILTER NOT EXISTS { ?item p:P989 ?thenStmt . }
+      BIND("inDefiningFormula-without-definingFormula" AS ?violationType)
+      BIND("item has in defining formula but no defining formula" AS ?detail)
+    }
+    UNION
+    {
+      # items with `defining formula` (P989) must also have `in defining formula` (P983) (mined)
+      ?item wdt:P31 wd:Q6534237 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P989 ?ifStmt .
+      FILTER NOT EXISTS { ?item p:P983 ?thenStmt . }
+      BIND("definingFormula-without-inDefiningFormula" AS ?violationType)
+      BIND("item has defining formula but no in defining formula" AS ?detail)
+    }
+    UNION
+    {
+      # at most one `Wikidata QID` (P12) statement per item (mined)
+      ?item wdt:P31 wd:Q6534237 .
+      ?item wdt:P1495 wd:Q6534265 .
+      {
+        SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+          ?item wdt:P31 wd:Q6534237 .
+          ?item p:P12 ?cntStmt .
+        } GROUP BY ?item
+      }
+      FILTER (?count > 1)
+      BIND("wikidataQID-tooMany" AS ?violationType)
+      BIND(CONCAT("more Wikidata QID statements than allowed; found: ", STR(?count)) AS ?detail)
+    }
+    UNION
+    {
+      # at most one `defining formula` (P989) statement per item (mined)
+      ?item wdt:P31 wd:Q6534237 .
+      ?item wdt:P1495 wd:Q6534265 .
+      {
+        SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+          ?item wdt:P31 wd:Q6534237 .
+          ?item p:P989 ?cntStmt .
+        } GROUP BY ?item
+      }
+      FILTER (?count > 1)
+      BIND("definingFormula-tooMany" AS ?violationType)
+      BIND(CONCAT("more defining formula statements than allowed; found: ", STR(?count)) AS ?detail)
+    }
+    UNION
+    {
+      # every `approximated by` (P1655) statement must have the qualifier `assumes` (P1674)
+      ?item wdt:P31 wd:Q6534237 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1655 ?stmt .
+      ?stmt ps:P1655 ?relatedValue .
+      FILTER NOT EXISTS { ?stmt pq:P1674 ?reqQualifier . }
+      BIND("approximatedBy-without-assumes" AS ?violationType)
+      BIND("approximated by statement has no assumes qualifier" AS ?detail)
+    }
   }
-  UNION
-  {
-    # every `approximated by` (P1655) statement must have the qualifier `assumes` (P1674)
-    ?item wdt:P31 wd:Q6534237 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1655 ?stmt .
-    ?stmt ps:P1655 ?relatedValue .
-    FILTER NOT EXISTS { ?stmt pq:P1674 ?reqQualifier . }
-    BIND("approximatedBy-without-assumes" AS ?violationType)
-    BIND("approximated by statement has no assumes qualifier" AS ?detail)
-  }
+  OPTIONAL { ?item rdfs:label ?itemLabel . FILTER(LANG(?itemLabel) = "en") }
+  OPTIONAL { ?relatedValue rdfs:label ?relatedValueLabel . FILTER(LANG(?relatedValueLabel) = "en") }
 }
 ORDER BY ?violationType ?item
 """,
@@ -1360,207 +1390,212 @@ ORDER BY ?violationType ?item
     (
         'Quantity Kind',
         """
-SELECT DISTINCT ?violationType ?item ?relatedValue ?detail
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?violationType ?itemLabel ?item ?relatedValueLabel ?relatedValue ?detail
 WHERE {
   {
-    # `contains` (P1560) value is neither a quantity nor a quantity kind
-    ?item wdt:P31 wd:Q6534245 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1560 ?stmt .
-    ?stmt ps:P1560 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 ?allowedType .
-      VALUES ?allowedType { wd:Q6534237 wd:Q6534245 }
-    }
-    BIND("contains-wrongType" AS ?violationType)
-    BIND("contains value is neither an instance of quantity nor quantity kind" AS ?detail)
-  }
-  UNION
-  {
-    # `contains` role qualifier not in the allowed set
-    ?item wdt:P31 wd:Q6534245 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1560 ?stmt .
-    ?stmt ps:P1560 ?relatedValue ;
-          pq:P560 ?qualifierValue .
-    FILTER (?qualifierValue NOT IN (wd:Q6775641, wd:Q6480317, wd:Q6480299, wd:Q6534255, wd:Q6480295, wd:Q6480341))
-    BIND("contains-invalidRole" AS ?violationType)
-    BIND(CONCAT("contains role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
-  }
-  UNION
-  {
-    # `described by source` (P286) value is not an allowed publication type
-    ?item wdt:P31 wd:Q6534245 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P286 ?stmt .
-    ?stmt ps:P286 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 ?allowedType .
-      VALUES ?allowedType { wd:Q56887 wd:Q56888 wd:Q56552 wd:Q56763 wd:Q57010 wd:Q56927 wd:Q56401 wd:Q57006 wd:Q56973 wd:Q56536 wd:Q7268923 wd:Q7270076 wd:Q56538 wd:Q56449 wd:Q7274954 wd:Q7284804 wd:Q7284810 wd:Q7284813 wd:Q56811 wd:Q7284835 wd:Q7284945 }
-    }
-    BIND("describedBySource-wrongType" AS ?violationType)
-    BIND("described-by-source value is not an instance of an allowed publication type" AS ?detail)
-  }
-  UNION
-  {
-    # `described by source` role qualifier not in the allowed set
-    ?item wdt:P31 wd:Q6534245 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P286 ?stmt .
-    ?stmt ps:P286 ?relatedValue ;
-          pq:P560 ?qualifierValue .
-    FILTER (?qualifierValue NOT IN (wd:Q6672366, wd:Q6480405, wd:Q6672344, wd:Q6672349, wd:Q6775621, wd:Q6825292, wd:Q6825298))
-    BIND("describedBySource-invalidRole" AS ?violationType)
-    BIND(CONCAT("described-by-source role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
-  }
-  UNION
-  {
-    # `nondimensionalized by` (P1658) value is neither a quantity nor quantity kind
-    ?item wdt:P31 wd:Q6534245 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1658 ?stmt .
-    ?stmt ps:P1658 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 ?allowedType .
-      VALUES ?allowedType { wd:Q6534237 wd:Q6534245 }
-    }
-    BIND("nondimensionalizedBy-wrongType" AS ?violationType)
-    BIND("nondimensionalized-by value is neither an instance of quantity nor quantity kind" AS ?detail)
-  }
-  UNION
-  {
-    # `specialized by` (P1684) value must not itself be a quantity kind -- a quantity kind cannot be specialized by another quantity kind
-    ?item wdt:P31 wd:Q6534245 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1684 ?stmt .
-    ?stmt ps:P1684 ?relatedValue .
-    ?relatedValue wdt:P31 wd:Q6534245 .
-    BIND("specializedBy-quantityKindByQuantityKind" AS ?violationType)
-    BIND("specialized-by value is itself an instance of quantity kind -- a quantity kind cannot be specialized by another quantity kind" AS ?detail)
-  }
-  UNION
-  {
-    # at most one `ISQ dimension` (P1212) statement per item (mined)
-    ?item wdt:P31 wd:Q6534245 .
-    ?item wdt:P1495 wd:Q6534265 .
     {
-      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
-        ?item wdt:P31 wd:Q6534245 .
-        ?item p:P1212 ?cntStmt .
-      } GROUP BY ?item
+      # `contains` (P1560) value is neither a quantity nor a quantity kind
+      ?item wdt:P31 wd:Q6534245 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1560 ?stmt .
+      ?stmt ps:P1560 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 ?allowedType .
+        VALUES ?allowedType { wd:Q6534237 wd:Q6534245 }
+      }
+      BIND("contains-wrongType" AS ?violationType)
+      BIND("contains value is neither an instance of quantity nor quantity kind" AS ?detail)
     }
-    FILTER (?count > 1)
-    BIND("isqDimension-tooMany" AS ?violationType)
-    BIND(CONCAT("more ISQ dimension statements than allowed; found: ", STR(?count)) AS ?detail)
-  }
-  UNION
-  {
-    # every item must have `MaRDI profile type` (P1460) with value MaRDI quantity profile (Q6534271) (mined)
-    ?item wdt:P31 wd:Q6534245 .
-    ?item wdt:P1495 wd:Q6534265 .
-    FILTER NOT EXISTS {
-      ?item p:P1460 ?reqStmt .
-      ?reqStmt ps:P1460 ?reqValue .
-      VALUES ?reqValue { wd:Q6534271 }
-    }
-    BIND("mardiProfileType-missing" AS ?violationType)
-    BIND("item has no MaRDI profile type statement with value MaRDI quantity profile" AS ?detail)
-  }
-  UNION
-  {
-    # at most one `QUDT quantity kind ID` (P1654) statement per item (mined)
-    ?item wdt:P31 wd:Q6534245 .
-    ?item wdt:P1495 wd:Q6534265 .
+    UNION
     {
-      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
-        ?item wdt:P31 wd:Q6534245 .
-        ?item p:P1654 ?cntStmt .
-      } GROUP BY ?item
+      # `contains` role qualifier not in the allowed set
+      ?item wdt:P31 wd:Q6534245 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1560 ?stmt .
+      ?stmt ps:P1560 ?relatedValue ;
+            pq:P560 ?qualifierValue .
+      FILTER (?qualifierValue NOT IN (wd:Q6775641, wd:Q6480317, wd:Q6480299, wd:Q6534255, wd:Q6480295, wd:Q6480341))
+      BIND("contains-invalidRole" AS ?violationType)
+      BIND(CONCAT("contains role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
     }
-    FILTER (?count > 1)
-    BIND("qudtQuantityKindID-tooMany" AS ?violationType)
-    BIND(CONCAT("more QUDT quantity kind ID statements than allowed; found: ", STR(?count)) AS ?detail)
-  }
-  UNION
-  {
-    # `similar to` (P1691) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q6534245 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1691 ?stmt .
-    ?stmt ps:P1691 ?relatedValue .
-    FILTER NOT EXISTS {
+    UNION
+    {
+      # `described by source` (P286) value is not an allowed publication type
+      ?item wdt:P31 wd:Q6534245 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P286 ?stmt .
+      ?stmt ps:P286 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 ?allowedType .
+        VALUES ?allowedType { wd:Q56887 wd:Q56888 wd:Q56552 wd:Q56763 wd:Q57010 wd:Q56927 wd:Q56401 wd:Q57006 wd:Q56973 wd:Q56536 wd:Q7268923 wd:Q7270076 wd:Q56538 wd:Q56449 wd:Q7274954 wd:Q7284804 wd:Q7284810 wd:Q7284813 wd:Q56811 wd:Q7284835 wd:Q7284945 }
+      }
+      BIND("describedBySource-wrongType" AS ?violationType)
+      BIND("described-by-source value is not an instance of an allowed publication type" AS ?detail)
+    }
+    UNION
+    {
+      # `described by source` role qualifier not in the allowed set
+      ?item wdt:P31 wd:Q6534245 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P286 ?stmt .
+      ?stmt ps:P286 ?relatedValue ;
+            pq:P560 ?qualifierValue .
+      FILTER (?qualifierValue NOT IN (wd:Q6672366, wd:Q6480405, wd:Q6672344, wd:Q6672349, wd:Q6775621, wd:Q6825292, wd:Q6825298))
+      BIND("describedBySource-invalidRole" AS ?violationType)
+      BIND(CONCAT("described-by-source role qualifier is not an allowed value: ", STR(?qualifierValue)) AS ?detail)
+    }
+    UNION
+    {
+      # `nondimensionalized by` (P1658) value is neither a quantity nor quantity kind
+      ?item wdt:P31 wd:Q6534245 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1658 ?stmt .
+      ?stmt ps:P1658 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 ?allowedType .
+        VALUES ?allowedType { wd:Q6534237 wd:Q6534245 }
+      }
+      BIND("nondimensionalizedBy-wrongType" AS ?violationType)
+      BIND("nondimensionalized-by value is neither an instance of quantity nor quantity kind" AS ?detail)
+    }
+    UNION
+    {
+      # `specialized by` (P1684) value must not itself be a quantity kind -- a quantity kind cannot be specialized by another quantity kind
+      ?item wdt:P31 wd:Q6534245 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1684 ?stmt .
+      ?stmt ps:P1684 ?relatedValue .
       ?relatedValue wdt:P31 wd:Q6534245 .
+      BIND("specializedBy-quantityKindByQuantityKind" AS ?violationType)
+      BIND("specialized-by value is itself an instance of quantity kind -- a quantity kind cannot be specialized by another quantity kind" AS ?detail)
     }
-    BIND("similarTo-wrongType" AS ?violationType)
-    BIND("similar to value is not an instance of Quantity Kind" AS ?detail)
-  }
-  UNION
-  {
-    # `named by` (P1739) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q6534245 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1739 ?stmt .
-    ?stmt ps:P1739 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q57162 .
-    }
-    BIND("namedBy-wrongType" AS ?violationType)
-    BIND("named by value is not an instance of human" AS ?detail)
-  }
-  UNION
-  {
-    # `named after` (P558) value is not an instance of an allowed class (mined)
-    ?item wdt:P31 wd:Q6534245 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P558 ?stmt .
-    ?stmt ps:P558 ?relatedValue .
-    FILTER NOT EXISTS {
-      ?relatedValue wdt:P31 wd:Q57162 .
-    }
-    BIND("namedAfter-wrongType" AS ?violationType)
-    BIND("named after value is not an instance of human" AS ?detail)
-  }
-  UNION
-  {
-    # at most one `Wikidata QID` (P12) statement per item (mined)
-    ?item wdt:P31 wd:Q6534245 .
-    ?item wdt:P1495 wd:Q6534265 .
+    UNION
     {
-      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
-        ?item wdt:P31 wd:Q6534245 .
-        ?item p:P12 ?cntStmt .
-      } GROUP BY ?item
+      # at most one `ISQ dimension` (P1212) statement per item (mined)
+      ?item wdt:P31 wd:Q6534245 .
+      ?item wdt:P1495 wd:Q6534265 .
+      {
+        SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+          ?item wdt:P31 wd:Q6534245 .
+          ?item p:P1212 ?cntStmt .
+        } GROUP BY ?item
+      }
+      FILTER (?count > 1)
+      BIND("isqDimension-tooMany" AS ?violationType)
+      BIND(CONCAT("more ISQ dimension statements than allowed; found: ", STR(?count)) AS ?detail)
     }
-    FILTER (?count > 1)
-    BIND("wikidataQID-tooMany" AS ?violationType)
-    BIND(CONCAT("more Wikidata QID statements than allowed; found: ", STR(?count)) AS ?detail)
-  }
-  UNION
-  {
-    # at most one `MaRDI profile type` (P1460) statement per item (mined)
-    ?item wdt:P31 wd:Q6534245 .
-    ?item wdt:P1495 wd:Q6534265 .
+    UNION
     {
-      SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
-        ?item wdt:P31 wd:Q6534245 .
-        ?item p:P1460 ?cntStmt .
-      } GROUP BY ?item
+      # every item must have `MaRDI profile type` (P1460) with value MaRDI quantity profile (Q6534271) (mined)
+      ?item wdt:P31 wd:Q6534245 .
+      ?item wdt:P1495 wd:Q6534265 .
+      FILTER NOT EXISTS {
+        ?item p:P1460 ?reqStmt .
+        ?reqStmt ps:P1460 ?reqValue .
+        VALUES ?reqValue { wd:Q6534271 }
+      }
+      BIND("mardiProfileType-missing" AS ?violationType)
+      BIND("item has no MaRDI profile type statement with value MaRDI quantity profile" AS ?detail)
     }
-    FILTER (?count > 1)
-    BIND("mardiProfileType-tooMany" AS ?violationType)
-    BIND(CONCAT("more MaRDI profile type statements than allowed; found: ", STR(?count)) AS ?detail)
+    UNION
+    {
+      # at most one `QUDT quantity kind ID` (P1654) statement per item (mined)
+      ?item wdt:P31 wd:Q6534245 .
+      ?item wdt:P1495 wd:Q6534265 .
+      {
+        SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+          ?item wdt:P31 wd:Q6534245 .
+          ?item p:P1654 ?cntStmt .
+        } GROUP BY ?item
+      }
+      FILTER (?count > 1)
+      BIND("qudtQuantityKindID-tooMany" AS ?violationType)
+      BIND(CONCAT("more QUDT quantity kind ID statements than allowed; found: ", STR(?count)) AS ?detail)
+    }
+    UNION
+    {
+      # `similar to` (P1691) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q6534245 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1691 ?stmt .
+      ?stmt ps:P1691 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q6534245 .
+      }
+      BIND("similarTo-wrongType" AS ?violationType)
+      BIND("similar to value is not an instance of Quantity Kind" AS ?detail)
+    }
+    UNION
+    {
+      # `named by` (P1739) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q6534245 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1739 ?stmt .
+      ?stmt ps:P1739 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q57162 .
+      }
+      BIND("namedBy-wrongType" AS ?violationType)
+      BIND("named by value is not an instance of human" AS ?detail)
+    }
+    UNION
+    {
+      # `named after` (P558) value is not an instance of an allowed class (mined)
+      ?item wdt:P31 wd:Q6534245 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P558 ?stmt .
+      ?stmt ps:P558 ?relatedValue .
+      FILTER NOT EXISTS {
+        ?relatedValue wdt:P31 wd:Q57162 .
+      }
+      BIND("namedAfter-wrongType" AS ?violationType)
+      BIND("named after value is not an instance of human" AS ?detail)
+    }
+    UNION
+    {
+      # at most one `Wikidata QID` (P12) statement per item (mined)
+      ?item wdt:P31 wd:Q6534245 .
+      ?item wdt:P1495 wd:Q6534265 .
+      {
+        SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+          ?item wdt:P31 wd:Q6534245 .
+          ?item p:P12 ?cntStmt .
+        } GROUP BY ?item
+      }
+      FILTER (?count > 1)
+      BIND("wikidataQID-tooMany" AS ?violationType)
+      BIND(CONCAT("more Wikidata QID statements than allowed; found: ", STR(?count)) AS ?detail)
+    }
+    UNION
+    {
+      # at most one `MaRDI profile type` (P1460) statement per item (mined)
+      ?item wdt:P31 wd:Q6534245 .
+      ?item wdt:P1495 wd:Q6534265 .
+      {
+        SELECT ?item (COUNT(DISTINCT ?cntStmt) AS ?count) WHERE {
+          ?item wdt:P31 wd:Q6534245 .
+          ?item p:P1460 ?cntStmt .
+        } GROUP BY ?item
+      }
+      FILTER (?count > 1)
+      BIND("mardiProfileType-tooMany" AS ?violationType)
+      BIND(CONCAT("more MaRDI profile type statements than allowed; found: ", STR(?count)) AS ?detail)
+    }
+    UNION
+    {
+      # every `approximated by` (P1655) statement must have the qualifier `assumes` (P1674)
+      ?item wdt:P31 wd:Q6534245 .
+      ?item wdt:P1495 wd:Q6534265 .
+      ?item p:P1655 ?stmt .
+      ?stmt ps:P1655 ?relatedValue .
+      FILTER NOT EXISTS { ?stmt pq:P1674 ?reqQualifier . }
+      BIND("approximatedBy-without-assumes" AS ?violationType)
+      BIND("approximated by statement has no assumes qualifier" AS ?detail)
+    }
   }
-  UNION
-  {
-    # every `approximated by` (P1655) statement must have the qualifier `assumes` (P1674)
-    ?item wdt:P31 wd:Q6534245 .
-    ?item wdt:P1495 wd:Q6534265 .
-    ?item p:P1655 ?stmt .
-    ?stmt ps:P1655 ?relatedValue .
-    FILTER NOT EXISTS { ?stmt pq:P1674 ?reqQualifier . }
-    BIND("approximatedBy-without-assumes" AS ?violationType)
-    BIND("approximated by statement has no assumes qualifier" AS ?detail)
-  }
+  OPTIONAL { ?item rdfs:label ?itemLabel . FILTER(LANG(?itemLabel) = "en") }
+  OPTIONAL { ?relatedValue rdfs:label ?relatedValueLabel . FILTER(LANG(?relatedValueLabel) = "en") }
 }
 ORDER BY ?violationType ?item
 """,
@@ -1591,7 +1626,7 @@ def extract_rows(result_json):
     rows = []
     for b in bindings:
         row = {}
-        for var in ("violationType", "item", "relatedValue", "detail"):
+        for var in ("violationType", "itemLabel", "item", "relatedValueLabel", "relatedValue", "detail"):
             val = b.get(var)
             row[var] = val.get("value", "") if val else ""
         rows.append(row)
@@ -1737,9 +1772,11 @@ def run_validation(queries, endpoint, timeout, csv_path=None, runner=None):
         print(f"  {len(rows)} violation(s):")
         for row in rows:
             all_rows.append({"query": name, **row})
-            print(f"    [{row['violationType']}] {row['item']}")
+            label = f"  ({row['itemLabel']})" if row.get("itemLabel") else ""
+            print(f"    [{row['violationType']}] {row['item']}{label}")
             if row["relatedValue"]:
-                print(f"        relatedValue: {row['relatedValue']}")
+                vlabel = f"  ({row['relatedValueLabel']})" if row.get("relatedValueLabel") else ""
+                print(f"        relatedValue: {row['relatedValue']}{vlabel}")
             print(f"        detail: {row['detail']}")
     print()
     print("=" * 70)
@@ -1750,10 +1787,11 @@ def run_validation(queries, endpoint, timeout, csv_path=None, runner=None):
     else:
         print(f"Total violations: {len(all_rows)}")
     if csv_path:
-        fields = ["query", "violationType", "item", "relatedValue", "detail"]
+        fields = ["query", "violationType", "itemLabel", "item", "relatedValueLabel", "relatedValue", "detail"]
         if csv_path.lower().endswith(".xlsx"):
             write_xlsx(csv_path, fields, all_rows,
-                       {"query": 20, "violationType": 30, "item": 45, "relatedValue": 45, "detail": 70})
+                       {"query": 20, "violationType": 30, "itemLabel": 35, "item": 45, "relatedValueLabel": 35, "relatedValue": 45,
+                        "detail": 70})
         else:
             # utf-8-sig: the BOM makes Excel read special characters correctly
             with open(csv_path, "w", newline="", encoding="utf-8-sig") as f:
