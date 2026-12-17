@@ -92,7 +92,7 @@ One curator is enough. A second person is only needed if you want to check how c
 | **Regularly**, e.g. once a month | full cycle (section 4) |
 | **After a bulk import or larger editing session** | full cycle for the affected classes |
 | **Quick health check**, any time | step A only (validation) |
-| **A known modelling decision** (e.g. "every formula needs a source") | `add-rule`, then `apply` (section 6) |
+| **A known modelling decision** (e.g. "every formula needs a defining formula") | `add-rule`, then `apply` (section 6) |
 
 ## 4. The cycle
 
@@ -222,7 +222,6 @@ For requirements you already know (a modelling decision), no mining is needed: a
 More examples:
 
 ```powershell
-py mmdb_rules.py add-rule required  --class formula --property P286                      # every formula needs a source
 py mmdb_rules.py add-rule required  --class quantity --property P1460 --value Q6534271    # profile type with this value
 py mmdb_rules.py add-rule max       --class formula --property P989 --max 1               # at most one defining formula
 py mmdb_rules.py add-rule requires  --class quantity --property P989 --then P983          # defining formula -> in defining formula
