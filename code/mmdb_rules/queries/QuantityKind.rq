@@ -188,5 +188,16 @@ WHERE {
     BIND("mardiProfileType-tooMany" AS ?violationType)
     BIND(CONCAT("more MaRDI profile type statements than allowed; found: ", STR(?count)) AS ?detail)
   }
+  UNION
+  {
+    # every `approximated by` (P1655) statement must have the qualifier `assumes` (P1674)
+    ?item wdt:P31 wd:Q6534245 .
+    ?item wdt:P1495 wd:Q6534265 .
+    ?item p:P1655 ?stmt .
+    ?stmt ps:P1655 ?relatedValue .
+    FILTER NOT EXISTS { ?stmt pq:P1674 ?reqQualifier . }
+    BIND("approximatedBy-without-assumes" AS ?violationType)
+    BIND("approximated by statement has no assumes qualifier" AS ?detail)
+  }
 }
 ORDER BY ?violationType ?item

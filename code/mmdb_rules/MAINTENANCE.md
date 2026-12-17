@@ -44,7 +44,7 @@ py -X utf8 -u mmdb_rules.py apply --reviewer "<your name>" 2>&1 | Tee-Object -Fi
 
 **3. Check the data with the new rules**
 
-`apply` writes the violations under the new rules to `<class>\after.xlsx`. Fix them on the portal, then run `validate` from step 1 once more.
+`apply` writes the violations under the new rules to `<class>\after.xlsx`, and all of them together to `violations\violations_<date>_<time>.csv` (the record of this check, committed like the other violation files). Fix them on the portal, then run `validate` from step 1 once more.
 
 **4. Save**
 
@@ -92,7 +92,7 @@ One curator is enough. A second person is only needed if you want to check how c
 | **Regularly**, e.g. once a month | full cycle (section 4) |
 | **After a bulk import or larger editing session** | full cycle for the affected classes |
 | **Quick health check**, any time | step A only (validation) |
-| **A known modelling decision** (e.g. "every formula needs a source") | `add-rule` (section 6), then step A |
+| **A known modelling decision** (e.g. "every formula needs a source") | `add-rule`, then `apply` (section 6) |
 
 ## 4. The cycle
 
@@ -147,7 +147,7 @@ Each `<class>\review.xlsx` lists the new proposals first, then all earlier decis
 py -X utf8 -u mmdb_rules.py apply --reviewer "<your name>" 2>&1 | Tee-Object -FilePath "apply_$(Get-Date -Format yyyy-MM-dd_HHmm).log"
 ```
 
-`apply` creates, extends or switches off rules, regenerates the queries and `MathModDB_validate_generated.py`, and writes `after.xlsx` and `report.xlsx`. Rejecting a proposal never hides wrong data: if a rejected pattern stems from wrong statements, they stay violations of the existing rules and show up in the next validation (step A).
+`apply` creates, extends or switches off rules, regenerates the queries and `MathModDB_validate_generated.py`, and writes `after.xlsx`, a violation file `violations\violations_<date>_<time>.csv` and `report.xlsx`. Rejecting a proposal never hides wrong data: if a rejected pattern stems from wrong statements, they stay violations of the existing rules and show up in the next validation (step A).
 
 ### F. Archive
 
@@ -163,7 +163,16 @@ py mmdb_rules.py archive "cycle-$(Get-Date -Format yyyy-MM)" --note "what was fi
 | reject | the pattern should not be enforced: not worth a rule, or it only exists because data is wrong (fix the data) |
 | defer | can't decide yet: resolve in the next cycle |
 
-Leave the `reason` column empty; only the decision is used.
+The `reason` column is optional: only the decision changes the rules. A reason is only counted in `report` and `agreement`. If you fill it in, use the reason that fits the decision:
+
+| decision | reason | meaning |
+|---|---|---|
+| approve | `INTENDED` | the pattern is how MathModDB is meant to be modelled |
+| reject | `DATA-ERROR` | the pattern only exists because some items are wrong: fix them on the portal |
+| reject | `IRRELEVANT` | the pattern is real, but not worth a rule |
+| defer | `UNSURE` | can't judge it yet |
+
+The script does not check that decision and reason fit together. It accepts the beginning of a reason (`int`, `data`, `irr`, `uns`) and ignores a reason it doesn't recognise, with a warning.
 
 - Write a short **note** for anything that isn't obvious.
 - Edit **values** only to approve a rule with fewer or different values than proposed.
@@ -173,18 +182,55 @@ Leave the `reason` column empty; only the decision is used.
 
 ## 6. Adding and changing rules directly
 
-For requirements you already know, no mining is needed:
+For requirements you already know (a modelling decision), no mining is needed: add the rule with `add-rule`. Rules added this way are marked `manual` and record who added them and when. They never appear in `review.xlsx`.
+
+**Kinds of rules**
+
+| kind | the rule says | options |
+|---|---|---|
+| `required` | every item of the class has the property | `--value` (repeatable): only these values count |
+| `max` | at most `--max` statements of the property per item | `--max` |
+| `requires` | an item with the property also has the `--then` property | `--then` |
+| `qualifier` | every statement of the property has the `--qualifier` | `--value-class` (repeatable): only check statements whose value is of these classes |
+
+`--class` takes a class (QID, name or folder name, e.g. `formula`) or `all` for every class.
+
+**Step by step**
+
+1. Add the rule. Run each `add-rule` command **once**: running it again adds a duplicate rule (`….2`).
+
+   ```powershell
+   py -X utf8 -u mmdb_rules.py add-rule qualifier --class all --property P1655 --qualifier P1674 --reviewer "<your name>"
+   ```
+
+   The command prints one line per rule it added, e.g. `Added rule Formula.approximatedBy-without-assumes: …`.
+
+2. Rebuild the queries and check the data with the new rule:
+
+   ```powershell
+   py -X utf8 -u mmdb_rules.py apply --reviewer "<your name>" 2>&1 | Tee-Object -FilePath "apply_$(Get-Date -Format yyyy-MM-dd_HHmm).log"
+   ```
+
+   `apply` writes the violations to `<class>\after.xlsx` and all of them together to `violations\violations_<date>_<time>.csv`, the record of this check. `apply` needs the `review.xlsx` files of this round (from `prepare`) and only checks those classes. Without them, run `py mmdb_rules.py build` and then `validate` (step A) instead.
+
+3. Go through the violations as in steps B and C: fix wrong items on the portal. If the rule turns out too strict, switch it off (below).
+
+4. After a few minutes, run `validate` (step A). Fixed rows disappear; the target is `Total violations: 0`.
+
+5. Archive and commit as at the end of every cycle (Quick start, step 4).
+
+More examples:
 
 ```powershell
-py mmdb_rules.py add-rule required --class formula --property P286                      # every formula needs a source
-py mmdb_rules.py add-rule required --class quantity --property P1460 --value Q6534271    # profile type with this value
-py mmdb_rules.py add-rule max      --class formula --property P989 --max 1               # at most one defining formula
-py mmdb_rules.py add-rule requires --class quantity --property P989 --then P983          # defining formula -> in defining formula
+py mmdb_rules.py add-rule required  --class formula --property P286                      # every formula needs a source
+py mmdb_rules.py add-rule required  --class quantity --property P1460 --value Q6534271    # profile type with this value
+py mmdb_rules.py add-rule max       --class formula --property P989 --max 1               # at most one defining formula
+py mmdb_rules.py add-rule requires  --class quantity --property P989 --then P983          # defining formula -> in defining formula
+py mmdb_rules.py add-rule qualifier --class all --property P1655 --qualifier P1674        # every approximated by needs an assumes qualifier, in every class
+py mmdb_rules.py add-rule qualifier --class mathematical_model --property P1655 --qualifier P1674 --value-class Q68663   # only where the value is a model
 ```
 
-Then run `apply` (or `build` and `validate`). Rules added this way are marked `manual`.
-
-To switch a rule off without deleting it, set `"enabled": false` for it in `rules.json` and run `build`. Make such edits in a text editor, one at a time, and archive afterwards.
+**Switching a rule off.** Manual rules are not in `review.xlsx`, so they are switched off in `rules.json`: set `"enabled": false` for the rule (find it by its `id`, e.g. `ComputationalTask.approximatedBy-without-assumes`) and run `py mmdb_rules.py build`. Make such edits in a text editor, one at a time, and archive afterwards. Don't delete rules: a switched-off rule keeps the history.
 
 **Settings.** The mining thresholds are in `rules.json` → `settings.mining`. Raise `structure_min_items` or `structure_min_share` if a class produces too many structural proposals, and lower them if you miss patterns. Properties that should never be proposed go into `exclude_properties`.
 
@@ -205,7 +251,7 @@ To switch a rule off without deleting it, set `"enabled": false` for it in `rule
 |---|---|
 | find errors | `validate --xlsx violations\violations_<date>_<time>.csv` |
 | look for new rules | `prepare`, decide in `review.xlsx`, `apply` |
-| add a known rule | `add-rule required/max/requires …`, then `apply` |
+| add a known rule | `add-rule required/max/requires/qualifier …`, then `apply` |
 | change a decision | edit `review.xlsx`, `apply` |
 | freeze the state | `archive <label>` |
 

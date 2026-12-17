@@ -83,7 +83,7 @@ The log files are the complete console output, useful for checking mining times 
 
 `prepare` does not overwrite a `review.xlsx` that contains decisions you have not applied yet. It tells you to run `apply` first.
 
-**`apply`** imports `review.xlsx`, rebuilds `queries/` and `MathModDB_validate_generated.py`, writes `<class>/after.xlsx`, and updates `report.xlsx`.
+**`apply`** imports `review.xlsx`, rebuilds `queries/` and `MathModDB_validate_generated.py`, writes `<class>/after.xlsx` and `violations/violations_<date>_<time>.csv` (all violations under the new rules), and updates `report.xlsx`.
 
 **Changing your mind** is done in the same file. Change a decision in `review.xlsx` and run `apply` again:
 - reject → approve: the rule is created or extended.
@@ -95,7 +95,7 @@ Rows you leave unchanged are skipped ("unchanged").
 **`review.xlsx` columns to fill in:**
 - `decision`: approve / reject / defer;
 - optionally `note` and `values`;
-- leave `reason` empty: only the decision is used.
+- optionally `reason`: `INTENDED` with approve, `DATA-ERROR` or `IRRELEVANT` with reject, `UNSURE` with defer. Only the decision changes the rules; reasons are only counted in `report` and `agreement` (see MAINTENANCE.md, section 5).
 
 **`report`** (also run by `apply`) writes `report.xlsx` with four sheets:
 - *classes*: size, proposals, approval rate, rules, coverage (initial vs. now), violations (initial rules / before / after), precision;
@@ -140,17 +140,19 @@ py mmdb_rules.py status
 | `required_property` | every item must have the property, optionally with one of `required_values` | every formula has *MaRDI profile type* = *MaRDI formula profile* |
 | `max_count` | at most `max` statements of the property per item | at most one *defining formula* |
 | `requires` | an item with `property` must also have `then_property` | *defining formula* → *in defining formula* |
+| `qualifier_required` | every `property` statement must have the `qualifier`, optionally only when the value is of `value_classes` | every `approximated by` needs an `assumes` qualifier |
 | `custom` | raw SPARQL block, kept verbatim | for checks the other kinds can't express |
 
-Rules you know you want can be added directly, without mining:
+Rules you know you want can be added directly, without mining. `--class all` adds the rule to every class:
 
 ```powershell
 py mmdb_rules.py add-rule required --class formula --property P1460 --value Q...   # profile type with that value
 py mmdb_rules.py add-rule requires --class formula --property P989 --then P983    # defining formula -> in defining formula
 py mmdb_rules.py add-rule max      --class formula --property P989 --max 1        # at most one defining formula
+py mmdb_rules.py add-rule qualifier --class all --property P1655 --qualifier P1674   # every approximated by needs an assumes qualifier, in every class
 ```
 
-They are marked `"origin": "manual"`. Run `apply` (or `build`) afterwards. You can also edit `rules.json` by hand, for example to set `"enabled": false` or fix a detail text.
+Run each command once (a second run adds a duplicate rule). `--value-class` restricts a `qualifier` rule to statements whose value is of the given classes. Manual rules are marked `"origin": "manual"` and never appear in `review.xlsx`. Run `apply` afterwards: it rebuilds the queries and writes the violations to `<class>/after.xlsx` and `violations/`. To switch a manual rule off, set `"enabled": false` in `rules.json` and run `build`. The step-by-step procedure is in MAINTENANCE.md, section 6.
 
 ## What `mine` proposes
 

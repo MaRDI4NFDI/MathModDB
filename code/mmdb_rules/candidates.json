@@ -15490,6 +15490,1080 @@
       "decided_on": "2026-11-23",
       "note": "",
       "reason": "IRRELEVANT"
+    },
+    {
+      "id": "6f435518",
+      "key": "[\"new_qualifier_values\", \"Q68663\", \"P1560\", \"P146\", [\"Q96183\"]]",
+      "kind": "new_rule",
+      "status": "approved",
+      "class": "Q68663",
+      "property": "P1560",
+      "qualifier": "P146",
+      "summary": "NEW RULE for Mathematical Model: qualifier series ordinal (P146) on contains (P1560) (when the value is a Formula (Q96183)) must be one of: '4', '1', '3', '2', '5', '6', '7', '8', '11', '9', '10', '12', '13'. Seen 64 times on 8 items.",
+      "evidence": {
+        "statements": 64,
+        "items": 8,
+        "values": [
+          {
+            "value": "4",
+            "count": 8
+          },
+          {
+            "value": "1",
+            "count": 8
+          },
+          {
+            "value": "3",
+            "count": 8
+          },
+          {
+            "value": "2",
+            "count": 8
+          },
+          {
+            "value": "5",
+            "count": 7
+          },
+          {
+            "value": "6",
+            "count": 5
+          },
+          {
+            "value": "7",
+            "count": 4
+          },
+          {
+            "value": "8",
+            "count": 3
+          },
+          {
+            "value": "11",
+            "count": 3
+          },
+          {
+            "value": "9",
+            "count": 3
+          },
+          {
+            "value": "10",
+            "count": 3
+          },
+          {
+            "value": "12",
+            "count": 2
+          },
+          {
+            "value": "13",
+            "count": 2
+          }
+        ],
+        "outliers": [],
+        "examples": [
+          {
+            "item": "Q6534342",
+            "value": "Q6534317",
+            "qualifier_value": "4"
+          },
+          {
+            "item": "Q6534342",
+            "value": "Q6534320",
+            "qualifier_value": "1"
+          },
+          {
+            "item": "Q6534342",
+            "value": "Q6534305",
+            "qualifier_value": "3"
+          },
+          {
+            "item": "Q6534342",
+            "value": "Q6534310",
+            "qualifier_value": "2"
+          },
+          {
+            "item": "Q6675169",
+            "value": "Q7395012",
+            "qualifier_value": "4"
+          }
+        ]
+      },
+      "proposed_rule": {
+        "id": null,
+        "class": "Q68663",
+        "kind": "qualifier_values",
+        "property": "P1560",
+        "qualifier": "P146",
+        "value_classes": [
+          "Q96183"
+        ],
+        "allowed_values": [
+          "4",
+          "1",
+          "3",
+          "2",
+          "5",
+          "6",
+          "7",
+          "8",
+          "11",
+          "9",
+          "10",
+          "12",
+          "13"
+        ],
+        "literal_values": true,
+        "violation_type": "contains-invalidSeriesOrdinal",
+        "detail": "contains series ordinal qualifier is not an allowed value: ",
+        "description": "`contains` (P1560) qualifier `series ordinal` (P146) not in the allowed set (mined)"
+      },
+      "values_field": "allowed_values",
+      "proposed_values": [
+        "4",
+        "1",
+        "3",
+        "2",
+        "5",
+        "6",
+        "7",
+        "8",
+        "11",
+        "9",
+        "10",
+        "12",
+        "13"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "still_observed": true,
+      "reviewer": "Aurela",
+      "decided_on": "2026-12-17",
+      "note": "",
+      "applied_to_rule": "MathematicalModel.contains-invalidSeriesOrdinal",
+      "approved_values": [
+        "4",
+        "1",
+        "3",
+        "2",
+        "5",
+        "6",
+        "7",
+        "8",
+        "11",
+        "9",
+        "10",
+        "12",
+        "13"
+      ],
+      "reason": "INTENDED"
+    },
+    {
+      "id": "5c403ddf",
+      "key": "[\"new_qualifier_values\", \"Q68663\", \"P1560\", \"P557\", [\"Q96183\"]]",
+      "kind": "new_rule",
+      "status": "rejected",
+      "class": "Q68663",
+      "property": "P1560",
+      "qualifier": "P557",
+      "summary": "NEW RULE for Mathematical Model: qualifier uses (P557) on contains (P1560) (when the value is a Formula (Q96183)) must be one of: quantum Hamiltonian (electric charge) (Q6534324). Seen 3 times on 1 items.",
+      "evidence": {
+        "statements": 3,
+        "items": 1,
+        "values": [
+          {
+            "value": "Q6534324",
+            "count": 3
+          }
+        ],
+        "outliers": [],
+        "examples": [
+          {
+            "item": "Q6534342",
+            "value": "Q6534317",
+            "qualifier_value": "Q6534324"
+          },
+          {
+            "item": "Q6534342",
+            "value": "Q6534305",
+            "qualifier_value": "Q6534324"
+          },
+          {
+            "item": "Q6534342",
+            "value": "Q6534310",
+            "qualifier_value": "Q6534324"
+          }
+        ]
+      },
+      "proposed_rule": {
+        "id": null,
+        "class": "Q68663",
+        "kind": "qualifier_values",
+        "property": "P1560",
+        "qualifier": "P557",
+        "value_classes": [
+          "Q96183"
+        ],
+        "allowed_values": [
+          "Q6534324"
+        ],
+        "literal_values": false,
+        "violation_type": "contains-invalidUses",
+        "detail": "contains uses qualifier is not an allowed value: ",
+        "description": "`contains` (P1560) qualifier `uses` (P557) not in the allowed set (mined)"
+      },
+      "values_field": "allowed_values",
+      "proposed_values": [
+        "Q6534324"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "still_observed": true,
+      "reviewer": "Aurela",
+      "decided_on": "2026-12-17",
+      "note": "",
+      "reason": "IRRELEVANT"
+    },
+    {
+      "id": "34ef6743",
+      "key": "[\"new_qualifier_values\", \"Q68663\", \"P1655\", \"P1674\", [\"Q68663\"]]",
+      "kind": "new_rule",
+      "status": "rejected",
+      "class": "Q68663",
+      "property": "P1655",
+      "qualifier": "P1674",
+      "summary": "NEW RULE for Mathematical Model: qualifier assumes (P1674) on approximated by (P1655) (when the value is a Mathematical Model (Q68663)) must be one of: steady state assumption (Q6674154), low solute concentration in equilibrium assumption (Q6821057), high solute concentration in equilibrium assumption (Q6821122), rapid equilibrium assumption (Q6674553), irreversible substrate binding assumption (Q6674436). Seen 55 times on 22 items; 13 rarer value(s) would become violations.",
+      "evidence": {
+        "statements": 55,
+        "items": 22,
+        "values": [
+          {
+            "value": "Q6674154",
+            "count": 25
+          },
+          {
+            "value": "Q6821057",
+            "count": 5
+          },
+          {
+            "value": "Q6821122",
+            "count": 4
+          },
+          {
+            "value": "Q6674553",
+            "count": 4
+          },
+          {
+            "value": "Q6674436",
+            "count": 4
+          }
+        ],
+        "outliers": [
+          {
+            "value": "Q6674256",
+            "count": 2
+          },
+          {
+            "value": "Q6674366",
+            "count": 2
+          },
+          {
+            "value": "Q6674367",
+            "count": 2
+          },
+          {
+            "value": "Q6821208",
+            "count": 2
+          },
+          {
+            "value": "Q6821219",
+            "count": 1
+          },
+          {
+            "value": "Q6674362",
+            "count": 1
+          },
+          {
+            "value": "Q7470752",
+            "count": 1
+          },
+          {
+            "value": "Q6674480",
+            "count": 1
+          },
+          {
+            "value": "Q6821155",
+            "count": 1
+          }
+        ],
+        "examples": [
+          {
+            "item": "Q6821223",
+            "value": "Q6775721",
+            "qualifier_value": "Q6821057"
+          },
+          {
+            "item": "Q6821223",
+            "value": "Q6775721",
+            "qualifier_value": "Q6821219"
+          },
+          {
+            "item": "Q6821173",
+            "value": "Q6775721",
+            "qualifier_value": "Q6821057"
+          },
+          {
+            "item": "Q6675335",
+            "value": "Q6675334",
+            "qualifier_value": "Q6674154"
+          },
+          {
+            "item": "Q6675335",
+            "value": "Q6675338",
+            "qualifier_value": "Q6674154"
+          }
+        ]
+      },
+      "proposed_rule": {
+        "id": null,
+        "class": "Q68663",
+        "kind": "qualifier_values",
+        "property": "P1655",
+        "qualifier": "P1674",
+        "value_classes": [
+          "Q68663"
+        ],
+        "allowed_values": [
+          "Q6674154",
+          "Q6821057",
+          "Q6821122",
+          "Q6674553",
+          "Q6674436"
+        ],
+        "literal_values": false,
+        "violation_type": "approximatedBy-invalidAssumes",
+        "detail": "approximated by assumes qualifier is not an allowed value: ",
+        "description": "`approximated by` (P1655) qualifier `assumes` (P1674) not in the allowed set (mined)"
+      },
+      "values_field": "allowed_values",
+      "proposed_values": [
+        "Q6674154",
+        "Q6821057",
+        "Q6821122",
+        "Q6674553",
+        "Q6674436"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "still_observed": true,
+      "reviewer": "Aurela",
+      "decided_on": "2026-12-17",
+      "note": "",
+      "reason": "IRRELEVANT"
+    },
+    {
+      "id": "b811cb27",
+      "key": "[\"new_requires\", \"Q68663\", \"P1655\", \"P147\"]",
+      "kind": "new_rule",
+      "status": "rejected",
+      "class": "Q68663",
+      "property": "P1655",
+      "qualifier": null,
+      "summary": "NEW RULE for Mathematical Model: items with approximated by (P1655) must also have used by (P147). 23 of 25 items with approximated by have it; 2 item(s) would become violations.",
+      "evidence": {
+        "text": "23 of 25 items with P1655 also have P147",
+        "statements": 23,
+        "items": 25,
+        "examples": [
+          {
+            "item": "Q6675335",
+            "value": ""
+          },
+          {
+            "item": "Q6675337",
+            "value": ""
+          },
+          {
+            "item": "Q6675346",
+            "value": ""
+          },
+          {
+            "item": "Q6675351",
+            "value": ""
+          },
+          {
+            "item": "Q6675383",
+            "value": ""
+          }
+        ],
+        "uncovered_examples": [
+          {
+            "item": "Q6675407",
+            "value": "(no P147)"
+          },
+          {
+            "item": "Q6675429",
+            "value": "(no P147)"
+          }
+        ]
+      },
+      "proposed_rule": {
+        "id": null,
+        "class": "Q68663",
+        "kind": "requires",
+        "property": "P1655",
+        "then_property": "P147",
+        "violation_type": "approximatedBy-without-usedBy",
+        "detail": "item has approximated by but no used by",
+        "description": "items with `approximated by` (P1655) must also have `used by` (P147) (mined)"
+      },
+      "values_field": "then_property",
+      "proposed_values": [
+        "P147"
+      ],
+      "values_literal": true,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "still_observed": true,
+      "reviewer": "Aurela",
+      "decided_on": "2026-12-17",
+      "note": "",
+      "reason": "IRRELEVANT"
+    },
+    {
+      "id": "70d954b2",
+      "key": "[\"new_qualifier_values\", \"Q96183\", \"P1655\", \"P1674\", [\"Q96183\"]]",
+      "kind": "new_rule",
+      "status": "rejected",
+      "class": "Q96183",
+      "property": "P1655",
+      "qualifier": "P1674",
+      "summary": "NEW RULE for Formula: qualifier assumes (P1674) on approximated by (P1655) (when the value is a Formula (Q96183)) must be one of: classical approximation (Q6674256), low solute concentration in equilibrium assumption (Q6821057), high solute concentration in equilibrium assumption (Q6821122). Seen 28 times on 19 items; 12 rarer value(s) would become violations.",
+      "evidence": {
+        "statements": 28,
+        "items": 19,
+        "values": [
+          {
+            "value": "Q6674256",
+            "count": 7
+          },
+          {
+            "value": "Q6821057",
+            "count": 5
+          },
+          {
+            "value": "Q6821122",
+            "count": 4
+          }
+        ],
+        "outliers": [
+          {
+            "value": "Q6821208",
+            "count": 2
+          },
+          {
+            "value": "Q6534354",
+            "count": 1
+          },
+          {
+            "value": "Q6534352",
+            "count": 1
+          },
+          {
+            "value": "Q7470753",
+            "count": 1
+          },
+          {
+            "value": "Q6674439",
+            "count": 1
+          },
+          {
+            "value": "Q6674480",
+            "count": 1
+          },
+          {
+            "value": "Q6674303",
+            "count": 1
+          },
+          {
+            "value": "Q6830684",
+            "count": 1
+          },
+          {
+            "value": "Q6821219",
+            "count": 1
+          },
+          {
+            "value": "Q6674366",
+            "count": 1
+          }
+        ],
+        "examples": [
+          {
+            "item": "Q6534349",
+            "value": "Q6534305",
+            "qualifier_value": "Q6534354"
+          },
+          {
+            "item": "Q6534305",
+            "value": "Q6534310",
+            "qualifier_value": "Q6534352"
+          },
+          {
+            "item": "Q6674129",
+            "value": "Q6674128",
+            "qualifier_value": "Q7470753"
+          },
+          {
+            "item": "Q6534305",
+            "value": "Q6674257",
+            "qualifier_value": "Q6674256"
+          },
+          {
+            "item": "Q6534305",
+            "value": "Q6674260",
+            "qualifier_value": "Q6674256"
+          }
+        ]
+      },
+      "proposed_rule": {
+        "id": null,
+        "class": "Q96183",
+        "kind": "qualifier_values",
+        "property": "P1655",
+        "qualifier": "P1674",
+        "value_classes": [
+          "Q96183"
+        ],
+        "allowed_values": [
+          "Q6674256",
+          "Q6821057",
+          "Q6821122"
+        ],
+        "literal_values": false,
+        "violation_type": "approximatedBy-invalidAssumes",
+        "detail": "approximated by assumes qualifier is not an allowed value: ",
+        "description": "`approximated by` (P1655) qualifier `assumes` (P1674) not in the allowed set (mined)"
+      },
+      "values_field": "allowed_values",
+      "proposed_values": [
+        "Q6674256",
+        "Q6821057",
+        "Q6821122"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "still_observed": true,
+      "reviewer": "Aurela",
+      "decided_on": "2026-12-17",
+      "note": "",
+      "reason": "IRRELEVANT"
+    },
+    {
+      "id": "64ccf897",
+      "key": "[\"new_qualifier_values\", \"Q6534247\", \"P1560\", \"P1615\", [\"Q6534237\", \"Q6534245\"]]",
+      "kind": "new_rule",
+      "status": "rejected",
+      "class": "Q6534247",
+      "property": "P1560",
+      "qualifier": "P1615",
+      "summary": "NEW RULE for Computational Task: qualifier maximum value (P1615) on contains (P1560) (when the value is a Quantity (Q6534237) / Quantity Kind (Q6534245)) must be one of: '100', '2', '3.99', '5', '2.5', '0.1', '300', '3', '7', '0.94', '10'. Seen 22 times on 13 items.",
+      "evidence": {
+        "statements": 22,
+        "items": 13,
+        "values": [
+          {
+            "value": "100",
+            "count": 5
+          },
+          {
+            "value": "2",
+            "count": 4
+          },
+          {
+            "value": "3.99",
+            "count": 2
+          },
+          {
+            "value": "5",
+            "count": 2
+          },
+          {
+            "value": "2.5",
+            "count": 2
+          },
+          {
+            "value": "0.1",
+            "count": 2
+          },
+          {
+            "value": "300",
+            "count": 1
+          },
+          {
+            "value": "3",
+            "count": 1
+          },
+          {
+            "value": "7",
+            "count": 1
+          },
+          {
+            "value": "0.94",
+            "count": 1
+          },
+          {
+            "value": "10",
+            "count": 1
+          }
+        ],
+        "outliers": [],
+        "examples": [
+          {
+            "item": "Q7471154",
+            "value": "Q6534304",
+            "qualifier_value": "300"
+          },
+          {
+            "item": "Q6821441",
+            "value": "Q6821159",
+            "qualifier_value": "2"
+          },
+          {
+            "item": "Q6821445",
+            "value": "Q6821159",
+            "qualifier_value": "2"
+          },
+          {
+            "item": "Q6821442",
+            "value": "Q6821440",
+            "qualifier_value": "3"
+          },
+          {
+            "item": "Q6775627",
+            "value": "Q6775608",
+            "qualifier_value": "3.99"
+          }
+        ]
+      },
+      "proposed_rule": {
+        "id": null,
+        "class": "Q6534247",
+        "kind": "qualifier_values",
+        "property": "P1560",
+        "qualifier": "P1615",
+        "value_classes": [
+          "Q6534237",
+          "Q6534245"
+        ],
+        "allowed_values": [
+          "100",
+          "2",
+          "3.99",
+          "5",
+          "2.5",
+          "0.1",
+          "300",
+          "3",
+          "7",
+          "0.94",
+          "10"
+        ],
+        "literal_values": true,
+        "violation_type": "contains-invalidMaximumValue",
+        "detail": "contains maximum value qualifier is not an allowed value: ",
+        "description": "`contains` (P1560) qualifier `maximum value` (P1615) not in the allowed set (mined)"
+      },
+      "values_field": "allowed_values",
+      "proposed_values": [
+        "100",
+        "2",
+        "3.99",
+        "5",
+        "2.5",
+        "0.1",
+        "300",
+        "3",
+        "7",
+        "0.94",
+        "10"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "still_observed": true,
+      "reviewer": "Aurela",
+      "decided_on": "2026-12-17",
+      "note": "",
+      "reason": "IRRELEVANT"
+    },
+    {
+      "id": "b9a62f38",
+      "key": "[\"new_qualifier_values\", \"Q6534247\", \"P1560\", \"P1869\", [\"Q6534237\", \"Q96183\"]]",
+      "kind": "new_rule",
+      "status": "rejected",
+      "class": "Q6534247",
+      "property": "P1560",
+      "qualifier": "P1869",
+      "summary": "NEW RULE for Computational Task: qualifier corresponds to (P1869) on contains (P1560) (when the value is a Quantity (Q6534237) / Formula (Q96183)) must be one of: right-hand-side of an ODE (Q6775744), unknown function (Q6775743), initial value of an ODE (Q6775742). Seen 51 times on 9 items; 6 rarer value(s) would become violations.",
+      "evidence": {
+        "statements": 51,
+        "items": 9,
+        "values": [
+          {
+            "value": "Q6775744",
+            "count": 17
+          },
+          {
+            "value": "Q6775743",
+            "count": 14
+          },
+          {
+            "value": "Q6775742",
+            "count": 14
+          }
+        ],
+        "outliers": [
+          {
+            "value": "Q6775705",
+            "count": 2
+          },
+          {
+            "value": "Q6775731",
+            "count": 1
+          },
+          {
+            "value": "Q6775706",
+            "count": 1
+          },
+          {
+            "value": "Q6775707",
+            "count": 1
+          },
+          {
+            "value": "Q6775730",
+            "count": 1
+          }
+        ],
+        "examples": [
+          {
+            "item": "Q6534340",
+            "value": "Q6534308",
+            "qualifier_value": "Q6775731"
+          },
+          {
+            "item": "Q6534340",
+            "value": "Q6775735",
+            "qualifier_value": "Q6775705"
+          },
+          {
+            "item": "Q6684567",
+            "value": "Q6775789",
+            "qualifier_value": "Q6775743"
+          },
+          {
+            "item": "Q6684568",
+            "value": "Q6775789",
+            "qualifier_value": "Q6775743"
+          },
+          {
+            "item": "Q6684566",
+            "value": "Q6775789",
+            "qualifier_value": "Q6775743"
+          }
+        ]
+      },
+      "proposed_rule": {
+        "id": null,
+        "class": "Q6534247",
+        "kind": "qualifier_values",
+        "property": "P1560",
+        "qualifier": "P1869",
+        "value_classes": [
+          "Q6534237",
+          "Q96183"
+        ],
+        "allowed_values": [
+          "Q6775744",
+          "Q6775743",
+          "Q6775742"
+        ],
+        "literal_values": false,
+        "violation_type": "contains-invalidCorrespondsTo",
+        "detail": "contains corresponds to qualifier is not an allowed value: ",
+        "description": "`contains` (P1560) qualifier `corresponds to` (P1869) not in the allowed set (mined)"
+      },
+      "values_field": "allowed_values",
+      "proposed_values": [
+        "Q6775744",
+        "Q6775743",
+        "Q6775742"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "still_observed": true,
+      "reviewer": "Aurela",
+      "decided_on": "2026-12-17",
+      "note": "",
+      "reason": "IRRELEVANT"
+    },
+    {
+      "id": "a6a8b34f",
+      "key": "[\"new_qualifier_values\", \"Q6534247\", \"P1655\", \"P1674\", [\"Q6534247\"]]",
+      "kind": "new_rule",
+      "status": "rejected",
+      "class": "Q6534247",
+      "property": "P1655",
+      "qualifier": "P1674",
+      "summary": "NEW RULE for Computational Task: qualifier assumes (P1674) on approximated by (P1655) (when the value is a Computational Task (Q6534247)) must be one of: low solute concentration in equilibrium assumption (Q6821057), high solute concentration in equilibrium assumption (Q6821122). Seen 14 times on 10 items; 5 rarer value(s) would become violations.",
+      "evidence": {
+        "statements": 14,
+        "items": 10,
+        "values": [
+          {
+            "value": "Q6821057",
+            "count": 5
+          },
+          {
+            "value": "Q6821122",
+            "count": 4
+          }
+        ],
+        "outliers": [
+          {
+            "value": "Q6821208",
+            "count": 2
+          },
+          {
+            "value": "Q6821219",
+            "count": 1
+          },
+          {
+            "value": "Q6674366",
+            "count": 1
+          },
+          {
+            "value": "Q6674367",
+            "count": 1
+          }
+        ],
+        "examples": [
+          {
+            "item": "Q6821349",
+            "value": "Q6775714",
+            "qualifier_value": "Q6821208"
+          },
+          {
+            "item": "Q6821190",
+            "value": "Q6775714",
+            "qualifier_value": "Q6821122"
+          },
+          {
+            "item": "Q6821250",
+            "value": "Q6775714",
+            "qualifier_value": "Q6821122"
+          },
+          {
+            "item": "Q6821222",
+            "value": "Q6775714",
+            "qualifier_value": "Q6821057"
+          },
+          {
+            "item": "Q6821176",
+            "value": "Q6775714",
+            "qualifier_value": "Q6821122"
+          }
+        ]
+      },
+      "proposed_rule": {
+        "id": null,
+        "class": "Q6534247",
+        "kind": "qualifier_values",
+        "property": "P1655",
+        "qualifier": "P1674",
+        "value_classes": [
+          "Q6534247"
+        ],
+        "allowed_values": [
+          "Q6821057",
+          "Q6821122"
+        ],
+        "literal_values": false,
+        "violation_type": "approximatedBy-invalidAssumes",
+        "detail": "approximated by assumes qualifier is not an allowed value: ",
+        "description": "`approximated by` (P1655) qualifier `assumes` (P1674) not in the allowed set (mined)"
+      },
+      "values_field": "allowed_values",
+      "proposed_values": [
+        "Q6821057",
+        "Q6821122"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "still_observed": true,
+      "reviewer": "Aurela",
+      "decided_on": "2026-12-17",
+      "note": "",
+      "reason": "IRRELEVANT"
+    },
+    {
+      "id": "cf80aab9",
+      "key": "[\"new_qualifier_values\", \"Q6534237\", \"P1655\", \"P1674\", [\"Q6534237\"]]",
+      "kind": "new_rule",
+      "status": "rejected",
+      "class": "Q6534237",
+      "property": "P1655",
+      "qualifier": "P1674",
+      "summary": "NEW RULE for Quantity: qualifier assumes (P1674) on approximated by (P1655) (when the value is a Quantity (Q6534237)) must be one of: classical approximation (Q6674256), closed system approximation (Q6534354). Seen 3 times on 2 items.",
+      "evidence": {
+        "statements": 3,
+        "items": 2,
+        "values": [
+          {
+            "value": "Q6674256",
+            "count": 2
+          },
+          {
+            "value": "Q6534354",
+            "count": 1
+          }
+        ],
+        "outliers": [],
+        "examples": [
+          {
+            "item": "Q6534315",
+            "value": "Q6673866",
+            "qualifier_value": "Q6674256"
+          },
+          {
+            "item": "Q6534301",
+            "value": "Q6673870",
+            "qualifier_value": "Q6674256"
+          },
+          {
+            "item": "Q6534315",
+            "value": "Q6673968",
+            "qualifier_value": "Q6534354"
+          }
+        ]
+      },
+      "proposed_rule": {
+        "id": null,
+        "class": "Q6534237",
+        "kind": "qualifier_values",
+        "property": "P1655",
+        "qualifier": "P1674",
+        "value_classes": [
+          "Q6534237"
+        ],
+        "allowed_values": [
+          "Q6674256",
+          "Q6534354"
+        ],
+        "literal_values": false,
+        "violation_type": "approximatedBy-invalidAssumes",
+        "detail": "approximated by assumes qualifier is not an allowed value: ",
+        "description": "`approximated by` (P1655) qualifier `assumes` (P1674) not in the allowed set (mined)"
+      },
+      "values_field": "allowed_values",
+      "proposed_values": [
+        "Q6674256",
+        "Q6534354"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "still_observed": true,
+      "reviewer": "Aurela",
+      "decided_on": "2026-12-17",
+      "note": "",
+      "reason": "IRRELEVANT"
+    },
+    {
+      "id": "5a6fb52a",
+      "key": "[\"new_max_count\", \"Q6534237\", \"P558\"]",
+      "kind": "new_rule",
+      "status": "rejected",
+      "class": "Q6534237",
+      "property": "P558",
+      "qualifier": null,
+      "summary": "NEW RULE for Quantity: at most one named after (P558) statement per item. 83 of 92 items with it have exactly one; 9 item(s) would become violations.",
+      "evidence": {
+        "text": "statements per item: 1x on 83 items, 2x on 9 items",
+        "statements": 101,
+        "items": 92,
+        "values": [
+          {
+            "value": "1 statement(s)",
+            "count": 83
+          },
+          {
+            "value": "2 statement(s)",
+            "count": 9
+          }
+        ],
+        "examples": [
+          {
+            "item": "Q6534301",
+            "value": ""
+          },
+          {
+            "item": "Q6534302",
+            "value": ""
+          },
+          {
+            "item": "Q6534324",
+            "value": ""
+          },
+          {
+            "item": "Q6673736",
+            "value": ""
+          },
+          {
+            "item": "Q6673780",
+            "value": ""
+          }
+        ],
+        "uncovered_examples": [
+          {
+            "item": "Q6673785",
+            "value": "(several)"
+          },
+          {
+            "item": "Q6673838",
+            "value": "(several)"
+          },
+          {
+            "item": "Q6775777",
+            "value": "(several)"
+          },
+          {
+            "item": "Q6820965",
+            "value": "(several)"
+          },
+          {
+            "item": "Q6820985",
+            "value": "(several)"
+          }
+        ]
+      },
+      "proposed_rule": {
+        "id": null,
+        "class": "Q6534237",
+        "kind": "max_count",
+        "property": "P558",
+        "max": 1,
+        "violation_type": "namedAfter-tooMany",
+        "detail": "more named after statements than allowed; found: ",
+        "description": "at most one `named after` (P558) statement per item (mined)"
+      },
+      "values_field": "max",
+      "proposed_values": [
+        "1"
+      ],
+      "values_literal": true,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "still_observed": true,
+      "reviewer": "Aurela",
+      "decided_on": "2026-12-17",
+      "note": "",
+      "reason": "IRRELEVANT"
     }
   ]
 }

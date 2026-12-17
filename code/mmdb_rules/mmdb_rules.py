@@ -111,6 +111,7 @@ RULE_KINDS = (
     "required_property",     # every item must have the property (optionally with one of required_values)
     "max_count",             # at most `max` statements of the property per item
     "requires",              # an item with `property` must also have `then_property`
+    "qualifier_required",    # every `property` statement must have `qualifier` (optionally only for certain value classes)
     "custom",                # raw SPARQL block, kept verbatim
 )
 
@@ -497,6 +498,11 @@ def rule_block(rule, settings):
     elif k == "requires":
         lines += [f"?item p:{P} ?ifStmt .",
                   f"FILTER NOT EXISTS {{ ?item p:{rule['then_property']} ?thenStmt . }}"]
+    elif k == "qualifier_required":
+        lines += stmt
+        if rule.get("value_classes"):
+            lines += _type_pattern("?relatedValue", rule["value_classes"], "?valueType")
+        lines.append(f"FILTER NOT EXISTS {{ ?stmt pq:{rule['qualifier']} ?reqQualifier . }}")
     else:
         raise ValueError(f"unknown rule kind {k!r} in rule {rule.get('id')}")
     lines += [f"BIND({sparql_str(rule['violation_type'])} AS ?violationType)", detail]
@@ -1869,10 +1875,13 @@ def collect_violations(queries, endpoint, timeout):
 VIOLATION_WIDTHS = {"query": 20, "violationType": 30, "item": 45, "relatedValue": 45, "detail": 70}
 
 
-def snapshot(ws, doc, cls, phase, endpoint, timeout):
-    """Validate one class with the current rules, write <folder>/<phase>.xlsx, log the count."""
+def snapshot(ws, doc, cls, phase, endpoint, timeout, sink=None):
+    """Validate one class with the current rules, write <folder>/<phase>.xlsx, log the count.
+    If `sink` is a list, the violation rows are also appended to it."""
     queries = build_queries(doc, {cls["qid"]})
     rows, errors = collect_violations(queries, endpoint, timeout)
+    if sink is not None:
+        sink.extend(rows)
     folder = ws.class_dir(cls["name"])
     path = os.path.join(folder, f"{phase}.xlsx")
     _write_or_explain(path, lambda: write_xlsx(
@@ -1978,11 +1987,31 @@ def cmd_apply(args, ws):
     write_standalone(standalone, queries, s["endpoint"], doc)
     print(f"Rebuilt queries/ and {standalone}")
     if not args.no_validate:
+        all_rows = []
         for c in classes:
             print(c["name"])
-            snapshot(ws, doc, c, "after", endpoint, args.timeout)
+            snapshot(ws, doc, c, "after", endpoint, args.timeout, sink=all_rows)
+        write_violations_csv(ws, all_rows)
     print()
     write_report(ws, doc, cdoc)
+
+
+def write_violations_csv(ws, rows):
+    """Record the violations of this run as violations/violations_<date>_<time>.csv
+    (same format as 'validate --xlsx violations/....csv')."""
+    folder = os.path.join(ws.dir, "violations")
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, f"violations_{dt.datetime.now():%Y-%m-%d_%H%M}.csv")
+    fields = ["query", "violationType", "item", "relatedValue", "detail"]
+
+    def write():
+        # utf-8-sig: the BOM makes Excel read special characters correctly
+        with open(path, "w", newline="", encoding="utf-8-sig") as f:
+            writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+            writer.writeheader()
+            writer.writerows(rows)
+    _write_or_explain(path, write)
+    print(f"Wrote {len(rows)} violation row(s) to {path}")
 
 
 def rule_properties(rule):
@@ -2264,7 +2293,10 @@ def cmd_add_rule(args, ws):
     """Add a structural rule by hand (no mining needed)."""
     doc = ws.load_rules()
     s = doc["settings"]
-    cls = resolve_classes(s, [args.cls])[0]
+    if args.cls.strip().lower() == "all":
+        classes = list(s["classes"])
+    else:
+        classes = resolve_classes(s, [args.cls])
     labels = ws.load_labels(s)
     P = args.property.upper()
     ids = [P] + [v.upper() for v in (args.value or [])] + ([args.then.upper()] if args.then else [])
@@ -2272,31 +2304,48 @@ def cmd_add_rule(args, ws):
         fetch_labels(ids, labels, s["endpoint"], 30)  # online, only for readable texts
         ws.save_labels(labels)
     pl = labels.get(P, P)
-    if args.kind == "required":
-        vals = [v.upper() for v in (args.value or [])]
-        vtxt = (" with value " + " or ".join(labels.get(v, v) for v in vals)) if vals else ""
-        rule = {"class": cls["qid"], "kind": "required_property", "property": P, "required_values": vals,
-                "violation_type": f"{camel(pl)}-missing", "detail": f"item has no {pl} statement{vtxt}",
-                "description": f"every item must have `{pl}` ({P}){vtxt}"}
-    elif args.kind == "max":
-        if args.max is None:
-            sys.exit("--max is required for a 'max' rule")
-        rule = {"class": cls["qid"], "kind": "max_count", "property": P, "max": args.max,
-                "violation_type": f"{camel(pl)}-tooMany", "detail": f"more {pl} statements than allowed; found: ",
-                "description": f"at most {args.max} `{pl}` ({P}) statement(s) per item"}
-    else:
-        if not args.then:
-            sys.exit("--then is required for a 'requires' rule")
-        Q = args.then.upper()
-        ql = labels.get(Q, Q)
-        rule = {"class": cls["qid"], "kind": "requires", "property": P, "then_property": Q,
-                "violation_type": f"{camel(pl)}-without-{camel(ql)}", "detail": f"item has {pl} but no {ql}",
-                "description": f"items with `{pl}` ({P}) must also have `{ql}` ({Q})"}
-    rule = normalise_rule(rule, cls["name"], {r["id"] for r in doc["rules"]}, origin="manual")
-    rule.update(added_by=args.reviewer or "unknown", added_on=today())
-    doc["rules"].append(rule)
+    used = {r["id"] for r in doc["rules"]}
+    for cls in classes:
+        if args.kind == "required":
+            vals = [v.upper() for v in (args.value or [])]
+            vtxt = (" with value " + " or ".join(labels.get(v, v) for v in vals)) if vals else ""
+            rule = {"class": cls["qid"], "kind": "required_property", "property": P, "required_values": vals,
+                    "violation_type": f"{camel(pl)}-missing", "detail": f"item has no {pl} statement{vtxt}",
+                    "description": f"every item must have `{pl}` ({P}){vtxt}"}
+        elif args.kind == "qualifier":
+            if not args.qualifier:
+                sys.exit("--qualifier is required for a 'qualifier' rule")
+            Q = args.qualifier.upper()
+            vcls = [v.upper() for v in (args.value_class or [])]
+            if any(i not in labels for i in [Q] + vcls):
+                fetch_labels([Q] + vcls, labels, s["endpoint"], 30)
+                ws.save_labels(labels)
+            ql = labels.get(Q, Q)
+            vtxt = (" whose value is a " + " or ".join(labels.get(v, v) for v in vcls)) if vcls else ""
+            rule = {"class": cls["qid"], "kind": "qualifier_required", "property": P, "qualifier": Q,
+                    "value_classes": vcls,
+                    "violation_type": f"{camel(pl)}-without-{camel(ql)}",
+                    "detail": f"{pl} statement has no {ql} qualifier",
+                    "description": f"every `{pl}` ({P}) statement{vtxt} must have the qualifier `{ql}` ({Q})"}
+        elif args.kind == "max":
+            if args.max is None:
+                sys.exit("--max is required for a 'max' rule")
+            rule = {"class": cls["qid"], "kind": "max_count", "property": P, "max": args.max,
+                    "violation_type": f"{camel(pl)}-tooMany", "detail": f"more {pl} statements than allowed; found: ",
+                    "description": f"at most {args.max} `{pl}` ({P}) statement(s) per item"}
+        else:
+            if not args.then:
+                sys.exit("--then is required for a 'requires' rule")
+            Q = args.then.upper()
+            ql = labels.get(Q, Q)
+            rule = {"class": cls["qid"], "kind": "requires", "property": P, "then_property": Q,
+                    "violation_type": f"{camel(pl)}-without-{camel(ql)}", "detail": f"item has {pl} but no {ql}",
+                    "description": f"items with `{pl}` ({P}) must also have `{ql}` ({Q})"}
+        rule = normalise_rule(rule, cls["name"], used, origin="manual")
+        rule.update(added_by=args.reviewer or "unknown", added_on=today())
+        doc["rules"].append(rule)
+        print(f"Added rule {rule['id']}: {rule['description']}")
     ws.save_rules(doc)
-    print(f"Added rule {rule['id']}: {rule['description']}")
     print("Run 'apply' (or 'build') to include it in the validation.")
 
 
@@ -2331,13 +2380,16 @@ def main(argv=None):
     p.add_argument("--no-validate", action="store_true", help="skip after.xlsx")
     p.set_defaults(func=cmd_apply)
 
-    p = sub.add_parser("add-rule", help="add a required / max / requires rule by hand")
-    p.add_argument("kind", choices=["required", "max", "requires"])
-    p.add_argument("--class", dest="cls", required=True, help="QID, name or folder name")
+    p = sub.add_parser("add-rule", help="add a required / max / requires / qualifier rule by hand")
+    p.add_argument("kind", choices=["required", "max", "requires", "qualifier"])
+    p.add_argument("--class", dest="cls", required=True, help="QID, name or folder name, or 'all' for every class")
     p.add_argument("--property", required=True, help="e.g. P1460")
     p.add_argument("--value", action="append", help="required: allowed value QID (repeatable, optional)")
     p.add_argument("--max", type=int, help="max: maximum number of statements")
     p.add_argument("--then", help="requires: the property that must also be present")
+    p.add_argument("--qualifier", help="qualifier: the qualifier every statement of --property must have, e.g. P1674")
+    p.add_argument("--value-class", action="append",
+                   help="qualifier: only check statements whose value is an instance of this class (repeatable, optional)")
     p.add_argument("--reviewer")
     p.set_defaults(func=cmd_add_rule)
 
